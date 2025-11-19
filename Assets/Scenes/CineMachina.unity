@@ -229,7 +229,7 @@ MonoBehaviour:
   distance: 5
   minVerticalAngle: -45
   maxVerticalAngle: 45
-  framingOffset: {x: 0, y: 12}
+  framingOffset: {x: 0, y: 0}
 --- !u!114 &634113338
 MonoBehaviour:
   m_ObjectHideFlags: 0
