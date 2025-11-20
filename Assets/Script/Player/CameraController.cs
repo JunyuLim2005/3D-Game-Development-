@@ -18,11 +18,10 @@ public class CameraController : MonoBehaviour
     [SerializeField] bool invertX = false;
     [SerializeField] bool invertY = false;
 
-
     float invertXVal,invertYVal;
 
     float rotationX, rotationY;
-
+    
     private void Start()
     {
         Cursor.visible = false;
@@ -45,4 +44,6 @@ public class CameraController : MonoBehaviour
         transform.position = focusPosition - targetRotation * new Vector3(0, 0, distance);
         transform.rotation = targetRotation;
     }
+
+    public Quaternion PlaneRotation => Quaternion.Euler(0, rotationY, 0);
 }
