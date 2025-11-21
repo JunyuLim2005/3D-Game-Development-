@@ -18,16 +18,23 @@ public class PlayerController : MonoBehaviour
     Quaternion targetRotation;
     Animator animator;
     CharacterController characterController;
+    MeeleFighter meeleFighter;
     private void Awake()
     {
         camController = Camera.main.GetComponent<CameraController>();
         animator = GetComponent<Animator>();
         characterController = GetComponent<CharacterController>();
+        meeleFighter = GetComponent<MeeleFighter>();
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (meeleFighter.InAction) {
+            animator.SetFloat("moveAction", 0f);
+            return;
+        }
+
         float h = Input.GetAxis("Horizontal");
         float v = Input.GetAxis("Vertical");
 
@@ -38,7 +45,6 @@ public class PlayerController : MonoBehaviour
         var moveDirection = camController.PlaneRotation * moveInput;
 
         GroundCheck();
-        Debug.Log("IsGround:" + isGrounded);
 
         if (isGrounded)
         {
