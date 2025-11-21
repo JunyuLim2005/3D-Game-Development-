@@ -37,10 +37,6 @@ public class PlayerController : MonoBehaviour
 
         var moveDirection = camController.PlaneRotation * moveInput;
 
-        
-
-        
-
         GroundCheck();
         Debug.Log("IsGround:" + isGrounded);
 
