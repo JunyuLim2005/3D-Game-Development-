@@ -1,13 +1,38 @@
 using UnityEngine;
-using System.Collections;   
+using System.Collections;
+using System.Collections.Generic;
+using NUnit.Framework.Internal.Execution;
+using NUnit.Framework;
+
+public enum AttackState { Idle,Windup, Impact, Cooldown }
+
 
 public class MeeleFighter : MonoBehaviour
 {
+    [SerializeField] List<AttackData> attacks;
+    [SerializeField] GameObject katana;
+
+    BoxCollider katanaCollider;
+
     Animator animator;
 
     private void Awake()
     {
         animator = GetComponent<Animator>();
+    }
+
+    AttackState attackState;
+    bool doCombo;
+    int comboCount = 0;
+
+
+    private void Start()
+    {
+        if(katana!= null)
+        {
+            katanaCollider = katana.GetComponent<BoxCollider>();
+            katanaCollider.enabled = false;
+        }
     }
 
     public bool InAction { get; private set; } = false;
@@ -16,20 +41,66 @@ public class MeeleFighter : MonoBehaviour
         if (!InAction)
         {
             StartCoroutine(Attack());
+        }else if( attackState  == AttackState.Impact || attackState == AttackState.Cooldown)
+        {
+            doCombo = true;
         }
     }
 
     IEnumerator Attack()
     {
         InAction = true;
-        animator.CrossFade("Attack 1 Combo 1 ", 0.2f);
+        attackState = AttackState.Windup;
+
+
+        animator.CrossFade(attacks[comboCount].AnimName, 0.2f);
 
         yield return null; //Wait 1 Frames
 
         var animState = animator.GetNextAnimatorStateInfo(1);
 
-        yield return new WaitForSeconds(animState.length);
+        float timer = 0f;
 
+        while(timer<= animState.length)
+        {
+            timer += Time.deltaTime;
+            float normalizeTime = timer / animState.length;
+
+            if(attackState == AttackState.Windup)
+            {
+                if(normalizeTime >= attacks[comboCount].ImpactStartTime)
+                {
+                    attackState = AttackState.Impact;
+                    //Enable Collider'
+                    katanaCollider.enabled = true;
+
+                }
+            }
+            else if(attackState == AttackState.Impact)
+            {
+                if(normalizeTime >= attacks[comboCount].ImpactEndTime)
+                {
+                    attackState = AttackState.Cooldown;
+                    katanaCollider.enabled = false;
+                }
+            }else if(attackState == AttackState.Cooldown)
+            {
+                if (doCombo)
+                {
+                    doCombo = false;
+                    comboCount = (comboCount + 1) % attacks.Count;
+                    StartCoroutine(Attack());
+                    yield break;
+                }
+            }
+
+
+                yield return null;
+        }
+
+
+        attackState = AttackState.Idle;
+        comboCount = 0;
         InAction = false;
     }
 
@@ -37,7 +108,7 @@ public class MeeleFighter : MonoBehaviour
     {
         if(other.tag == "Weapon" && !InAction)
         {
-            Debug.Log("Character was hit");
+            Debug.Log("Character was hit" + comboCount);
             StartCoroutine(PlayHitReaction());
 
         }
@@ -46,13 +117,13 @@ public class MeeleFighter : MonoBehaviour
     IEnumerator PlayHitReaction()
     {
         InAction = true;
-        animator.CrossFade("Katana Impact", 0.2f);
+        animator.CrossFade("Katana Impact", 0.1f);
 
         yield return null; //Wait 1 Frames
 
         var animState = animator.GetNextAnimatorStateInfo(1);
 
-        yield return new WaitForSeconds(animState.length);
+        yield return new WaitForSeconds(animState.length * 0.3f );
 
         InAction = false;
     }

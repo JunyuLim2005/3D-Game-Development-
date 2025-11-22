@@ -545,6 +545,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea7be046e9b86004ba7500f1721910ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeeleFighter
+  attacks: []
+  katana: {fileID: 0}
 --- !u!1 &734776019
 GameObject:
   m_ObjectHideFlags: 0
@@ -857,6 +859,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea7be046e9b86004ba7500f1721910ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeeleFighter
+  attacks:
+  - {fileID: 11400000, guid: 01acc209f42a62d448a6a81c7c26b49c, type: 2}
+  - {fileID: 11400000, guid: 088827d0c0d5e274c88a642c02294793, type: 2}
+  - {fileID: 11400000, guid: c7377cfb557c89c46bd6f6bb49a550cb, type: 2}
+  katana: {fileID: 678358957}
 --- !u!114 &1653250986
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2975,6 +2982,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea7be046e9b86004ba7500f1721910ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeeleFighter
+  attacks: []
+  katana: {fileID: 0}
 --- !u!4 &5901452235513563690
 Transform:
   m_ObjectHideFlags: 0
