@@ -16,7 +16,7 @@ TagManager:
   - Player
   - Enemy
   - PlayerHitBox
-  - EnemyHitBox
+  - Controller
   - 
   - 
   - 
