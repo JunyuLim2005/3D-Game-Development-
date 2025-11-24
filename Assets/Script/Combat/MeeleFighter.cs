@@ -9,12 +9,14 @@ public enum AttackState { Idle,Windup, Impact, Cooldown }
 
 public class MeeleFighter : MonoBehaviour
 {
-    [SerializeField] List<AttackData> attacks;
+    [SerializeField] List<AttackData> attacks1;
+    [SerializeField] List<AttackData> attacks2;
     [SerializeField] GameObject katana;
 
     BoxCollider katanaCollider;
 
     Animator animator;
+
 
     private void Awake()
     {
@@ -23,7 +25,8 @@ public class MeeleFighter : MonoBehaviour
 
     AttackState attackState;
     bool doCombo;
-    int comboCount = 0;
+    int combo1Count = 0;
+    int combo2Count = 0;
 
 
     private void Start()
@@ -32,28 +35,31 @@ public class MeeleFighter : MonoBehaviour
         {
             katanaCollider = katana.GetComponent<BoxCollider>();
             katanaCollider.enabled = false;
+            katana.SetActive(false);
         }
     }
 
     public bool InAction { get; private set; } = false;
-    public void TryToAttack()
+    public void TryToAttack(int num)
     {
         if (!InAction)
         {
-            StartCoroutine(Attack());
-        }else if( attackState  == AttackState.Impact || attackState == AttackState.Cooldown)
+            katana.SetActive(true);
+            StartCoroutine(Attack1());
+
+        }
+        else if( attackState  == AttackState.Impact || attackState == AttackState.Cooldown)
         {
             doCombo = true;
         }
     }
 
-    IEnumerator Attack()
+    IEnumerator Attack1()
     {
         InAction = true;
         attackState = AttackState.Windup;
 
-
-        animator.CrossFade(attacks[comboCount].AnimName, 0.2f);
+        animator.CrossFade(attacks1[combo1Count].AnimName, 0.2f);
 
         yield return null; //Wait 1 Frames
 
@@ -68,7 +74,7 @@ public class MeeleFighter : MonoBehaviour
 
             if(attackState == AttackState.Windup)
             {
-                if(normalizeTime >= attacks[comboCount].ImpactStartTime)
+                if(normalizeTime >= attacks1[combo1Count].ImpactStartTime)
                 {
                     attackState = AttackState.Impact;
                     //Enable Collider'
@@ -78,7 +84,7 @@ public class MeeleFighter : MonoBehaviour
             }
             else if(attackState == AttackState.Impact)
             {
-                if(normalizeTime >= attacks[comboCount].ImpactEndTime)
+                if(normalizeTime >= attacks1[combo1Count].ImpactEndTime)
                 {
                     attackState = AttackState.Cooldown;
                     katanaCollider.enabled = false;
@@ -88,8 +94,8 @@ public class MeeleFighter : MonoBehaviour
                 if (doCombo)
                 {
                     doCombo = false;
-                    comboCount = (comboCount + 1) % attacks.Count;
-                    StartCoroutine(Attack());
+                    combo1Count = (combo1Count + 1) % attacks1.Count;
+                    StartCoroutine(Attack1());
                     yield break;
                 }
             }
@@ -100,15 +106,15 @@ public class MeeleFighter : MonoBehaviour
 
 
         attackState = AttackState.Idle;
-        comboCount = 0;
+        combo1Count = 0;
         InAction = false;
+        katana.SetActive(false);
     }
 
     private void OnTriggerEnter(Collider other)
     {
         if(other.tag == "Weapon" && !InAction)
         {
-            Debug.Log("Character was hit" + comboCount);
             StartCoroutine(PlayHitReaction());
 
         }
@@ -127,4 +133,6 @@ public class MeeleFighter : MonoBehaviour
 
         InAction = false;
     }
+
+    
 }

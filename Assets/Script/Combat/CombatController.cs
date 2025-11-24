@@ -11,9 +11,9 @@ public class CombatController : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetButtonDown("Attack"))
+        if (Input.GetButtonDown("Attack1"))
         {
-            meeleFighter.TryToAttack();
+            meeleFighter.TryToAttack(1);
         }
     }
 }
