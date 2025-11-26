@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerManager : MonoBehaviour
 {
@@ -10,8 +9,9 @@ public class PlayerManager : MonoBehaviour
 
     [Header("Player Stat Flag")]
     public bool isInteracting;
-    public bool isSprinting;
     public bool playerRootMotion;
+    public bool isInAir;
+    public bool isGrounded;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
@@ -38,6 +38,7 @@ public class PlayerManager : MonoBehaviour
         inputHandler.TickInput(delta);
         playerLocomotion.HandleMovement(delta);
         playerLocomotion.HandleRolling(delta);
+        playerLocomotion.HandleFalling(delta, playerLocomotion.moveDirection);
         playerRootMotion = anim.hasRootMotion;
     }
 
@@ -55,5 +56,10 @@ public class PlayerManager : MonoBehaviour
     {
         inputHandler.rollFlag = false;
         inputHandler.sprintFlag = false;
+
+        if (isInAir)
+        {
+            playerLocomotion.inAirTimer = playerLocomotion.inAirTimer + Time.deltaTime;
+        }
     }
 }
