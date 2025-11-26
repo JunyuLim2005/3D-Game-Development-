@@ -564,7 +564,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: df3ef3d72f776b745b44c7f5652516a1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Yuu.CameraHandler
+  m_EditorClassIdentifier: Assembly-CSharp::CameraHandler
   targetTransform: {fileID: 96190462}
   cameraTransform: {fileID: 483153356}
   cameraPivotTransform: {fileID: 1060739042}

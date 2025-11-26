@@ -5,19 +5,21 @@ using System.Collections.Generic;
 
   public class AnimatorHandler : MonoBehaviour
     {
+        PlayerManager playerManager;
         public Animator anim;
         public InputHandler inputHandler;
-    public PlayerLocomotion playerLocomotion;
+        public PlayerLocomotion playerLocomotion;
         int vertical;
         int horizontal;
         public bool camRotate;
 
         public void Initialize()
         {
+            playerManager = GetComponent<PlayerManager>();
             anim = GetComponent<Animator>();
             inputHandler = GetComponentInParent<InputHandler>();
-        playerLocomotion = GetComponentInParent<PlayerLocomotion>();
-        vertical = Animator.StringToHash("Vertical");
+            playerLocomotion = GetComponentInParent<PlayerLocomotion>();
+            vertical = Animator.StringToHash("Vertical");
             horizontal = Animator.StringToHash("Horizontal");
         }
 
@@ -70,6 +72,8 @@ using System.Collections.Generic;
 
             #endregion
 
+
+
             anim.SetFloat(vertical, v,0.1f,Time.deltaTime);
             anim.SetFloat(horizontal,h,0.1f,Time.deltaTime);
         }
@@ -93,7 +97,7 @@ using System.Collections.Generic;
 
     private void OnAnimatorMove()
     {
-        if(inputHandler.isInteracting == false)
+        if(playerManager.isInteracting == false)
         {
 
             return;

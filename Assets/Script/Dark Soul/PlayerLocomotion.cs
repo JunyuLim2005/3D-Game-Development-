@@ -16,6 +16,7 @@ using System.Collections.Generic;
 
         [Header("Stats")]
         [SerializeField] float movementSpeed = 5;
+        [SerializeField] float sprintSpeed = 7;
         [SerializeField] float rotationSpeed = 10;
 
 
@@ -30,14 +31,6 @@ using System.Collections.Generic;
             animatorHandler.Initialize();
         }
 
-        public void Update()
-        {
-            float delta = Time.deltaTime;
-            inputHandler.TickInput(delta);
-            HandleMovement(delta);
-            HandleRolling(delta);
-
-        }
 
         #region Movement
         Vector3 normalVector;
@@ -74,6 +67,11 @@ using System.Collections.Generic;
             moveDirection.y = 0;
 
             float speed = movementSpeed;
+            if (inputHandler.sprintFlag)
+                {
+                speed = sprintSpeed;
+                }
+            
             moveDirection *= speed;
 
             Vector3 projectedVelocity = Vector3.ProjectOnPlane(moveDirection, normalVector);

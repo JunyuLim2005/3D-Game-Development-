@@ -16,10 +16,11 @@ using UnityEngine.InputSystem;
         PlayerControls inputActions;
         CameraHandler cameraHandler;
 
-    public bool isInteracting;
-
         public bool rollInput;
         public bool rollFlag;
+        public bool sprintInput;
+        public bool sprintFlag;
+
 
         Vector2 movementInput;
         Vector2 cameraInput;
@@ -29,15 +30,7 @@ using UnityEngine.InputSystem;
             cameraHandler = CameraHandler.singleton;            
         }
 
-        private void FixedUpdate()
-        {
-            float delta = Time.deltaTime;
-            if (cameraHandler != null)
-            {
-                cameraHandler.FollowTarget(delta);
-                cameraHandler.HandleCameraRotation(delta,mouseX, mouseY);
-            }
-        }
+        
 
         public void OnEnable()
         {
@@ -60,6 +53,7 @@ using UnityEngine.InputSystem;
         {
             MoveInput(delta);
             RollInput(delta);
+            SprintInput(delta);
         }
 
         private void MoveInput(float delta) 
@@ -78,6 +72,16 @@ using UnityEngine.InputSystem;
             if (rollInput)
             {
                 rollFlag = true;
+            }
+        }
+
+        private void SprintInput(float delta)
+        {
+            sprintInput = inputActions.PlayerActions.Sprint.IsPressed();
+
+            if (sprintInput)
+            {
+                sprintFlag = true;
             }
         }
     }
