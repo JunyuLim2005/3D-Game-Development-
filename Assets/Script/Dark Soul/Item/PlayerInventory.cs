@@ -2,17 +2,35 @@ using UnityEngine;
 
 public class PlayerInventory : MonoBehaviour
 {
+    PlayerManager playerManager;
+    InputHandler inputHandler;
     WeaponSlotManager weaponSlotManager;
 
-    public WeaponItem rightWeapon;
+    public WeaponItem weapon;
 
     private void Awake()
     {
         weaponSlotManager = GetComponentInChildren<WeaponSlotManager>();
+        playerManager = GetComponentInChildren<PlayerManager>();
+        inputHandler = GetComponentInChildren<InputHandler>();
     }
 
-    private void Start()
+    public void HandleWeapon()
     {
-        weaponSlotManager.LoadWeaponOnSlot(rightWeapon);
+        if (inputHandler.weaponFlag)
+        {
+            if (playerManager.isArmed)
+            {
+
+                weaponSlotManager.UnLoadWeaponOnSlot(weapon);
+                playerManager.isArmed = false;
+            }
+            else if (!playerManager.isArmed)
+            {
+                weaponSlotManager.LoadWeaponOnSlot(weapon);
+                playerManager.isArmed = true;
+            }
+               
+        }
     }
 }

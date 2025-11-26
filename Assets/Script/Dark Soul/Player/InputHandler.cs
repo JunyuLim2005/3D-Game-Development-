@@ -11,12 +11,17 @@ public class InputHandler : MonoBehaviour
     public float mouseY;
 
     PlayerControls inputActions;
-    CameraHandler cameraHandler;
+    PlayerAttack playerAttack;
+    PlayerInventory inventory;
 
     public bool rollInput;
     public bool rollFlag;
     public bool sprintInput;
     public bool sprintFlag;
+    public bool weaponInput;
+    public bool weaponFlag;
+    public bool lightInput;
+    public bool heavyInput;
 
 
     Vector2 movementInput;
@@ -24,10 +29,9 @@ public class InputHandler : MonoBehaviour
 
     private void Awake()
     {
-        cameraHandler = CameraHandler.singleton;
+        playerAttack= GetComponent<PlayerAttack>();
+        inventory= GetComponent<PlayerInventory>();
     }
-
-
 
     public void OnEnable()
     {
@@ -51,6 +55,8 @@ public class InputHandler : MonoBehaviour
         MoveInput(delta);
         RollInput(delta);
         SprintInput(delta);
+        KatanaInput(delta);
+        AttackInput(delta);
     }
 
     private void MoveInput(float delta)
@@ -79,6 +85,32 @@ public class InputHandler : MonoBehaviour
         if (sprintInput)
         {
             sprintFlag = true;
+        }
+    }
+
+    private void KatanaInput(float delta)
+    {
+        weaponInput = inputActions.PlayerActions.Katana.IsPressed();
+
+        if (weaponInput)
+        {
+            weaponFlag = true;
+        }
+    }
+
+    private void AttackInput(float delta)
+    {
+        lightInput =  inputActions.PlayerActions.LightAttack.IsPressed();
+        heavyInput = inputActions.PlayerActions.HeavyAttack.IsPressed();
+
+        if (lightInput)
+        {
+            playerAttack.HandleLightAttack(inventory.weapon);
+        }
+
+        if (heavyInput)
+        {
+            playerAttack.HandleHeavyAttack(inventory.weapon);
         }
     }
 }

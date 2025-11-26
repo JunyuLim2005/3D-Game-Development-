@@ -25,13 +25,8 @@ public class WeaponHolderSlot : MonoBehaviour
     public void LoadWeaponModel(WeaponItem weaponItem)
     {
 
-        UnloadWeaponAndDestroy();
+        UnloadProcess(weaponItem);
 
-        if (weaponItem == null)
-        {
-            UnloadWeapon();
-            return;
-        }
 
         GameObject model = Instantiate(weaponItem.modelPrefab) as GameObject;
         if (model != null)
@@ -51,5 +46,16 @@ public class WeaponHolderSlot : MonoBehaviour
         }
 
         currentWeaponModel = model;
+    }
+
+    public void UnloadProcess(WeaponItem weaponItem)
+    {
+        UnloadWeaponAndDestroy();
+
+        if (weaponItem == null)
+        {
+            UnloadWeapon();
+            return;
+        }
     }
 }

@@ -20,4 +20,9 @@ public class WeaponSlotManager : MonoBehaviour
     {
         slot.LoadWeaponModel(weaponItem);
     }
+
+    public void UnLoadWeaponOnSlot(WeaponItem weaponItem)
+    {
+        slot.UnloadProcess(weaponItem);
+    }
 }

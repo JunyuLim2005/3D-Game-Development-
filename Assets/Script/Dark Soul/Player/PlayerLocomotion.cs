@@ -45,8 +45,6 @@ public class PlayerLocomotion : MonoBehaviour
         ignoreForGroundCheck = ~(1 << 8 | 1 << 11);
 
     }
-
-
     #region Movement
     Vector3 normalVector;
     Vector3 targetPosition;
@@ -207,6 +205,8 @@ public class PlayerLocomotion : MonoBehaviour
         }
     }
     #endregion
+
+
 }
 
 
