@@ -2,8 +2,6 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
-namespace Yuu
-{
     public class PlayerLocomotion : MonoBehaviour
     {
         Transform cameraObject;
@@ -113,5 +111,5 @@ namespace Yuu
         }
         #endregion
     }
-}
+
 

@@ -3,11 +3,11 @@ using System.Collections;
 using System.Collections.Generic;
 
 
-namespace Yuu
-{
-    public class AnimatorHandler : MonoBehaviour
+  public class AnimatorHandler : MonoBehaviour
     {
         public Animator anim;
+        public InputHandler inputHandler;
+    public PlayerLocomotion playerLocomotion;
         int vertical;
         int horizontal;
         public bool camRotate;
@@ -15,7 +15,9 @@ namespace Yuu
         public void Initialize()
         {
             anim = GetComponent<Animator>();
-            vertical = Animator.StringToHash("Vertical");
+            inputHandler = GetComponentInParent<InputHandler>();
+        playerLocomotion = GetComponentInParent<PlayerLocomotion>();
+        vertical = Animator.StringToHash("Vertical");
             horizontal = Animator.StringToHash("Horizontal");
         }
 
@@ -88,6 +90,22 @@ namespace Yuu
             anim.SetBool("isInteracting", isInteracting);
             anim.CrossFade(targetAnim, 0.2f);
         }
-    }
 
+    private void OnAnimatorMove()
+    {
+        if(inputHandler.isInteracting == false)
+        {
+
+            return;
+        }
+
+        float delta = Time.deltaTime;
+        playerLocomotion.rigidbody.linearDamping = 0;
+        Vector3 deltaPosition = anim.deltaPosition;
+        deltaPosition.y = 0;
+        Vector3 velocity = deltaPosition / delta;
+        playerLocomotion.rigidbody.linearVelocity = velocity;
+    }
 }
+
+

@@ -3,8 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 
-namespace Yuu
-{
+
     public class InputHandler : MonoBehaviour
     {
         [SerializeField]
@@ -16,6 +15,8 @@ namespace Yuu
 
         PlayerControls inputActions;
         CameraHandler cameraHandler;
+
+    public bool isInteracting;
 
         public bool rollInput;
         public bool rollFlag;
@@ -80,4 +81,4 @@ namespace Yuu
             }
         }
     }
-}
+

@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.Cinemachine;
 
-namespace Yuu {
     public class CameraHandler : MonoBehaviour
     {
         public Transform targetTransform;
@@ -93,5 +92,5 @@ namespace Yuu {
 
     
 
-}
+
 
