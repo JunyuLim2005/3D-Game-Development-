@@ -17,6 +17,8 @@ namespace Yuu
         PlayerControls inputActions;
         CameraHandler cameraHandler;
 
+        public bool rollInput;
+        public bool rollFlag;
 
         Vector2 movementInput;
         Vector2 cameraInput;
@@ -56,6 +58,7 @@ namespace Yuu
         public void TickInput(float delta)
         {
             MoveInput(delta);
+            RollInput(delta);
         }
 
         private void MoveInput(float delta) 
@@ -67,6 +70,14 @@ namespace Yuu
             mouseY = cameraInput.y;
         }
 
+        private void RollInput(float delta)
+        {
+            rollInput = inputActions.PlayerActions.Roll.IsPressed();
 
+            if (rollInput)
+            {
+                rollFlag = true;
+            }
+        }
     }
 }

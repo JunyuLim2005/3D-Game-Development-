@@ -81,6 +81,13 @@ namespace Yuu
         {
             camRotate = false ;
         }
+
+        public void PLayTargetAnimation(string targetAnim, bool isInteracting)
+        {
+            anim.applyRootMotion = isInteracting;
+            anim.SetBool("isInteracting", isInteracting);
+            anim.CrossFade(targetAnim, 0.2f);
+        }
     }
 
 }
