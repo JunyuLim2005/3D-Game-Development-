@@ -14,7 +14,7 @@ public class AnimatorHandler : MonoBehaviour
     public void Initialize()
     {
         playerManager = GetComponent<PlayerManager>();
-        anim = GetComponent<Animator>();
+        anim = GetComponentInChildren<Animator>();
         inputHandler = GetComponentInParent<InputHandler>();
         playerLocomotion = GetComponentInParent<PlayerLocomotion>();
         vertical = Animator.StringToHash("Vertical");
@@ -102,7 +102,7 @@ public class AnimatorHandler : MonoBehaviour
 
     private void OnAnimatorMove()
     {
-        if (playerManager.isInteracting == false)
+        if (anim.GetBool("isInteracting") ==  false)
         {
 
             return;
@@ -111,9 +111,23 @@ public class AnimatorHandler : MonoBehaviour
         float delta = Time.deltaTime;
         playerLocomotion.rigidbody.linearDamping = 0;
         Vector3 deltaPosition = anim.deltaPosition;
+        Debug.Log("DeltaPosition: " + deltaPosition);
         deltaPosition.y = 0;
         Vector3 velocity = deltaPosition / delta;
         playerLocomotion.rigidbody.linearVelocity = velocity;
+
+
+        //Vector3 adds = new Vector3(2, 0, 0);
+        //Vector3 deltaPosition = anim.deltaPosition;
+        //deltaPosition.y = 0f; // if you want to ignore vertical motion
+        //Debug.Log("DeltaPosition: " + deltaPosition);
+        //// apply with physics so collisions still work
+        //Rigidbody rb = playerLocomotion.rigidbody;
+        //Vector3 newPos = rb.position + deltaPosition + adds;
+        //rb.MovePosition(newPos);
+
+        //Quaternion deltaRot = anim.deltaRotation;
+        //rb.MoveRotation(rb.rotation * deltaRot);
     }
 }
 
