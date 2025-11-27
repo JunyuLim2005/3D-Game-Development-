@@ -202,7 +202,7 @@ Transform:
   m_GameObject: {fileID: 96190459}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.3, y: -0.15, z: 3.84}
+  m_LocalPosition: {x: 3.51, y: 7.96, z: 2.99}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -234,7 +234,7 @@ MonoBehaviour:
   movementSpeed: 5
   sprintSpeed: 7
   rotationSpeed: 10
-  fallingSpeed: 35
+  fallingSpeed: 60
 --- !u!114 &96190464
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -578,22 +578,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &358288401
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 919132149487234832}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 48097f2dcf2cf1345a6be89d0802f60a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Yuu.AnimatorHandler
-  anim: {fileID: 0}
-  inputHandler: {fileID: 0}
-  playerLocomotion: {fileID: 0}
-  camRotate: 1
 --- !u!1 &426595798
 GameObject:
   m_ObjectHideFlags: 0
@@ -836,7 +820,7 @@ Transform:
   m_GameObject: {fileID: 566283672}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.3, y: -0.61, z: 3.05}
+  m_LocalPosition: {x: 3.5099998, y: 7.5, z: 2.2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1510,7 +1494,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!65 &1460638706
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2663,8 +2647,8 @@ GameObject:
   m_Component:
   - component: {fileID: 543450653408867754}
   - component: {fileID: 5866666021579812817}
-  - component: {fileID: 358288401}
   - component: {fileID: 5866666021579812818}
+  - component: {fileID: 5866666021579812819}
   m_Layer: 0
   m_Name: "\u7BA1\u7406\u5458"
   m_TagString: Untagged
@@ -9011,7 +8995,7 @@ Animator:
   m_Controller: {fileID: 9100000, guid: 61d9c93fb9092b64184ffdbb1e160c05, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
-  m_ApplyRootMotion: 0
+  m_ApplyRootMotion: 1
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
@@ -9020,6 +9004,22 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5866666021579812819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 919132149487234832}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48097f2dcf2cf1345a6be89d0802f60a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimatorHandler
+  anim: {fileID: 0}
+  inputHandler: {fileID: 0}
+  playerLocomotion: {fileID: 0}
+  camRotate: 1
 --- !u!4 &5877125264447779000
 Transform:
   m_ObjectHideFlags: 0
