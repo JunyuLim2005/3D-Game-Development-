@@ -4,6 +4,7 @@ public class PlayerController : MonoBehaviour
 {
     [Header("Character Speed Settings")]
     [SerializeField] float moveSpeed = 5f;
+    float sprintMultiplier = 2f;
     [SerializeField] float rotateSpeed = 500f;
     CameraController camController;
 
@@ -19,12 +20,14 @@ public class PlayerController : MonoBehaviour
     Animator animator;
     CharacterController characterController;
     MeeleFighter meeleFighter;
+    StaminaController staminaController;
     private void Awake()
     {
         camController = Camera.main.GetComponent<CameraController>();
         animator = GetComponent<Animator>();
         characterController = GetComponent<CharacterController>();
         meeleFighter = GetComponent<MeeleFighter>();
+        staminaController = GetComponent<StaminaController>();  
     }
 
     // Update is called once per frame
@@ -55,13 +58,21 @@ public class PlayerController : MonoBehaviour
             ySpeed += Physics.gravity.y * Time.deltaTime;
         }
 
+        bool isTrySToSprint = Input.GetKey(KeyCode.LeftShift) && moveAmount > 0;
+        bool isSprinting = false;
+
+        if(isTrySToSprint && staminaController != null)
+        {
+            if(staminaController.ConsumeSprintStamina())
+            {
+                isSprinting = true;
+            }
+        }
+
+        float currentSpeed = isSprinting ? moveSpeed * sprintMultiplier : moveSpeed;
         var velocity = moveDirection * moveSpeed;
         velocity.y = ySpeed;
 
-        if (Input.GetKey(KeyCode.LeftShift))
-        {
-            velocity.x *= 2;
-        }
         characterController.Move(velocity * Time.deltaTime);
 
         if (moveAmount > 0)
@@ -71,15 +82,8 @@ public class PlayerController : MonoBehaviour
 
         transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotateSpeed * Time.deltaTime);
 
-        if (Input.GetKey(KeyCode.LeftShift))
-        {
-            animator.SetFloat("moveAction", moveAmount * 2, 0.2f, Time.deltaTime);
-        }
-        else
-        {
-            animator.SetFloat("moveAction", moveAmount, 0.2f, Time.deltaTime);
-        }
-        
+        float animSpeed = isSprinting ? moveAmount * sprintMultiplier : moveAmount;
+        animator.SetFloat("moveAction", animSpeed, 0.2f, Time.deltaTime);
     }
 
     void GroundCheck()

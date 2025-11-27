@@ -16,9 +16,12 @@ public class MeeleFighter : MonoBehaviour
 
     Animator animator;
 
+    StaminaController staminaController;
+
     private void Awake()
     {
         animator = GetComponent<Animator>();
+        staminaController = GetComponent<StaminaController>();
     }
 
     AttackState attackState;
@@ -40,8 +43,15 @@ public class MeeleFighter : MonoBehaviour
     {
         if (!InAction)
         {
+            if(staminaController != null && !staminaController.ConsumeAttackStamina())
+            {
+                Debug.Log("Not enough stamina to attack");
+                return;
+            }
+
             StartCoroutine(Attack());
-        }else if( attackState  == AttackState.Impact || attackState == AttackState.Cooldown)
+        }
+        else if( attackState  == AttackState.Impact || attackState == AttackState.Cooldown)
         {
             doCombo = true;
         }
@@ -89,13 +99,23 @@ public class MeeleFighter : MonoBehaviour
                 {
                     doCombo = false;
                     comboCount = (comboCount + 1) % attacks.Count;
-                    StartCoroutine(Attack());
-                    yield break;
+                    if(staminaController != null && !staminaController.ConsumeAttackStamina())
+                    {
+                        Debug.Log("Not enough attack to combo");
+
+                    }
+                    else
+                    {
+                        StartCoroutine(Attack());
+                        yield break;
+                    }
+
+                    
                 }
             }
 
 
-                yield return null;
+            yield return null;
         }
 
 
