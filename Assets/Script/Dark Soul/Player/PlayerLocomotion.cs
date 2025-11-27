@@ -74,7 +74,7 @@ public class PlayerLocomotion : MonoBehaviour
 
     public void HandleMovement(float delta)
     {
-        if (animatorHandler.anim.GetBool("isInteracting"))
+        if (inputHandler.rollFlag)
         {
             return;
         }

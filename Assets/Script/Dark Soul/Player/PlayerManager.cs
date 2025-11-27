@@ -36,7 +36,6 @@ public class PlayerManager : MonoBehaviour
         float delta = Time.deltaTime;
 
         isInteracting = anim.GetBool("isInteracting");
-        inputHandler.rollFlag = false;
 
         inputHandler.TickInput(delta);
         playerLocomotion.HandleMovement(delta);
