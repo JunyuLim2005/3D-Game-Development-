@@ -58,4 +58,10 @@ public class WeaponHolderSlot : MonoBehaviour
             return;
         }
     }
+
+    public void HideWeaponProcess(WeaponItem weaponItem,bool status)
+    {
+        currentWeaponModel.SetActive(status);
+    }
+
 }

@@ -7,13 +7,15 @@ public class PlayerManager : MonoBehaviour
     CameraHandler cameraHandler;
     PlayerLocomotion playerLocomotion;
     PlayerInventory inventory;
+    WeaponSlotManager weaponSlotManager;
 
     [Header("Player Stat Flag")]
     public bool isInteracting;
-    public bool playerRootMotion;
     public bool isInAir;
     public bool isGrounded;
     public bool isArmed;
+    public bool isCollided;
+    public bool canDoCombo;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
@@ -27,6 +29,7 @@ public class PlayerManager : MonoBehaviour
         inputHandler = GetComponent<InputHandler>();
         anim = GetComponentInChildren<Animator>();
         playerLocomotion = GetComponent<PlayerLocomotion>();
+        weaponSlotManager = GetComponent<WeaponSlotManager>();
         isArmed = false;
     }
 
@@ -36,13 +39,16 @@ public class PlayerManager : MonoBehaviour
         float delta = Time.deltaTime;
 
         isInteracting = anim.GetBool("isInteracting");
+        canDoCombo = anim.GetBool("canDoCombo");
+
 
         inputHandler.TickInput(delta);
         playerLocomotion.HandleMovement(delta);
         playerLocomotion.HandleRolling(delta);
         playerLocomotion.HandleFalling(delta, playerLocomotion.moveDirection);
-        playerRootMotion = anim.hasRootMotion;
         inventory.HandleWeapon();
+        
+        
     }
 
     private void FixedUpdate()

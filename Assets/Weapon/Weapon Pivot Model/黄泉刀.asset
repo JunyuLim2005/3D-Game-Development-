@@ -17,4 +17,7 @@ MonoBehaviour:
   modelPrefab: {fileID: 3439642462391757394, guid: 819db1518a116ad4fa72e3be1c66a6c9, type: 3}
   isUnarmed: 0
   light_Attack_1: LightAttack1
+  light_Attack_2: LightAttack2
   heavy_Attack_1: HeavyAttack1
+  lightAttack1Dmg: 15
+  heavyAttack1Dmg: 30

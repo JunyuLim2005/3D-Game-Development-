@@ -10,6 +10,7 @@ public class InputHandler : MonoBehaviour
     public float mouseX;
     public float mouseY;
 
+    PlayerManager playerManager;
     PlayerControls inputActions;
     PlayerAttack playerAttack;
     PlayerInventory inventory;
@@ -23,12 +24,15 @@ public class InputHandler : MonoBehaviour
     public bool lightInput;
     public bool heavyInput;
 
+    public bool comboFlag;
+
 
     Vector2 movementInput;
     Vector2 cameraInput;
 
     private void Awake()
     {
+        playerManager = GetComponent<PlayerManager>();
         playerAttack= GetComponent<PlayerAttack>();
         inventory= GetComponent<PlayerInventory>();
     }
@@ -105,7 +109,22 @@ public class InputHandler : MonoBehaviour
 
         if (lightInput)
         {
-            playerAttack.HandleLightAttack(inventory.weapon);
+            if (playerManager.canDoCombo)
+            {
+                comboFlag = true;
+                playerAttack.HandleWeaponCombo(inventory.weapon);
+                comboFlag = false ;
+            }
+            else
+            {
+                if (playerManager.isInteracting)
+                    return;
+                if (playerManager.canDoCombo)
+                    return;
+
+                playerAttack.HandleLightAttack(inventory.weapon);
+            }
+               
         }
 
         if (heavyInput)

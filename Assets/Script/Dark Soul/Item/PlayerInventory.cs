@@ -13,24 +13,24 @@ public class PlayerInventory : MonoBehaviour
         weaponSlotManager = GetComponentInChildren<WeaponSlotManager>();
         playerManager = GetComponentInChildren<PlayerManager>();
         inputHandler = GetComponentInChildren<InputHandler>();
+        weaponSlotManager.LoadWeaponOnSlot(weapon);
     }
 
     public void HandleWeapon()
     {
-        if (inputHandler.weaponFlag)
-        {
-            if (playerManager.isArmed)
-            {
-
-                weaponSlotManager.UnLoadWeaponOnSlot(weapon);
-                playerManager.isArmed = false;
-            }
-            else if (!playerManager.isArmed)
-            {
-                weaponSlotManager.LoadWeaponOnSlot(weapon);
-                playerManager.isArmed = true;
-            }
+        //if (inputHandler.weaponFlag)
+        //{
+        //    if (playerManager.isArmed)
+        //    {
+        //        weaponSlotManager.HiddenWeaponOnSlot(weapon,false);
+        //        playerManager.isArmed = false;
+        //    }
+        //    else if (!playerManager.isArmed)
+        //    {
+        //        weaponSlotManager.HiddenWeaponOnSlot(weapon,true);
+        //        playerManager.isArmed = true;
+        //    }
                
-        }
+        //}
     }
 }

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 333849638644133523}
   m_Layer: 0
   m_Name: "\u5200Body2"
-  m_TagString: Untagged
+  m_TagString: Weapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 5314678377099440750}
   m_Layer: 0
   m_Name: "\u5200"
-  m_TagString: Untagged
+  m_TagString: Weapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -75,7 +75,7 @@ GameObject:
   - component: {fileID: 5246040091507495838}
   m_Layer: 0
   m_Name: "\u5200Body1"
-  m_TagString: Untagged
+  m_TagString: Weapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -107,7 +107,7 @@ GameObject:
   - component: {fileID: 8375579425041495447}
   m_Layer: 0
   m_Name: "\u5200\u9414"
-  m_TagString: Untagged
+  m_TagString: Weapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -139,7 +139,7 @@ GameObject:
   - component: {fileID: 2188151770734830688}
   m_Layer: 0
   m_Name: "\u5200\u9798"
-  m_TagString: Untagged
+  m_TagString: Weapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -170,7 +170,7 @@ GameObject:
   - component: {fileID: 2953843232750348671}
   m_Layer: 0
   m_Name: "\u5200\u9561"
-  m_TagString: Untagged
+  m_TagString: Weapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -201,7 +201,7 @@ GameObject:
   - component: {fileID: 7680701518202847774}
   m_Layer: 0
   m_Name: "\u5200\u52031"
-  m_TagString: Untagged
+  m_TagString: Weapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -233,7 +233,7 @@ GameObject:
   - component: {fileID: 1295219505111469998}
   m_Layer: 0
   m_Name: "\u9EC4\u6CC9\u5200 Prefab"
-  m_TagString: Untagged
+  m_TagString: Weapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -265,9 +265,10 @@ GameObject:
   - component: {fileID: 1829433335402338706}
   - component: {fileID: 5014717770606558398}
   - component: {fileID: 9190371011207754845}
+  - component: {fileID: 5382454477187717931}
   m_Layer: 0
   m_Name: Body
-  m_TagString: Untagged
+  m_TagString: Weapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -375,8 +376,22 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: -0.04, y: 1.9691178, z: 0.23455751}
+  m_Size: {x: 0.09850782, y: 1.9691178, z: 0.23455751}
   m_Center: {x: -0.000000040599023, y: -0.6313002, z: -0.0110252015}
+--- !u!114 &5382454477187717931
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3796009792913069965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3623d75d86d6cb1428ad785532aaf4ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageCollider
+  dmgCollider: {fileID: 0}
+  currentWeaponDamage: 35
 --- !u!1 &4874133311185314608
 GameObject:
   m_ObjectHideFlags: 0
@@ -388,7 +403,7 @@ GameObject:
   - component: {fileID: 4929032456043608378}
   m_Layer: 0
   m_Name: Weapon Pivot
-  m_TagString: Untagged
+  m_TagString: Weapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -421,7 +436,7 @@ GameObject:
   - component: {fileID: 7848247968575582365}
   m_Layer: 0
   m_Name: "\u661F\u7A79\u94C1\u9053\u2014\u9EC4\u6CC9\u5200_arm"
-  m_TagString: Untagged
+  m_TagString: Weapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -455,7 +470,7 @@ GameObject:
   - component: {fileID: 8190134279989450661}
   m_Layer: 0
   m_Name: "\u5200\u52032"
-  m_TagString: Untagged
+  m_TagString: Weapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -486,7 +501,7 @@ GameObject:
   - component: {fileID: 5187852227525779660}
   m_Layer: 0
   m_Name: "\u5200\u67C4"
-  m_TagString: Untagged
+  m_TagString: Weapon
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

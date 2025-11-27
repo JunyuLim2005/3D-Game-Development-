@@ -196,26 +196,16 @@ public class PlayerLocomotion : MonoBehaviour
             }
         }
 
-        if (playerManager.isGrounded)
-        {
-            if (playerManager.isInteracting || inputHandler.moveAmount > 0)
-            {
-                myTransform.position = Vector3.Lerp(myTransform.position, targetPosition, Time.deltaTime);
-            }
-            else
-            {
-                myTransform.position = targetPosition;
-            }
-        }
-
         if (playerManager.isInteracting || inputHandler.moveAmount > 0)
         {
-            myTransform.position = Vector3.Lerp(myTransform.position, targetPosition, Time.deltaTime / 0.1f);
+            myTransform.position = Vector3.Lerp(myTransform.position, targetPosition, Time.deltaTime);
         }
         else
         {
             myTransform.position = targetPosition;
         }
+
+
     }
     #endregion
 
