@@ -104,7 +104,6 @@ public class AnimatorHandler : MonoBehaviour
     {
         if (anim.GetBool("isInteracting") ==  false)
         {
-
             return;
         }
 

@@ -74,10 +74,7 @@ public class PlayerLocomotion : MonoBehaviour
 
     public void HandleMovement(float delta)
     {
-        if (inputHandler.rollFlag)
-        {
-            return;
-        }
+        
         moveDirection = cameraObject.forward * inputHandler.vertical;
         moveDirection += cameraObject.right * inputHandler.horizontal;
         moveDirection.Normalize();
@@ -105,6 +102,8 @@ public class PlayerLocomotion : MonoBehaviour
 
     public void HandleRolling(float delta)
     {
+
+        //Close Rigidbody when roll (havent done)
         if (animatorHandler.anim.GetBool("isInteracting"))
             return;
 
@@ -117,6 +116,7 @@ public class PlayerLocomotion : MonoBehaviour
             {
                 animatorHandler.PlayTargetAnimation("Roll", true);
                 moveDirection.y = 0;
+                
                 Quaternion rollRotation = Quaternion.LookRotation(moveDirection);
                 myTransform.rotation = rollRotation;
             }
@@ -166,7 +166,7 @@ public class PlayerLocomotion : MonoBehaviour
                 }
                 else
                 {
-                    animatorHandler.PlayTargetAnimation("Locomotion", false);
+                    animatorHandler.PlayTargetAnimation("Empty", false);
                     inAirTimer = 0;
 
                 }
@@ -185,7 +185,7 @@ public class PlayerLocomotion : MonoBehaviour
             {
                 if (playerManager.isInteracting == false)
                 {
-                    animatorHandler.PlayTargetAnimation("Falling", true);
+                    animatorHandler.PlayTargetAnimation("Falling",false);
                 }
 
                 Vector3 vel = rigidbody.linearVelocity;
@@ -206,6 +206,15 @@ public class PlayerLocomotion : MonoBehaviour
             {
                 myTransform.position = targetPosition;
             }
+        }
+
+        if (playerManager.isInteracting || inputHandler.moveAmount > 0)
+        {
+            myTransform.position = Vector3.Lerp(myTransform.position, targetPosition, Time.deltaTime / 0.1f);
+        }
+        else
+        {
+            myTransform.position = targetPosition;
         }
     }
     #endregion
