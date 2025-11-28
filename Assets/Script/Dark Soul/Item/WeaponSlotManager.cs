@@ -8,12 +8,24 @@ public class WeaponSlotManager : MonoBehaviour
 
     private void Awake()
     {
+        Debug.Log("WeaponSlotManager Awake on: " + gameObject.name);
         WeaponHolderSlot[] weaponHolderSlots = GetComponentsInChildren<WeaponHolderSlot>();
+       
         foreach(WeaponHolderSlot weaponSlot in weaponHolderSlots)
         {
+            
             if (weaponSlot.isSlot)
             {
+                
                 slot = weaponSlot;
+                if (slot == null)
+                {
+                    Debug.Log("slot null");
+                }
+                else
+                {
+                    Debug.Log("slot not null");
+                }
             }
         }
     }
@@ -21,6 +33,7 @@ public class WeaponSlotManager : MonoBehaviour
     #region Handle Weapon
     public void LoadWeaponOnSlot(WeaponItem weaponItem)
     {
+        
         slot.LoadWeaponModel(weaponItem);
         LoadWeaponDamageCollider();
     }

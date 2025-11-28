@@ -46,6 +46,8 @@ public class PlayerManager : MonoBehaviour
         playerLocomotion.HandleMovement(delta);
         playerLocomotion.HandleRolling(delta);
         playerLocomotion.HandleFalling(delta, playerLocomotion.moveDirection);
+
+        CheckForInteractableObject();
         inventory.HandleWeapon();
         
         
@@ -68,10 +70,31 @@ public class PlayerManager : MonoBehaviour
         inputHandler.weaponFlag = false;
         inputHandler.lightInput = false;
         inputHandler.heavyInput = false;
+        inputHandler.interactInput = false;
 
         if (isInAir)
         {
             playerLocomotion.inAirTimer = playerLocomotion.inAirTimer + Time.deltaTime;
+        }
+    }
+
+    public void CheckForInteractableObject()
+    {
+        RaycastHit hit;
+        if(Physics.SphereCast(transform.position,0.3f,transform.forward, out hit, 1f, cameraHandler.ignoreLayers))
+        {
+            if(hit.collider.tag == "Interactable")
+            {
+               Interactable interactable = hit.collider.GetComponent<Interactable>();
+                if(interactable != null)
+                {
+                    string interactableText = interactable.interactableText;
+                    if (inputHandler.interactInput)
+                    {
+                        hit.collider.GetComponent<Interactable>().Interact(this);
+                    }
+                }
+            }
         }
     }
 }

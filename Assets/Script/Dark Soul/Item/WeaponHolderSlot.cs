@@ -31,6 +31,7 @@ public class WeaponHolderSlot : MonoBehaviour
         GameObject model = Instantiate(weaponItem.modelPrefab) as GameObject;
         if (model != null)
         {
+            Debug.Log("Model != null");
             if (parentOverride != null)
             {
                 model.transform.parent = parentOverride;

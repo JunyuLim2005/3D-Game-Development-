@@ -23,6 +23,7 @@ public class InputHandler : MonoBehaviour
     public bool weaponFlag;
     public bool lightInput;
     public bool heavyInput;
+    public bool interactInput;
 
     public bool comboFlag;
 
@@ -61,6 +62,7 @@ public class InputHandler : MonoBehaviour
         SprintInput(delta);
         KatanaInput(delta);
         AttackInput(delta);
+        InteractInput(delta);
     }
 
     private void MoveInput(float delta)
@@ -130,6 +132,16 @@ public class InputHandler : MonoBehaviour
         if (heavyInput)
         {
             playerAttack.HandleHeavyAttack(inventory.weapon);
+        }
+    }
+
+    private void InteractInput(float delta)
+    {
+        interactInput = inputActions.PlayerActions.Interact.IsPressed();
+
+        if (interactInput)
+        {
+
         }
     }
 }

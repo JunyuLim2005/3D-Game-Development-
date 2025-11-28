@@ -1,3 +1,5 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerInventory : MonoBehaviour
@@ -8,14 +10,23 @@ public class PlayerInventory : MonoBehaviour
 
     public WeaponItem weapon;
 
+    public List<WeaponItem> weaponsInventory;
+
     private void Awake()
     {
         weaponSlotManager = GetComponentInChildren<WeaponSlotManager>();
         playerManager = GetComponentInChildren<PlayerManager>();
         inputHandler = GetComponentInChildren<InputHandler>();
+        
+
+    }
+
+    private void Start()
+    {
         weaponSlotManager.LoadWeaponOnSlot(weapon);
     }
 
+    //Hide Weapon
     public void HandleWeapon()
     {
         //if (inputHandler.weaponFlag)
