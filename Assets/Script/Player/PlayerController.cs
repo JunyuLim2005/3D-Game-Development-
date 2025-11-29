@@ -70,7 +70,7 @@ public class PlayerController : MonoBehaviour
         }
 
         float currentSpeed = isSprinting ? moveSpeed * sprintMultiplier : moveSpeed;
-        var velocity = moveDirection * moveSpeed;
+        var velocity = moveDirection * currentSpeed;
         velocity.y = ySpeed;
 
         characterController.Move(velocity * Time.deltaTime);

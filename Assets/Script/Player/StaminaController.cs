@@ -7,7 +7,7 @@ public class StaminaController : MonoBehaviour
     private float currentStamina;
     private float sprintCostPerSecond = 20.0f;
     private float attackStaminaCost = 25.0f;
-    private RawImage StaminaBar;
+    [SerializeField] private RawImage StaminaBar;
     private RectTransform StaminaBarRect;
     private float originalWidth;
 
@@ -17,7 +17,7 @@ public class StaminaController : MonoBehaviour
         currentStamina = maxStamina;
         if(StaminaBar != null )
         {
-            StaminaBarRect = GetComponent<RectTransform>();
+            StaminaBarRect = StaminaBar.GetComponent<RectTransform>();
             if( StaminaBarRect != null )
             {
                 originalWidth = StaminaBarRect.sizeDelta.x;
