@@ -1,7 +1,4 @@
 using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine.Rendering;
 
 
 public class CameraController : MonoBehaviour
@@ -18,10 +15,10 @@ public class CameraController : MonoBehaviour
     [SerializeField] bool invertX = false;
     [SerializeField] bool invertY = false;
 
-    float invertXVal,invertYVal;
+    float invertXVal, invertYVal;
 
     float rotationX, rotationY;
-    
+
     private void Start()
     {
         Cursor.visible = false;
@@ -32,14 +29,14 @@ public class CameraController : MonoBehaviour
         invertXVal = (invertX) ? -1 : 1;
         invertYVal = (invertY) ? -1 : 1;
 
-        rotationX += Input.GetAxis("Mouse Y") * invertYVal *rotationSpeed;
+        rotationX += Input.GetAxis("Mouse Y") * invertYVal * rotationSpeed;
         rotationX = Mathf.Clamp(rotationX, minVerticalAngle, maxVerticalAngle);
 
         rotationY += Input.GetAxis("Mouse X") * invertXVal * rotationSpeed;
 
         var targetRotation = Quaternion.Euler(rotationX, rotationY, 0);
 
-        var focusPosition = followTarget.position + new Vector3(framingOffset.x,framingOffset.y);
+        var focusPosition = followTarget.position + new Vector3(framingOffset.x, framingOffset.y);
 
         transform.position = focusPosition - targetRotation * new Vector3(0, 0, distance);
         transform.rotation = targetRotation;

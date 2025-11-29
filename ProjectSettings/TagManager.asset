@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Weapon
   - Enemy
+  - Interactable
   layers:
   - Default
   - TransparentFX
@@ -17,8 +18,8 @@ TagManager:
   - Player
   - Enemy
   - PlayerHitBox
-  - EnemyHitBox
-  - Character
+  - Controller
+  - 
   - 
   - 
   - 
