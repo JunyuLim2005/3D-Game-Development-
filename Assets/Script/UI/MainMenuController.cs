@@ -1,3 +1,4 @@
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -6,6 +7,7 @@ public class MainMenuController : MonoBehaviour
 {
 
     private string gameSceneName = "UI test";
+    private float ExitTime = 0.5f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -26,7 +28,15 @@ public class MainMenuController : MonoBehaviour
 
     public void ExitGame()
     {
+        AudioSource audioSource = GetComponent<AudioSource>();
         Debug.Log("Game quiting");
+       
+        StartCoroutine(QuitDelay());
+    }
+
+    private IEnumerator QuitDelay()
+    {
+        yield return new WaitForSeconds(ExitTime);
         UnityEditor.EditorApplication.isPlaying = false;
         Application.Quit();
     }
