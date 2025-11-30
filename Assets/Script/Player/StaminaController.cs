@@ -11,7 +11,7 @@ public class StaminaController : MonoBehaviour
     private float attackStaminaCost = 25.0f;
 
     [SerializeField] private float staminaRecoveryTime = 30.0f;
-    [SerializeField] private float recoveryDelay = 1.0f;
+    [SerializeField] private float recoveryDelay = 2.5f;
 
     [SerializeField] private RawImage StaminaBar;
     private RectTransform StaminaBarRect;
