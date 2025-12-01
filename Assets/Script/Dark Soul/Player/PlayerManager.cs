@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class PlayerManager : MonoBehaviour
+public class PlayerManager : CharacterManager
 {
     InputHandler inputHandler;
     Animator anim;
@@ -71,6 +71,7 @@ public class PlayerManager : MonoBehaviour
         inputHandler.lightInput = false;
         inputHandler.heavyInput = false;
         inputHandler.interactInput = false;
+        anim.applyRootMotion = false;
 
         if (isInAir)
         {

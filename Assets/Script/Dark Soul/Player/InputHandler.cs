@@ -1,3 +1,4 @@
+using Unity.Cinemachine;
 using UnityEngine;
 
 
@@ -10,6 +11,7 @@ public class InputHandler : MonoBehaviour
     public float mouseX;
     public float mouseY;
 
+    CameraHandler cameraHandler;
     PlayerManager playerManager;
     PlayerControls inputActions;
     PlayerAttack playerAttack;
@@ -27,12 +29,17 @@ public class InputHandler : MonoBehaviour
 
     public bool comboFlag;
 
+    public bool lockOnFlag;
+    public bool lockOnInput;
+    public bool leftLockInput;
+    public bool rightLockInput;
 
     Vector2 movementInput;
     Vector2 cameraInput;
 
     private void Awake()
     {
+        cameraHandler = FindAnyObjectByType<CameraHandler>();
         playerManager = GetComponent<PlayerManager>();
         playerAttack= GetComponent<PlayerAttack>();
         inventory= GetComponent<PlayerInventory>();
@@ -63,6 +70,7 @@ public class InputHandler : MonoBehaviour
         KatanaInput(delta);
         AttackInput(delta);
         InteractInput(delta);
+        LockOnInput();
     }
 
     private void MoveInput(float delta)
@@ -76,7 +84,7 @@ public class InputHandler : MonoBehaviour
 
     private void RollInput(float delta)
     {
-        rollInput = inputActions.PlayerActions.Roll.IsPressed();
+        rollInput = inputActions.PlayerActions.Roll.triggered;
 
         if (rollInput)
         {
@@ -137,12 +145,56 @@ public class InputHandler : MonoBehaviour
 
     private void InteractInput(float delta)
     {
-        interactInput = inputActions.PlayerActions.Interact.IsPressed();
+        interactInput = inputActions.PlayerActions.Interact.triggered;
+    }
 
-        if (interactInput)
+    private void LockOnInput()
+    {
+        lockOnInput = inputActions.PlayerActions.LockOn.IsPressed();
+        leftLockInput = inputActions.PlayerMovement.LockOnLeft.IsPressed();
+        rightLockInput = inputActions.PlayerMovement.LockOnRight.IsPressed();
+
+        if (lockOnInput && !lockOnFlag )
         {
+            lockOnInput = false;
+           
+            cameraHandler.HandleLockOn();
+            if(cameraHandler.nearestLockOnTarget != null)
+            {
+                cameraHandler.currentLockOnTarget = cameraHandler.nearestLockOnTarget;
+                lockOnFlag = true;
+            }
 
+        }else if(lockOnInput && lockOnFlag)
+        {
+            lockOnInput=false;
+            lockOnFlag = false;
+            cameraHandler.ClearLockOn();
         }
+
+        if(lockOnFlag && leftLockInput)
+        {
+            leftLockInput=false;
+            cameraHandler.HandleLockOn();
+            if (cameraHandler.leftLockTarget != null)
+            {
+                cameraHandler.currentLockOnTarget=cameraHandler.leftLockTarget;
+
+            }
+        }
+
+        if (lockOnFlag && rightLockInput)
+        {
+            rightLockInput = false;
+            cameraHandler.HandleLockOn();
+            if (cameraHandler.rightLockTarget != null)
+            {
+                cameraHandler.currentLockOnTarget = cameraHandler.rightLockTarget;
+
+            }
+        }
+
+        cameraHandler.SetCameraHeight();
     }
 }
 

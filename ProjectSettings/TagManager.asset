@@ -16,7 +16,7 @@ TagManager:
   - UI
   - Obstacles
   - Player
-  - Enemy
+  - Enviroment
   - PlayerHitBox
   - Controller
   - Character
