@@ -24,8 +24,7 @@ public class CameraController : MonoBehaviour
     
     private void Start()
     {
-        Cursor.visible = false;
-        Cursor.lockState = CursorLockMode.Locked;
+        setCursorLocked(true); 
     }
     private void Update()
     {
@@ -45,5 +44,10 @@ public class CameraController : MonoBehaviour
         transform.rotation = targetRotation;
     }
 
+    public void setCursorLocked(bool locked)
+    {
+        Cursor.visible = !locked;
+        Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
+    }
     public Quaternion PlaneRotation => Quaternion.Euler(0, rotationY, 0);
 }

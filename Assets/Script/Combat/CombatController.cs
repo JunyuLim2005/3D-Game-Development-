@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class CombatController : MonoBehaviour
 {
@@ -13,6 +14,11 @@ public class CombatController : MonoBehaviour
     {
         if (Input.GetButtonDown("Attack"))
         {
+            if(EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            {
+                return;
+            }
+
             meeleFighter.TryToAttack();
         }
     }

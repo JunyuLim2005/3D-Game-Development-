@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class InventoryController : MonoBehaviour
 {
+    [SerializeField] CameraController cameraController;
+
     [SerializeField] private GameObject inventoryPanel;
     [SerializeField] private KeyCode toggleKey = KeyCode.I;
 
@@ -16,10 +18,15 @@ public class InventoryController : MonoBehaviour
     {
         audioSource = gameObject.AddComponent<AudioSource>();
 
-        if(inventoryPanel == null)
+        if(inventoryPanel != null)
         {
             inventoryPanel.SetActive(false);
             isInventoryOpen = false;
+        }
+
+        if(cameraController != null)
+        {
+            cameraController.setCursorLocked(true);
         }
     }
 
@@ -38,6 +45,14 @@ public class InventoryController : MonoBehaviour
         isInventoryOpen = !isInventoryOpen;
         inventoryPanel.SetActive(isInventoryOpen);
 
+        if(cameraController != null)
+        {
+            cameraController.setCursorLocked(!isInventoryOpen ? true : false);
+        }
+
+       
         audioSource.PlayOneShot(isInventoryOpen ? openInventorySound : closeInventorySound);
+
+
     }
 }
