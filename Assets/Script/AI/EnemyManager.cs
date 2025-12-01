@@ -4,11 +4,12 @@ public class EnemyManager : CharacterManager
 {
     EnemyLocomotionManager enemyLocomotionManager;
     EnemyAnimatorManager enemyAnimatorManager;
+    EnemyStats enemyStats;
+
+    public State currentState;
+    public CharacterStats currentTarget;
 
     public bool isPreformingAction;
-
-    public EnemyAttackAction[] enemyAttack;
-    public EnemyAttackAction currentAttack;
 
     [Header("A.I Settings")]
     public float detectionRadius = 20;
@@ -24,6 +25,7 @@ public class EnemyManager : CharacterManager
     {
         enemyLocomotionManager = GetComponent<EnemyLocomotionManager>();
         enemyAnimatorManager = GetComponentInChildren<EnemyAnimatorManager>();
+        enemyStats = GetComponent<EnemyStats>();
     }
 
     private void Update()
@@ -33,28 +35,25 @@ public class EnemyManager : CharacterManager
 
     private void FixedUpdate()
     {
-        HandleCurrentAction();    
+        HandleStateMachine();    
     }
 
-    private void HandleCurrentAction()
+    private void HandleStateMachine()
     {
-        if(enemyLocomotionManager.currentTarget != null)
+        if(currentState != null)
         {
-            enemyLocomotionManager.distanceFromTarget = Vector3.Distance(enemyLocomotionManager.currentTarget.transform.position, transform.position);
-        }
+            State nextState = currentState.Tick(this, enemyStats, enemyAnimatorManager);
 
-        if(enemyLocomotionManager.currentTarget == null)
-        {
-            enemyLocomotionManager.HandleDetection();
+            if(nextState != null)
+            {
+                SwitchToNextState(nextState);
+            }
         }
-        else if(enemyLocomotionManager.distanceFromTarget > enemyLocomotionManager.stoppingDistance)
-        {
-            enemyLocomotionManager.HandleMoveToTarget();
-        }
-        else if (enemyLocomotionManager.distanceFromTarget <= enemyLocomotionManager.stoppingDistance)
-        {
-            AttackTarget();
-        }
+    }
+
+    private void SwitchToNextState(State state)
+    {
+        currentState = state;
     }
 
     private void HandleRecoveryTimer()
@@ -76,6 +75,7 @@ public class EnemyManager : CharacterManager
 
     private void AttackTarget()
     {
+        /*
         if (isPreformingAction) return;
 
         if(currentAttack == null)
@@ -89,9 +89,11 @@ public class EnemyManager : CharacterManager
             enemyAnimatorManager.PlayTargetAnimation(currentAttack.actionAnimation, true);
             currentAttack = null;
         }
+        */
     }
     private void GetNewAttack()
     {
+        /*
         Vector3 targetsDirection = enemyLocomotionManager.currentTarget.transform.position - transform.position;
         float viewableAngle = Vector3.Angle(targetsDirection, transform.forward);
         enemyLocomotionManager.distanceFromTarget = Vector3.Distance(enemyLocomotionManager.currentTarget.transform.position, transform.position);
@@ -136,6 +138,7 @@ public class EnemyManager : CharacterManager
 
             }
         }
+        */
     }
     #endregion
 }
