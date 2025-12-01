@@ -14,8 +14,8 @@ public class EnemyManager : CharacterManager
     public float detectionRadius = 20;
 
     //The higher and lower respectively these angles
-    public float minimumDetectionAngle = 50;
-    public float maximumDetectionAngle = -50;
+    public float minimumDetectionAngle = -50;
+    public float maximumDetectionAngle = 50;
 
     //the enemy atk cd
     public float currentRecoveryTime = 0;

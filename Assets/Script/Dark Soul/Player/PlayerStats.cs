@@ -2,8 +2,6 @@ using UnityEngine;
 
 public class PlayerStats : CharacterStats
 {
-    public int healthLvl = 1;
-    
 
     public HealthBar healthBar;
     AnimatorHandler animatorHandler;
@@ -21,7 +19,7 @@ public class PlayerStats : CharacterStats
 
     private int SetMaxHealthFromHealthLvl()
     {
-       maxHealth = healthLvl * 100;
+       maxHealth = healthLevel * 100;
         return maxHealth;
     }
 

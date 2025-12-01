@@ -32,6 +32,7 @@ public class EnemyLocomotionManager : MonoBehaviour
 
     public void HandleDetection()
     {
+
         Collider[] colliders = Physics.OverlapSphere(transform.position, enemyManager.detectionRadius, detectionLayer);
 
         for (int i = 0; i < colliders.Length; i++)
@@ -40,6 +41,7 @@ public class EnemyLocomotionManager : MonoBehaviour
 
             if (characterStats != null)
             {
+
                 //Check for team ID
                 Vector3 targetDirection = characterStats.transform.position - transform.position;
                 float viewableAngle = Vector3.Angle(targetDirection, transform.forward);
