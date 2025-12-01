@@ -19,8 +19,8 @@ public class EnemyLocomotionManager : MonoBehaviour
     private void Awake()
     {
         enemyManager = GetComponent<EnemyManager>();
-        enemyAnimatorManager = GetComponent<EnemyAnimatorManager>();
-        navmeshAgent = GetComponentInChildren<NavMeshAgent>();
+        enemyAnimatorManager = GetComponentInChildren<EnemyAnimatorManager>();
+        navmeshAgent = GetComponent<NavMeshAgent>();
         enemyRigidBody = GetComponent<Rigidbody>();
     }
 
@@ -79,8 +79,8 @@ public class EnemyLocomotionManager : MonoBehaviour
         }
 
         HandleRotateTowardsTarget();
-        navmeshAgent.transform.localPosition = Vector3.zero;
-        navmeshAgent.transform.localRotation = Quaternion.identity;
+        //navmeshAgent.transform.localPosition = Vector3.zero;
+        //navmeshAgent.transform.localRotation = Quaternion.identity;
 
     }
 

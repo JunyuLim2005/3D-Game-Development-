@@ -1,10 +1,9 @@
 using UnityEngine;
 
-public class PlayerStats : MonoBehaviour
+public class PlayerStats : CharacterStats
 {
     public int healthLvl = 1;
-    public int maxHealth;
-    public int currentHealth;
+    
 
     public HealthBar healthBar;
     AnimatorHandler animatorHandler;

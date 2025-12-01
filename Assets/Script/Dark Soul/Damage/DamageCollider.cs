@@ -39,7 +39,7 @@ public class DamageCollider : MonoBehaviour
 
         if (other.CompareTag("Enemy"))
         {
-            EnemyStatus enemyStats = other.GetComponent<EnemyStatus>();
+            EnemyStats enemyStats = other.GetComponent<EnemyStats>();
             if (enemyStats != null)
             {
                 enemyStats.TakeDamage(currentWeaponDamage);

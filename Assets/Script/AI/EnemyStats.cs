@@ -2,12 +2,11 @@ using UnityEngine;
 
 public class EnemyStats : CharacterStats
 {
-
     Animator animator;
 
     private void Awake()
     {
-        animator = GetComponent<Animator>();
+        animator = GetComponentInChildren<Animator>();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -28,21 +27,21 @@ public class EnemyStats : CharacterStats
         if (currentHealth <= 0)
         {
             currentHealth = 0;
-            animator.Play("death1");
+            animator.Play("Death");
         }
 
     }
 
-    public void TakeDamege(int damage)
+    public void TakeDamage(int damage)
     {
         currentHealth = currentHealth - damage;
 
-        animator.Play("gethit1");
+        animator.Play("Damage");
 
         if(currentHealth <= 0)
         {
             currentHealth = 0;
-            animator.Play("death1");
+            animator.Play("Death");
         }
     }
 }

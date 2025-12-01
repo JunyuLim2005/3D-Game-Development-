@@ -23,7 +23,7 @@ public class EnemyManager : CharacterManager
     private void Awake()
     {
         enemyLocomotionManager = GetComponent<EnemyLocomotionManager>();
-        enemyAnimatorManager = GetComponent<EnemyAnimatorManager>();
+        enemyAnimatorManager = GetComponentInChildren<EnemyAnimatorManager>();
     }
 
     private void Update()

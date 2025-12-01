@@ -6,8 +6,8 @@ public class EnemyAnimatorManager : AnimatorManager
 
     private void Awake()
     {
-        anim = GetComponent<Animator>();
-        enemyLocomotionManager = GetComponent<EnemyLocomotionManager>();
+        anim = GetComponentInChildren<Animator>();
+        enemyLocomotionManager = GetComponentInParent<EnemyLocomotionManager>();
     }
 
     private void OnAimatorMove()
