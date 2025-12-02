@@ -2,21 +2,21 @@ using UnityEngine;
 
 public class EnemyAnimatorManager : AnimatorManager
 {
-    EnemyManager enemyManager;
+    EnemyLocomotionManager enemyLocomotionManager;
 
     private void Awake()
     {
         anim = GetComponentInChildren<Animator>();
-        enemyManager = GetComponentInParent<EnemyManager>();
+        enemyLocomotionManager = GetComponentInParent<EnemyLocomotionManager>();
     }
 
-    private void OnAnimatorMove()
+    private void OnAimatorMove()
     {
         float delta = Time.deltaTime;
-        enemyManager.enemyRigidBody.linearDamping = 0;
+        enemyLocomotionManager.enemyRigidBody.linearDamping = 0;
         Vector3 deltaPosition = anim.deltaPosition;
         deltaPosition.y = 0;
         Vector3 velocity = deltaPosition / delta;
-        enemyManager.enemyRigidBody.linearVelocity = velocity;
+        enemyLocomotionManager.enemyRigidBody.linearVelocity = velocity;
     }
 }

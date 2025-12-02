@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.AI;
 
 public class EnemyManager : CharacterManager
 {
@@ -7,22 +6,17 @@ public class EnemyManager : CharacterManager
     EnemyAnimatorManager enemyAnimatorManager;
     EnemyStats enemyStats;
 
-    public Rigidbody enemyRigidBody;
-    public NavMeshAgent navmeshAgent;
     public State currentState;
     public CharacterStats currentTarget;
 
     public bool isPreformingAction;
-    public float distanceFromTarget;
-    public float rotationSpeed = 25;
-    public float maximumAttackRange = 1.5f;
 
     [Header("A.I Settings")]
     public float detectionRadius = 20;
+
     //The higher and lower respectively these angles
     public float minimumDetectionAngle = -50;
     public float maximumDetectionAngle = 50;
-    public float viewableAngle;
 
     //the enemy atk cd
     public float currentRecoveryTime = 0;
@@ -32,14 +26,6 @@ public class EnemyManager : CharacterManager
         enemyLocomotionManager = GetComponent<EnemyLocomotionManager>();
         enemyAnimatorManager = GetComponentInChildren<EnemyAnimatorManager>();
         enemyStats = GetComponent<EnemyStats>();
-        navmeshAgent = GetComponent<NavMeshAgent>();
-        enemyRigidBody = GetComponent<Rigidbody>();
-        navmeshAgent.enabled = false;
-    }
-
-    private void Start()
-    {
-        enemyRigidBody.isKinematic = false;
     }
 
     private void Update()
@@ -85,6 +71,76 @@ public class EnemyManager : CharacterManager
         }
     }
 
+    #region Attacks
+
+    private void AttackTarget()
+    {
+        /*
+        if (isPreformingAction) return;
+
+        if(currentAttack == null)
+        {
+            GetNewAttack();
+        }
+        else
+        {
+            isPreformingAction = true;
+            currentRecoveryTime = currentAttack.recoveryTime;
+            enemyAnimatorManager.PlayTargetAnimation(currentAttack.actionAnimation, true);
+            currentAttack = null;
+        }
+        */
+    }
+    private void GetNewAttack()
+    {
+        /*
+        Vector3 targetsDirection = enemyLocomotionManager.currentTarget.transform.position - transform.position;
+        float viewableAngle = Vector3.Angle(targetsDirection, transform.forward);
+        enemyLocomotionManager.distanceFromTarget = Vector3.Distance(enemyLocomotionManager.currentTarget.transform.position, transform.position);
+
+        int maxScore = 0;
+        for(int i = 0; i < enemyAttack.Length; i++)
+        {
+            EnemyAttackAction enemyAttackAction = enemyAttack[i];
+
+            if(enemyLocomotionManager.distanceFromTarget <= enemyAttackAction.maximumDistanceNeededToAttack
+                && enemyLocomotionManager.distanceFromTarget >= enemyAttackAction.minimumAttackAngle)
+            {
+                if(viewableAngle <= enemyAttackAction.maximunAttackAngle && viewableAngle >= enemyAttackAction.minimumAttackAngle)
+                {
+                    maxScore += enemyAttackAction.attackScore;
+                }
+            }
+        }
+
+        int randomValue = Random.Range(0, maxScore);
+        int tempporaryScore = 0;
+
+        for(int i = 0; i < enemyAttack.Length; i++)
+        {
+            EnemyAttackAction enemyAttackAction = enemyAttack[i];
+
+            if (enemyLocomotionManager.distanceFromTarget <= enemyAttackAction.maximumDistanceNeededToAttack
+                && enemyLocomotionManager.distanceFromTarget >= enemyAttackAction.minimumDistanceNeededToAttack)
+            {
+                if (viewableAngle <= enemyAttackAction.maximunAttackAngle && viewableAngle >= enemyAttackAction.minimumAttackAngle)
+                {
+                    if (currentAttack != null)
+                        return;
+
+                    tempporaryScore += enemyAttackAction.attackScore;
+
+                    if(tempporaryScore > randomValue)
+                    {
+                        currentAttack = enemyAttackAction;
+                    }
+                }
+
+            }
+        }
+        */
+    }
+    #endregion
 }
 
 
