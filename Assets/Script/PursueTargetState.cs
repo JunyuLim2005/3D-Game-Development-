@@ -20,13 +20,14 @@ public class PursueTargetState : State
         if (enemyManager.distanceFromTarget > enemyManager.maximumAttackRange)
         {
             enemyAnimatorManager.anim.SetFloat("Vertical", 1, 0.1f, Time.deltaTime);
+            enemyManager.navmeshAgent.SetDestination(enemyManager.currentTarget.transform.position);
+
         }
 
         HandleRotateTowardsTarget(enemyManager);
-        enemyManager.navmeshAgent.transform.localPosition = Vector3.zero;
-        enemyManager.navmeshAgent.transform.localRotation = Quaternion.identity;
+        enemyManager.navmeshAgent.SetDestination(enemyManager.currentTarget.transform.position);
 
-        if(enemyManager.distanceFromTarget <= enemyManager.maximumAttackRange)
+        if (enemyManager.distanceFromTarget <= enemyManager.maximumAttackRange)
         {
             return combatStanceState;
         }

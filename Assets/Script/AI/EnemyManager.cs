@@ -34,7 +34,8 @@ public class EnemyManager : CharacterManager
         enemyStats = GetComponent<EnemyStats>();
         navmeshAgent = GetComponent<NavMeshAgent>();
         enemyRigidBody = GetComponent<Rigidbody>();
-        navmeshAgent.enabled = false;
+
+        navmeshAgent.enabled = true;
     }
 
     private void Start()
