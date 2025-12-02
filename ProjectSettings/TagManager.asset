@@ -3,7 +3,10 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - Weapon
+  - Enemy
+  - Interactable
   layers:
   - Default
   - TransparentFX
@@ -12,10 +15,10 @@ TagManager:
   - Water
   - UI
   - Obstacles
-  - 
-  - 
-  - 
-  - 
+  - Player
+  - Enviroment
+  - PlayerHitBox
+  - Controller
   - 
   - 
   - 
