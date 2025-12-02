@@ -4,10 +4,12 @@ public class PlayerAttack : MonoBehaviour
 {
     AnimatorHandler animatorHandler;
     InputHandler inputHandler;
+    PlayerStats playerStats;
     public string lastAttack;
 
     private void Awake()
     {
+        playerStats = GetComponent<PlayerStats>();
         inputHandler = GetComponent<InputHandler>();
         animatorHandler = GetComponentInChildren<AnimatorHandler>();
     }
@@ -16,6 +18,7 @@ public class PlayerAttack : MonoBehaviour
     {
         if (inputHandler.comboFlag)
         {
+            playerStats.calCurrentDmg(playerStats.strength * 1.1);
             animatorHandler.anim.SetBool("canDoCombo", false);
             if (lastAttack == weapon.light_Attack_1)
             {
@@ -26,6 +29,7 @@ public class PlayerAttack : MonoBehaviour
 
     public void HandleLightAttack(WeaponItem weapon)
     {
+        playerStats.calCurrentDmg(playerStats.strength * 1);
         animatorHandler.PlayTargetAnimation(weapon.light_Attack_1, true);
         lastAttack = weapon.light_Attack_1;
     }
@@ -33,6 +37,7 @@ public class PlayerAttack : MonoBehaviour
 
     public void HandleHeavyAttack(WeaponItem weapon)
     {
+        playerStats.calCurrentDmg(playerStats.strength * 2);
         animatorHandler.PlayTargetAnimation(weapon.heavy_Attack_1, true);
         lastAttack= weapon.heavy_Attack_1;
     }
