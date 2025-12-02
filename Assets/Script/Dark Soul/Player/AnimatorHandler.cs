@@ -7,6 +7,7 @@ public class AnimatorHandler : MonoBehaviour
     public Animator anim;
     public InputHandler inputHandler;
     public PlayerLocomotion playerLocomotion;
+    Collider collider;
     int vertical;
     int horizontal;
     public bool camRotate;
@@ -19,6 +20,8 @@ public class AnimatorHandler : MonoBehaviour
         playerLocomotion = GetComponentInParent<PlayerLocomotion>();
         vertical = Animator.StringToHash("Vertical");
         horizontal = Animator.StringToHash("Horizontal");
+        collider = GetComponentInParent<CapsuleCollider>();
+
     }
 
     public void UpdateAnimatorValues(float verticalMovement, float horizontalMovement, bool isSprinting)
@@ -110,6 +113,18 @@ public class AnimatorHandler : MonoBehaviour
         anim.SetBool("canDoCombo", false);
 
     }
+
+
+    public void EnableCapsuleCollider()
+    {
+        collider.enabled = true;
+    }
+
+    public void DisableCapsuleCollider()
+    {
+        collider.enabled = false;
+    }
+
     private void OnAnimatorMove()
     {
         if (anim.GetBool("isInteracting") ==  false)

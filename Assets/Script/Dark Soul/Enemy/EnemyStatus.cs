@@ -3,8 +3,8 @@ using UnityEngine;
 public class EnemyStatus : MonoBehaviour
 {
     [SerializeField]public int healthLvl = 10;
-    public int maxHealth;
-    public int currentHealth;
+    public double maxHealth;
+    public double currentHealth;
 
 
     Animator animator;
@@ -19,13 +19,13 @@ public class EnemyStatus : MonoBehaviour
         currentHealth = maxHealth;
     }
 
-    private int SetMaxHealthFromHealthLvl()
+    private double SetMaxHealthFromHealthLvl()
     {
         maxHealth = healthLvl * 80;
         return maxHealth;
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(double damage)
     {
         currentHealth = currentHealth - damage;
         animator.Play("Damage");
