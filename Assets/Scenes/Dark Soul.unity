@@ -186,7 +186,7 @@ PrefabInstance:
       objectReference: {fileID: 9100000, guid: 61d9c93fb9092b64184ffdbb1e160c05, type: 2}
     - target: {fileID: 5866666021909216657, guid: 0f8e3ca0c220ff14b94500dd21060a99, type: 3}
       propertyPath: m_ApplyRootMotion
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -342,7 +342,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1328279539}
-  - {fileID: 369659632}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &292556919
@@ -575,14 +574,14 @@ Transform:
   m_GameObject: {fileID: 369659628}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: 1.7895399, y: -0.65411, z: 3.4099998}
+  m_LocalPosition: {x: 3.62, y: 0.029999971, z: 11.72}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 140208811}
   - {fileID: 1512775626}
   - {fileID: 692389488}
-  m_Father: {fileID: 186297066}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!114 &369659634
 MonoBehaviour:
@@ -614,10 +613,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f90619c13380674c8c2f371a01b3aca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyLocomotionManager
-  enemyRigidBody: {fileID: 0}
-  distanceFromTarget: 0
-  stoppingDistance: 1
-  rotationSpeed: 25
+  detectionLayer:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!114 &369659636
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -631,12 +629,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
   lockOnTransform: {fileID: 1512775626}
+  enemyRigidBody: {fileID: 0}
+  navmeshAgent: {fileID: 0}
   currentState: {fileID: 1796205489}
   currentTarget: {fileID: 0}
   isPreformingAction: 0
+  distanceFromTarget: 0
+  rotationSpeed: 25
+  maximumAttackRange: 1.5
   detectionRadius: 20
   minimumDetectionAngle: -50
   maximumDetectionAngle: 50
+  viewableAngle: 0
   currentRecoveryTime: 0
 --- !u!195 &369659637
 NavMeshAgent:
@@ -704,6 +708,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74bbbcac82dbccf4b95b41666c6074d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackState
+  combatStanceState: {fileID: 959166460}
+  enemyAttack:
+  - {fileID: 11400000, guid: 6734376f58b3a064aae326373e67b1b3, type: 2}
+  - {fileID: 11400000, guid: 7c0b9168bf5674e4d84486cecbe845fa, type: 2}
+  currentAttack: {fileID: 0}
 --- !u!1 &426595798
 GameObject:
   m_ObjectHideFlags: 0
@@ -1325,6 +1334,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38b430afa95b28b4db59983d0a2f2331, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatStanceState
+  attackState: {fileID: 386572363}
+  pursueTargetState: {fileID: 1318811432}
 --- !u!1 &971193402
 GameObject:
   m_ObjectHideFlags: 0
@@ -1808,6 +1819,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 386f82fe5ca5e00439a1424c1528a709, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PursueTargetState
+  combatStanceState: {fileID: 959166460}
 --- !u!1 &1328279538
 GameObject:
   m_ObjectHideFlags: 0
@@ -2259,3 +2271,4 @@ SceneRoots:
   - {fileID: 292556925}
   - {fileID: 428629033}
   - {fileID: 186297066}
+  - {fileID: 369659632}
