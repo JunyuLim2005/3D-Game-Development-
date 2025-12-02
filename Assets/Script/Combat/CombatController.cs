@@ -12,7 +12,7 @@ public class CombatController : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetButtonDown("Attack"))
+        if (Input.GetButtonDown("Attack1"))
         {
             if(EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
             {

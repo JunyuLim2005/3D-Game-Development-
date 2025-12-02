@@ -1,6 +1,4 @@
 using UnityEngine;
-using System.Collections;
-using System.Collections.Generic;
 
 
 [CreateAssetMenu(menuName = "Combat System/Create a new Attack")]

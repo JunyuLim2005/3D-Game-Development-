@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2156cc3315cb68a488dc5cc4e5ea29ec, type: 3}
+  m_Name: "\u9EC4\u6CC9\u5200"
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponItem
+  itemIcon: {fileID: 0}
+  itemName: Katana
+  modelPrefab: {fileID: 3439642462391757394, guid: 819db1518a116ad4fa72e3be1c66a6c9, type: 3}
+  isUnarmed: 0
+  light_Attack_1: LightAttack1
+  light_Attack_2: LightAttack2
+  heavy_Attack_1: HeavyAttack1
+  lightAttack1Dmg: 15
+  heavyAttack1Dmg: 30
