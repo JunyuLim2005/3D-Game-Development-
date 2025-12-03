@@ -19,7 +19,7 @@ public class CombatController : MonoBehaviour
                 return;
             }
 
-            meeleFighter.TryToAttack();
+            meeleFighter.TryToAttack(2);
         }
     }
 }

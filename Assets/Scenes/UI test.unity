@@ -1405,7 +1405,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: d16c8e8cf32bcb344bb0f36376fff906, type: 3}
+  m_Texture: {fileID: 2800000, guid: f6b73805fb800254195f4f597b43210e, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -1490,7 +1490,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea7be046e9b86004ba7500f1721910ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeeleFighter
-  attacks: []
+  attacks1: []
+  attacks2: []
   katana: {fileID: 0}
 --- !u!1 &705442931
 GameObject:
@@ -3111,10 +3112,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea7be046e9b86004ba7500f1721910ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeeleFighter
-  attacks:
-  - {fileID: 11400000, guid: 01acc209f42a62d448a6a81c7c26b49c, type: 2}
-  - {fileID: 11400000, guid: 088827d0c0d5e274c88a642c02294793, type: 2}
-  - {fileID: 11400000, guid: c7377cfb557c89c46bd6f6bb49a550cb, type: 2}
+  attacks1: []
+  attacks2: []
   katana: {fileID: 678358957}
 --- !u!114 &1653250986
 MonoBehaviour:
@@ -5466,7 +5465,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea7be046e9b86004ba7500f1721910ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MeeleFighter
-  attacks: []
+  attacks1: []
+  attacks2: []
   katana: {fileID: 0}
 --- !u!4 &5901452235513563690
 Transform:

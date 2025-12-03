@@ -50,7 +50,7 @@ public class MeeleFighter : MonoBehaviour
                 return;
             }
 
-            StartCoroutine(Attack());
+            StartCoroutine(Attack1());
         }
         else if( attackState  == AttackState.Impact || attackState == AttackState.Cooldown)
         {
@@ -99,7 +99,7 @@ public class MeeleFighter : MonoBehaviour
                 if (doCombo)
                 {
                     doCombo = false;
-                    comboCount = (comboCount + 1) % attacks.Count;
+                    combo1Count = (combo1Count + 1) % attacks1.Count;
                     if(staminaController != null && !staminaController.ConsumeAttackStamina())
                     {
                         Debug.Log("Not enough attack to combo");
@@ -107,7 +107,7 @@ public class MeeleFighter : MonoBehaviour
                     }
                     else
                     {
-                        StartCoroutine(Attack());
+                        StartCoroutine(Attack1());
                         yield break;
                     }
 
