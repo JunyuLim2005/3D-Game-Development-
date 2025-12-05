@@ -183,7 +183,7 @@ PrefabInstance:
     - target: {fileID: 5866666021909216657, guid: 0f8e3ca0c220ff14b94500dd21060a99, type: 3}
       propertyPath: m_Controller
       value: 
-      objectReference: {fileID: 9100000, guid: 61d9c93fb9092b64184ffdbb1e160c05, type: 2}
+      objectReference: {fileID: 9100000, guid: f5a03cf42012a604997c6e9e7a85c922, type: 2}
     - target: {fileID: 5866666021909216657, guid: 0f8e3ca0c220ff14b94500dd21060a99, type: 3}
       propertyPath: m_ApplyRootMotion
       value: 1
@@ -562,9 +562,9 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 2
+  m_Height: 1.9342524
   m_Direction: 1
-  m_Center: {x: 0, y: 1, z: 0}
+  m_Center: {x: 0, y: 0.9671262, z: 0}
 --- !u!4 &369659632
 Transform:
   m_ObjectHideFlags: 0
@@ -573,8 +573,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 369659628}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.03555976, z: -0, w: 0.9993676}
-  m_LocalPosition: {x: 3.5166528, y: 0.029999971, z: 11.471096}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.8, y: 0, z: 9.24}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -582,7 +582,7 @@ Transform:
   - {fileID: 1512775626}
   - {fileID: 692389488}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 4.076, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &369659634
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -631,9 +631,10 @@ MonoBehaviour:
   lockOnTransform: {fileID: 1512775626}
   enemyRigidBody: {fileID: 0}
   navmeshAgent: {fileID: 0}
-  currentState: {fileID: 1796205489}
+  currentState: {fileID: 2008743675}
   currentTarget: {fileID: 0}
   isPreformingAction: 0
+  isInteracting: 0
   distanceFromTarget: 0
   rotationSpeed: 25
   maximumAttackRange: 1.5
@@ -1168,10 +1169,11 @@ Transform:
   m_GameObject: {fileID: 692389487}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 1.25, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2008743676}
   - {fileID: 1796205488}
   - {fileID: 1318811431}
   - {fileID: 959166459}
@@ -2180,6 +2182,58 @@ MonoBehaviour:
   detectionLayer:
     serializedVersion: 2
     m_Bits: 2048
+--- !u!1 &2008743674
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2008743676}
+  - component: {fileID: 2008743675}
+  m_Layer: 0
+  m_Name: Ambush State
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2008743675
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2008743674}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 302853a598a490d478a9d0ced121cc32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AmbushState
+  isSleeping: 1
+  detectionRadius: 2.5
+  sleepAnimation: Sleep
+  wakeAnimation: Wake Up
+  detectionLayer:
+    serializedVersion: 2
+    m_Bits: 2048
+  purseTargetState: {fileID: 1318811432}
+--- !u!4 &2008743676
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2008743674}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 692389488}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &7065712191428058004
 PrefabInstance:
   m_ObjectHideFlags: 0

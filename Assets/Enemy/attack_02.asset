@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a878f1d97a25bc49b798068a3735c94, type: 3}
   m_Name: attack_02
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttackAction
-  actionAnimation: LightAttack2
+  actionAnimation: EnemyLightAttack2
   attackScore: 3
   recoveryTime: 2
   maximunAttackAngle: 35

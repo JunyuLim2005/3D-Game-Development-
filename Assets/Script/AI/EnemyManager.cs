@@ -3,6 +3,7 @@ using UnityEngine.AI;
 
 public class EnemyManager : CharacterManager
 {
+    //component
     EnemyLocomotionManager enemyLocomotionManager;
     EnemyAnimatorManager enemyAnimatorManager;
     EnemyStats enemyStats;
@@ -12,7 +13,11 @@ public class EnemyManager : CharacterManager
     public State currentState;
     public CharacterStats currentTarget;
 
+    //use to trigger
     public bool isPreformingAction;
+    public bool isInteracting;
+
+    //purse value
     public float distanceFromTarget;
     public float rotationSpeed = 25;
     public float maximumAttackRange = 1.5f;
@@ -46,6 +51,8 @@ public class EnemyManager : CharacterManager
     private void Update()
     {
         HandleRecoveryTimer();
+
+        isInteracting = enemyAnimatorManager.anim.GetBool("isInteracting");
     }
 
     private void FixedUpdate()
