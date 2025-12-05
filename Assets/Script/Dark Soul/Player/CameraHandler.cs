@@ -33,8 +33,8 @@ public class CameraHandler : MonoBehaviour
     public float cameraSphereRadius = 0.2f;
     public float cameraCollisionOffset = 0.2f;
     public float minimumCollisionOffset = 0.2f;
-    public float lockedPivotPosition = 2.25f;
-    public float unlockedPivotPosition = 1.65f;
+    public float lockedPivotPosition = 6.5f;
+    public float unlockedPivotPosition = 4.5f;
 
     //Lock On
     List<CharacterManager> availableTarget = new List<CharacterManager>();
