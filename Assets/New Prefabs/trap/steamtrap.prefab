@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8786688017591445816}
   - component: {fileID: 3636936221481565048}
   - component: {fileID: 2095493555901213498}
+  - component: {fileID: 8788168668009671177}
   m_Layer: 0
   m_Name: steamtrap
   m_TagString: Untagged
@@ -4933,3 +4934,19 @@ MonoBehaviour:
   damage: 10
   interval: 0.5
   steamActive: 1
+--- !u!114 &8788168668009671177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 644963960745668608}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c08a6c65a6047664fa6233c7c4acb949, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SteamController
+  steamFX: {fileID: 8727530346168088847}
+  trap: {fileID: 2095493555901213498}
+  sprayDuration: 2
+  waitDuration: 3
