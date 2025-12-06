@@ -200,9 +200,13 @@ public class PlayerLocomotion : MonoBehaviour
 
             if (playerManager.isInAir)
             {
-                if (inAirTimer > 0.3f)
+                if (inAirTimer > 0.3f && inAirTimer < 2.0f)
                 {
                     animatorHandler.PlayTargetAnimation("Land", true);
+                    inAirTimer = 0;
+                }else if(inAirTimer > 2.0f)
+                {
+                    animatorHandler.PlayTargetAnimation("Death", true);
                     inAirTimer = 0;
                 }
                 else
