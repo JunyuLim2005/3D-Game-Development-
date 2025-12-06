@@ -1,107 +1,100 @@
 using UnityEngine;
-
 public class AttackState : State
 {
     public CombatStanceState combatStanceState;
 
     public EnemyAttackAction[] enemyAttack;
     public EnemyAttackAction currentAttack;
+
     public override State Tick(EnemyManager enemyManager, EnemyStats enemyStats, EnemyAnimatorManager enemyAnimatorManager)
     {
-        //Select one of our many attack based on attack scores
-        //if the selected attack is not able to be used because of bad angle or distance, select a new attack
-        //set our recovery timer to the attacks recovery time
-        //return the combat stance state
+        // Can't attack while performing another action
+        if (enemyManager.isPreformingAction)
+            return combatStanceState;
 
-        Vector3 targetDirection = enemyManager.currentTarget.transform.position - transform.position;
-        float viewableAngle = Vector3.Angle(targetDirection, transform.forward);
+        Vector3 targetDirection = enemyManager.currentTarget.transform.position - enemyManager.transform.position;
+        float distanceFromTarget = Vector3.Distance(enemyManager.currentTarget.transform.position, enemyManager.transform.position);
+        float viewableAngle = Vector3.Angle(targetDirection, enemyManager.transform.forward);
 
-        if (enemyManager.isPreformingAction) return combatStanceState;
-
-
-        if(currentAttack != null)
-        {
-            //if we are too close to the enemy to preform current attack, get new attack
-            if(enemyManager.distanceFromTarget < currentAttack.minimumDistanceNeededToAttack)
-            {
-                return this;
-            }
-            //if we are close enough to attack, them let us procced
-            else if(enemyManager.distanceFromTarget < currentAttack.maximumDistanceNeededToAttack)
-            {
-                //if our enemy is within our attack viewable angle, we attack
-                if(enemyManager.viewableAngle <= currentAttack.maximunAttackAngle &&
-                    enemyManager.viewableAngle >= currentAttack.minimumAttackAngle)
-                {
-                    if(enemyManager.currentRecoveryTime <= 0 && enemyManager.isPreformingAction == false)
-                    {
-                        enemyAnimatorManager.anim.SetFloat("Vertical", 0, 0.1f, Time.deltaTime);
-                        enemyAnimatorManager.anim.SetFloat("Horizontal", 0, 0.1f, Time.deltaTime);
-                        enemyAnimatorManager.PlayTargetAnimation(currentAttack.actionAnimation, true);
-                        enemyManager.isPreformingAction = true;
-                        enemyManager.currentRecoveryTime = currentAttack.recoveryTime;
-                        currentAttack = null;
-                        return combatStanceState;
-                    }
-                }
-
-            }
-        }
-        else
+        // If we don't have an attack selected, choose one
+        if (currentAttack == null)
         {
             GetNewAttack(enemyManager);
+            return this;
+        }
+
+        // Too close for this attack ¨ reselect
+        if (distanceFromTarget < currentAttack.minimumDistanceNeededToAttack)
+        {
+            currentAttack = null;
+            return this;
+        }
+
+        // Attackable distance
+        if (distanceFromTarget <= currentAttack.maximumDistanceNeededToAttack)
+        {
+            // Check angle
+            if (viewableAngle <= currentAttack.maximunAttackAngle &&
+                viewableAngle >= currentAttack.minimumAttackAngle)
+            {
+                if (enemyManager.currentRecoveryTime <= 0)
+                {
+                    enemyAnimatorManager.anim.SetFloat("Vertical", 0, 0.1f, Time.deltaTime);
+                    enemyAnimatorManager.anim.SetFloat("Horizontal", 0, 0.1f, Time.deltaTime);
+
+                    enemyAnimatorManager.PlayTargetAnimation(currentAttack.actionAnimation, true);
+
+                    enemyManager.isPreformingAction = true;
+                    enemyManager.currentRecoveryTime = currentAttack.recoveryTime;
+
+                    currentAttack = null;
+                    return combatStanceState;
+                }
+            }
         }
 
         return combatStanceState;
-
     }
+
     private void GetNewAttack(EnemyManager enemyManager)
     {
-
-        Vector3 targetsDirection = enemyManager.currentTarget.transform.position - transform.position;
-        float viewableAngle = Vector3.Angle(targetsDirection, transform.forward);
-        enemyManager.distanceFromTarget = Vector3.Distance(enemyManager.currentTarget.transform.position, transform.position);
-
+        Vector3 targetDirection =  enemyManager.currentTarget.transform.position - enemyManager.transform.position;
+        float viewableAngle = Vector3.Angle(targetDirection, enemyManager.transform.forward);
+        float distanceFromTarget = Vector3.Distance(enemyManager.currentTarget.transform.position, enemyManager.transform.position);
         int maxScore = 0;
-        for (int i = 0; i < enemyAttack.Length; i++)
-        {
-            EnemyAttackAction enemyAttackAction = enemyAttack[i];
 
-            if (enemyManager.distanceFromTarget <= enemyAttackAction.maximumDistanceNeededToAttack
-                && enemyManager.distanceFromTarget >= enemyAttackAction.minimumAttackAngle)
-            {
-                if (viewableAngle <= enemyAttackAction.maximunAttackAngle && viewableAngle >= enemyAttackAction.minimumAttackAngle)
-                {
-                    maxScore += enemyAttackAction.attackScore;
-                }
-            }
+        // First pass: calculate total score
+        foreach (EnemyAttackAction attack in enemyAttack)
+        {
+            if (IsValidAttack(distanceFromTarget, viewableAngle, attack))
+                maxScore += attack.attackScore;
         }
+
+        if (maxScore == 0) return;
 
         int randomValue = Random.Range(0, maxScore);
-        int tempporaryScore = 0;
+        int tempScore = 0;
 
-        for (int i = 0; i < enemyAttack.Length; i++)
+        // Second pass: choose attack by weighted score
+        foreach (EnemyAttackAction attack in enemyAttack)
         {
-            EnemyAttackAction enemyAttackAction = enemyAttack[i];
-
-            if (enemyManager.distanceFromTarget <= enemyAttackAction.maximumDistanceNeededToAttack
-                && enemyManager.distanceFromTarget >= enemyAttackAction.minimumDistanceNeededToAttack)
+            if (IsValidAttack(distanceFromTarget, viewableAngle, attack))
             {
-                if (viewableAngle <= enemyAttackAction.maximunAttackAngle && viewableAngle >= enemyAttackAction.minimumAttackAngle)
+                tempScore += attack.attackScore;
+                if (tempScore > randomValue)
                 {
-                    if (currentAttack != null)
-                        return;
-
-                    tempporaryScore += enemyAttackAction.attackScore;
-
-                    if (tempporaryScore > randomValue)
-                    {
-                        currentAttack = enemyAttackAction;
-                    }
+                    currentAttack = attack;
+                    return;
                 }
-
             }
         }
+    }
 
+    private bool IsValidAttack(float distance, float angle, EnemyAttackAction attack)
+    {
+        return distance <= attack.maximumDistanceNeededToAttack &&
+               distance >= attack.minimumDistanceNeededToAttack &&
+               angle <= attack.maximunAttackAngle &&
+               angle >= attack.minimumAttackAngle;
     }
 }

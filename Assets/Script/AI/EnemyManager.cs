@@ -10,6 +10,7 @@ public class EnemyManager : CharacterManager
 
     public Rigidbody enemyRigidBody;
     public NavMeshAgent navmeshAgent;
+
     public State currentState;
     public CharacterStats currentTarget;
 
@@ -27,7 +28,6 @@ public class EnemyManager : CharacterManager
     //The higher and lower respectively these angles
     public float minimumDetectionAngle = -50;
     public float maximumDetectionAngle = 50;
-    public float viewableAngle;
 
     //the enemy atk cd
     public float currentRecoveryTime = 0;
