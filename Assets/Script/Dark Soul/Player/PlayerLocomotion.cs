@@ -28,6 +28,8 @@ public class PlayerLocomotion : MonoBehaviour
     [SerializeField] float rotationSpeed = 10;
     [SerializeField] float fallingSpeed = 35;
 
+    public CapsuleCollider characterCollider;
+    public CapsuleCollider characterColliderBlockerCollider;
 
     private void Awake()
     {
@@ -48,6 +50,7 @@ public class PlayerLocomotion : MonoBehaviour
         playerManager.isGrounded = true;
         ignoreForGroundCheck = ~(1 << 8 | 1 << 11);
 
+        Physics.IgnoreCollision(characterCollider, characterColliderBlockerCollider, true);
     }
     #region Movement
     Vector3 normalVector;

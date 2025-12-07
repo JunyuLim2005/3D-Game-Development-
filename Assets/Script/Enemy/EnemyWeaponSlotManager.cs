@@ -2,35 +2,20 @@ using UnityEngine;
 
 public class EnemyWeaponSlotManager : MonoBehaviour
 {
-    WeaponHolderSlot weaponHandSlot;
+    public DamageCollider weaponDamageCollider;
 
-    DamageCollider damageCollider;
-
-    public void LoadWeaponOnSlot(WeaponItem weapon, bool isSlot)
+    private void Awake()
     {
-        if (isSlot)
-        {
-            weaponHandSlot.LoadWeaponModel(weapon);
-            LoadWeaponDamageCollider(true);
-        }
-    }
-
-    public void LoadWeaponDamageCollider(bool isSlot)
-    {
-        if (isSlot)
-        {
-            damageCollider = weaponHandSlot.currentWeaponModel.GetComponent<DamageCollider>();
-        }
-        
+        weaponDamageCollider = GetComponentInChildren<DamageCollider>();
     }
 
     public void OpenDamageCollider()
     {
-        damageCollider.EnableDamageCollider();
+        weaponDamageCollider.EnableDamageCollider();
     }
 
     public void CloseDamageCollider()
     {
-        damageCollider.DisableDamageCollider();
+        weaponDamageCollider.DisableDamageCollider();
     }
 }

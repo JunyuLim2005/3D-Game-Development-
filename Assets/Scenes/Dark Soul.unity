@@ -172,6 +172,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -1283408554089789195, guid: 0f8e3ca0c220ff14b94500dd21060a99, type: 3}
+      propertyPath: m_Name
+      value: Paladin_J_Nordstrom_Sword
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 0f8e3ca0c220ff14b94500dd21060a99, type: 3}
       propertyPath: m_Name
       value: Paladin WProp J Nordstrom
@@ -179,6 +183,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 0f8e3ca0c220ff14b94500dd21060a99, type: 3}
       propertyPath: m_TagString
       value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 1051571768989249988, guid: 0f8e3ca0c220ff14b94500dd21060a99, type: 3}
+      propertyPath: m_Name
+      value: Paladin_J_Nordstrom
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 0f8e3ca0c220ff14b94500dd21060a99, type: 3}
       propertyPath: m_Controller
@@ -198,6 +206,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0f8e3ca0c220ff14b94500dd21060a99, type: 3}
       insertIndex: -1
       addedObject: {fileID: 557303329}
+    - targetCorrespondingSourceObject: {fileID: 1051571768989249988, guid: 0f8e3ca0c220ff14b94500dd21060a99, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1943152560}
+    - targetCorrespondingSourceObject: {fileID: 1051571768989249988, guid: 0f8e3ca0c220ff14b94500dd21060a99, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1943152559}
   m_SourcePrefab: {fileID: 100100000, guid: 0f8e3ca0c220ff14b94500dd21060a99, type: 3}
 --- !u!4 &140208811 stripped
 Transform:
@@ -347,6 +361,11 @@ Transform:
   - {fileID: 1328279539}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &289353191 stripped
+CapsuleCollider:
+  m_CorrespondingSourceObject: {fileID: 2261259150384964865, guid: e98bb2cabf1eaa542b06d8f4f43f49aa, type: 3}
+  m_PrefabInstance: {fileID: 7065712191428058004}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &292556919
 GameObject:
   m_ObjectHideFlags: 0
@@ -511,7 +530,7 @@ GameObject:
   - component: {fileID: 369659635}
   - component: {fileID: 369659634}
   - component: {fileID: 369659637}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: Enemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -617,6 +636,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f90619c13380674c8c2f371a01b3aca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyLocomotionManager
+  characterCollider: {fileID: 369659630}
+  characterColliderBlockerCollider: {fileID: 1219279273}
   detectionLayer:
     serializedVersion: 2
     m_Bits: 0
@@ -1122,6 +1143,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3150d789d03b374c97a738bff0dfcb3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyWeaponSlotManager
+  weaponDamageCollider: {fileID: 0}
 --- !u!1 &566283672
 GameObject:
   m_ObjectHideFlags: 0
@@ -2307,7 +2329,7 @@ GameObject:
   - component: {fileID: 1719543453}
   - component: {fileID: 1719543455}
   - component: {fileID: 1719543454}
-  m_Layer: 11
+  m_Layer: 12
   m_Name: Character Collider Blocker
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2351,7 +2373,7 @@ CapsuleCollider:
   m_Radius: 0.5
   m_Height: 2
   m_Direction: 1
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!54 &1719543455
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2426,7 +2448,47 @@ MonoBehaviour:
   pursueTargetState: {fileID: 1318811432}
   detectionLayer:
     serializedVersion: 2
-    m_Bits: 2048
+    m_Bits: 128
+--- !u!1 &1943152556 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1051571768989249988, guid: 0f8e3ca0c220ff14b94500dd21060a99, type: 3}
+  m_PrefabInstance: {fileID: 140208806}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1943152559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1943152556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3623d75d86d6cb1428ad785532aaf4ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageCollider
+  dmgCollider: {fileID: 0}
+  currentWeaponDamage: 25
+--- !u!65 &1943152560
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1943152556}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.30037224, y: 0.09195961, z: 1.014206}
+  m_Center: {x: 0.796285, y: 1.4112254, z: 0.24547864}
 --- !u!1 &2008743674
 GameObject:
   m_ObjectHideFlags: 0
@@ -2462,7 +2524,7 @@ MonoBehaviour:
   wakeAnimation: Wake Up
   detectionLayer:
     serializedVersion: 2
-    m_Bits: 2048
+    m_Bits: 128
   purseTargetState: {fileID: 1318811432}
 --- !u!4 &2008743676
 Transform:
@@ -2497,7 +2559,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3999558603276049462, guid: e98bb2cabf1eaa542b06d8f4f43f49aa, type: 3}
       propertyPath: m_Layer
-      value: 11
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4557507630541890362, guid: e98bb2cabf1eaa542b06d8f4f43f49aa, type: 3}
       propertyPath: lockOnTransform
@@ -2507,6 +2569,14 @@ PrefabInstance:
       propertyPath: healthBar
       value: 
       objectReference: {fileID: 1210059303}
+    - target: {fileID: 8078666502812874817, guid: e98bb2cabf1eaa542b06d8f4f43f49aa, type: 3}
+      propertyPath: characterCollider
+      value: 
+      objectReference: {fileID: 289353191}
+    - target: {fileID: 8078666502812874817, guid: e98bb2cabf1eaa542b06d8f4f43f49aa, type: 3}
+      propertyPath: characterColliderBlockerCollider
+      value: 
+      objectReference: {fileID: 1719543454}
     - target: {fileID: 9196854241482233263, guid: e98bb2cabf1eaa542b06d8f4f43f49aa, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.399
