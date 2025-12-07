@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 8230124557835939096}
   - component: {fileID: 3449542791091259640}
   - component: {fileID: 1462324010329974540}
+  - component: {fileID: 4613106413016925976}
   - component: {fileID: 6363606286088668937}
   m_Layer: 0
   m_Name: Chest
@@ -247,6 +248,28 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.56, y: 0.7878107, z: 1.684189}
   m_Center: {x: -0.13, y: 0.3951007, z: 0.00000023841858}
+--- !u!64 &4613106413016925976
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4069344152777107091}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -69760931014144829, guid: c28b6e9d8bd0ea947a5e9486150c2a17, type: 3}
 --- !u!65 &6363606286088668937
 BoxCollider:
   m_ObjectHideFlags: 0

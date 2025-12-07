@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6314595893280828622}
   - component: {fileID: 2094501117562001468}
   m_Layer: 0
-  m_Name: TorchHighPoly
+  m_Name: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
