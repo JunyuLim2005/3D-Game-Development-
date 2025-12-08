@@ -70,11 +70,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5521712150349565211, guid: 22f72f122dfecfe41bc301f345b57a5d, type: 3}
       propertyPath: m_Name
-      value: TorchHighPoly (5) Variant
+      value: "TorchHighPoly (\u81EA\u52A8\u4EAE\u8D77\uFF09"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6671340109176549912, guid: 22f72f122dfecfe41bc301f345b57a5d, type: 3}
+      propertyPath: m_Range
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 6671340109176549912, guid: 22f72f122dfecfe41bc301f345b57a5d, type: 3}
       propertyPath: m_Enabled
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6671340109176549912, guid: 22f72f122dfecfe41bc301f345b57a5d, type: 3}
+      propertyPath: m_Intensity
+      value: 100
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -11,10 +11,7 @@ TagManager:
   - TorchTrigger
   - TorchTrigger2
   - Torch2
-  - TorchTrigger3
-  - Torch3
-  - 4
-  - 42
+  - RainSystem
   layers:
   - Default
   - TransparentFX
