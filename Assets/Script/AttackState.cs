@@ -6,15 +6,20 @@ public class AttackState : State
     public EnemyAttackAction[] enemyAttack;
     public EnemyAttackAction currentAttack;
 
+
     public override State Tick(EnemyManager enemyManager, EnemyStats enemyStats, EnemyAnimatorManager enemyAnimatorManager)
     {
-        // Can't attack while performing another action
-        if (enemyManager.isPreformingAction)
-            return combatStanceState;
+        if (enemyStats.isDead) return this;
 
         Vector3 targetDirection = enemyManager.currentTarget.transform.position - enemyManager.transform.position;
         float distanceFromTarget = Vector3.Distance(enemyManager.currentTarget.transform.position, enemyManager.transform.position);
         float viewableAngle = Vector3.Angle(targetDirection, enemyManager.transform.forward);
+
+        HandleRotateTowardsTarget(enemyManager);
+
+        // Can't attack while performing another action
+        if (enemyManager.isPreformingAction)
+            return combatStanceState;
 
         // If we don't have an attack selected, choose one
         if (currentAttack == null)
@@ -96,5 +101,36 @@ public class AttackState : State
                distance >= attack.minimumDistanceNeededToAttack &&
                angle <= attack.maximunAttackAngle &&
                angle >= attack.minimumAttackAngle;
+    }
+
+    private void HandleRotateTowardsTarget(EnemyManager enemyManager)
+    {
+        //Rotate manually
+        if (enemyManager.isPreformingAction)
+        {
+            Vector3 direction = enemyManager.currentTarget.transform.position - transform.position;
+            direction.y = 0;
+            direction.Normalize();
+
+            if (direction == Vector3.zero)
+            {
+                direction = transform.forward;
+            }
+
+            Quaternion targetRotation = Quaternion.LookRotation(direction);
+            enemyManager.transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, enemyManager.rotationSpeed / Time.deltaTime);
+        }
+        //Rotate with pathfinding (navmesh) 
+        else
+        {
+            Vector3 relativeDirection = transform.InverseTransformDirection(enemyManager.navmeshAgent.desiredVelocity);
+            Vector3 targetVelocity = enemyManager.enemyRigidBody.linearVelocity;
+
+            enemyManager.navmeshAgent.enabled = true;
+            enemyManager.navmeshAgent.SetDestination(enemyManager.currentTarget.transform.position);
+            enemyManager.enemyRigidBody.linearVelocity = targetVelocity;
+            enemyManager.transform.rotation = Quaternion.Slerp(enemyManager.transform.rotation, enemyManager.navmeshAgent.transform.rotation, enemyManager.rotationSpeed / Time.deltaTime);
+        }
+
     }
 }

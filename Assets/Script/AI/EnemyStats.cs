@@ -22,18 +22,10 @@ public class EnemyStats : CharacterStats
         return maxHealth;
     }
 
-    public void Update()
-    {
-        if (currentHealth <= 0)
-        {
-            currentHealth = 0;
-            animator.Play("Death");
-        }
-
-    }
-
     public void TakeDamage(int damage)
     {
+        if (isDead) return;
+
         currentHealth = currentHealth - damage;
 
         animator.Play("Damage");
@@ -42,8 +34,24 @@ public class EnemyStats : CharacterStats
         {
             currentHealth = 0;
             animator.Play("Death");
+            isDead = true;
+
+            EnemyManager enemyManager = GetComponent<EnemyManager>();
+
+            // change to dead state
+            enemyManager.currentState = enemyManager.deadstate;
+
+            // stop the ai movement
+            enemyManager.navmeshAgent.enabled = false;
+            enemyManager.enemyRigidBody.isKinematic = true;
+
+            // close the collider - 
+            Collider[] colliders = GetComponentsInChildren<Collider>();
+            foreach (Collider col in colliders)
+                col.enabled = false;
         }
     }
+
 }
 
 

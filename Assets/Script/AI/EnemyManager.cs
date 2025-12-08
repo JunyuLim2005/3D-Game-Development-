@@ -7,6 +7,7 @@ public class EnemyManager : CharacterManager
     EnemyLocomotionManager enemyLocomotionManager;
     EnemyAnimatorManager enemyAnimatorManager;
     EnemyStats enemyStats;
+    public DeadState deadstate;
 
     public Rigidbody enemyRigidBody;
     public NavMeshAgent navmeshAgent;
@@ -62,7 +63,15 @@ public class EnemyManager : CharacterManager
 
     private void HandleStateMachine()
     {
-        if(currentState != null)
+        if (enemyStats.isDead)
+        {
+            if (navmeshAgent.enabled)
+                navmeshAgent.enabled = false;
+
+            return;
+        }
+
+        if (currentState != null)
         {
             State nextState = currentState.Tick(this, enemyStats, enemyAnimatorManager);
 

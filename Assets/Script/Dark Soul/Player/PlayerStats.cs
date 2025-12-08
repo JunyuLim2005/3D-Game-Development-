@@ -25,6 +25,8 @@ public class PlayerStats : CharacterStats
 
     public void TakeDamage(int damage)
     {
+        if (isDead) return;
+
         currentHealth = currentHealth - damage;
         healthBar.SetCurrentHealth(currentHealth);
         animatorHandler.PlayTargetAnimation("Damage", true);
@@ -33,6 +35,7 @@ public class PlayerStats : CharacterStats
         {
             currentHealth = 0;
             animatorHandler.PlayTargetAnimation("Death", true);
+            isDead = true;
         }
     }
 }

@@ -5,6 +5,8 @@ public class PursueTargetState : State
     public CombatStanceState combatStanceState;
     public override State Tick(EnemyManager enemyManager, EnemyStats enemyStats, EnemyAnimatorManager enemyAnimatorManager)
     {
+        if (enemyStats.isDead) return this;
+
         //if we are preforming an action, stop our movement
         if (enemyManager.isPreformingAction)
         {
