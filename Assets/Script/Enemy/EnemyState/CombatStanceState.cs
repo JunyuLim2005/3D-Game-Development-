@@ -37,35 +37,36 @@ public class CombatStanceState : State
         }
         
     }
-
-    private void HandleRotateTowardsTarget(EnemyManager enemyManager)
+    private void HandleRotateTowardsTarget(EnemyManager enemy)
     {
-        //Rotate manually
-        if (enemyManager.isPreformingAction)
+        if (enemy.isPreformingAction)
         {
-            Vector3 direction = enemyManager.currentTarget.transform.position - transform.position;
-            direction.y = 0;
-            direction.Normalize();
+            Vector3 dir = enemy.currentTarget.transform.position - enemy.transform.position;
+            dir.y = 0;
 
-            if (direction == Vector3.zero)
+            if (dir.sqrMagnitude > 0.1f)
             {
-                direction = transform.forward;
+                Quaternion targetRot = Quaternion.LookRotation(dir);
+                enemy.transform.rotation = Quaternion.Slerp(
+                    enemy.transform.rotation,
+                    targetRot,
+                    enemy.rotationSpeed * Time.deltaTime
+                );
             }
-
-            Quaternion targetRotation = Quaternion.LookRotation(direction);
-            enemyManager.transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, enemyManager.rotationSpeed / Time.deltaTime);
+            return;
         }
-        //Rotate with pathfinding (navmesh) 
-        else
+
+        Vector3 agentDir = enemy.navmeshAgent.desiredVelocity;
+        agentDir.y = 0;
+
+        if (agentDir.sqrMagnitude > 0.1f)
         {
-            Vector3 relativeDirection = transform.InverseTransformDirection(enemyManager.navmeshAgent.desiredVelocity);
-            Vector3 targetVelocity = enemyManager.enemyRigidBody.linearVelocity;
-
-            enemyManager.navmeshAgent.enabled = true;
-            enemyManager.navmeshAgent.SetDestination(enemyManager.currentTarget.transform.position);
-            enemyManager.enemyRigidBody.linearVelocity = targetVelocity;
-            enemyManager.transform.rotation = Quaternion.Slerp(enemyManager.transform.rotation, enemyManager.navmeshAgent.transform.rotation, enemyManager.rotationSpeed / Time.deltaTime);
+            Quaternion targetRot = Quaternion.LookRotation(agentDir);
+            enemy.transform.rotation = Quaternion.Slerp(
+                enemy.transform.rotation,
+                targetRot,
+                enemy.rotationSpeed * Time.deltaTime
+            );
         }
-
     }
 }

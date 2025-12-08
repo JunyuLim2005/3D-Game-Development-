@@ -42,11 +42,14 @@ public class EnemyManager : CharacterManager
         enemyRigidBody = GetComponent<Rigidbody>();
 
         navmeshAgent.enabled = true;
+        navmeshAgent.updateRotation = false;
+        navmeshAgent.updateUpAxis = false;
     }
 
     private void Start()
     {
-        enemyRigidBody.isKinematic = false;
+        enemyRigidBody.isKinematic = true;
+        enemyRigidBody.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
     }
 
     private void Update()

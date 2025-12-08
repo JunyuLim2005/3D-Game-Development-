@@ -9,7 +9,7 @@ public class EnemyAnimatorManager : AnimatorManager
         anim = GetComponentInChildren<Animator>();
         enemyManager = GetComponentInParent<EnemyManager>();
     }
-
+    /*
     private void OnAnimatorMove()
     {
         float delta = Time.deltaTime;
@@ -19,4 +19,16 @@ public class EnemyAnimatorManager : AnimatorManager
         Vector3 velocity = deltaPosition / delta;
         enemyManager.enemyRigidBody.linearVelocity = velocity;
     }
+    */
+
+    public void OnAnimatorMove()
+    {
+        if (anim.applyRootMotion)
+        {
+            Vector3 velocity = anim.deltaPosition / Time.deltaTime;
+            enemyManager.enemyRigidBody.linearVelocity = velocity;
+        }
+    }
+
+
 }
