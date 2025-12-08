@@ -107,7 +107,7 @@ GameObject:
   - component: {fileID: 4613106413016925976}
   - component: {fileID: 6363606286088668937}
   m_Layer: 0
-  m_Name: Chest
+  m_Name: "Chest\u5B9D\u7BB1"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
