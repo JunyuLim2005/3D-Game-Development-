@@ -12,6 +12,8 @@ TagManager:
   - TorchTrigger2
   - Torch2
   - RainSystem
+  - In
+  - Out
   layers:
   - Default
   - TransparentFX
