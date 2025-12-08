@@ -116,6 +116,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -3874696090649780707, guid: c0bf337e70aa16e459c1a486a5c4f231, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b05c1d4b0136dc94f8f28f85e6892e21, type: 2}
     - target: {fileID: 112185944798143324, guid: c0bf337e70aa16e459c1a486a5c4f231, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.088863e-10
@@ -132,6 +136,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Spear Trap_export
       objectReference: {fileID: 0}
+    - target: {fileID: 5457089489884083727, guid: c0bf337e70aa16e459c1a486a5c4f231, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b05c1d4b0136dc94f8f28f85e6892e21, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
