@@ -14,6 +14,7 @@ public class PlayerLocomotion : MonoBehaviour
     public new Rigidbody rigidbody;
     public GameObject normalCamera;
     public CapsuleCollider capsule;
+    public Vector3 rollDirection;
 
     [Header("Ground & Air Detection Stats")]
     [SerializeField] float groundDetectionRayStartPoint = 0.7f;
@@ -28,6 +29,8 @@ public class PlayerLocomotion : MonoBehaviour
     [SerializeField] float rotationSpeed = 10;
     [SerializeField] float fallingSpeed = 35;
 
+    public CapsuleCollider characterCollider;
+    public CapsuleCollider characterColliderBlockerCollider;
 
     private void Awake()
     {
@@ -48,6 +51,7 @@ public class PlayerLocomotion : MonoBehaviour
         playerManager.isGrounded = true;
         ignoreForGroundCheck = ~(1 << 8 | 1 << 11);
 
+        Physics.IgnoreCollision(characterCollider, characterColliderBlockerCollider, true);
     }
     #region Movement
     Vector3 normalVector;
@@ -78,7 +82,7 @@ public class PlayerLocomotion : MonoBehaviour
             else
             {
                 Vector3 rotationDirection = moveDirection;
-                rotationDirection = cameraHandler.currentLockOnTarget.position - transform.position;
+                rotationDirection = cameraHandler.currentLockOnTarget.transform.position - transform.position;
                 rotationDirection.y = 0;
                 rotationDirection.Normalize();
                 Quaternion tr = Quaternion.LookRotation(rotationDirection);
@@ -143,27 +147,24 @@ public class PlayerLocomotion : MonoBehaviour
 
     public void HandleRolling(float delta)
     {
-
-        //Close Rigidbody when roll (havent done)
         if (animatorHandler.anim.GetBool("isInteracting"))
             return;
 
         if (inputHandler.rollFlag)
         {
-            moveDirection = cameraObject.forward * inputHandler.vertical;
-            moveDirection += cameraObject.right * inputHandler.horizontal;
+            rollDirection = cameraObject.forward * inputHandler.vertical +
+                            cameraObject.right * inputHandler.horizontal;
 
-            if (inputHandler.moveAmount > 0)
-            {
-                animatorHandler.PlayTargetAnimation("Roll", true);
-                moveDirection.y = 0;
-                
-                Quaternion rollRotation = Quaternion.LookRotation(moveDirection);
-                myTransform.rotation = rollRotation;
-            }
+            if (rollDirection.sqrMagnitude < 0.1f)
+                rollDirection = myTransform.forward;
+
+            rollDirection.y = 0;
+            rollDirection.Normalize();
+
+            animatorHandler.PlayTargetAnimation("Dash", true);
+
+            myTransform.rotation = Quaternion.LookRotation(rollDirection);
         }
-
-
     }
 
     public void HandleFalling(float delta, Vector3 moveDirection)
@@ -200,9 +201,13 @@ public class PlayerLocomotion : MonoBehaviour
 
             if (playerManager.isInAir)
             {
-                if (inAirTimer > 0.3f)
+                if (inAirTimer > 0.3f && inAirTimer < 2.0f)
                 {
                     animatorHandler.PlayTargetAnimation("Land", true);
+                    inAirTimer = 0;
+                }else if(inAirTimer > 2.0f)
+                {
+                    animatorHandler.PlayTargetAnimation("Death", true);
                     inAirTimer = 0;
                 }
                 else

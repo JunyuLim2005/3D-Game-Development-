@@ -2,12 +2,15 @@ using UnityEngine;
 
 public class WeaponSlotManager : MonoBehaviour
 {
+    PlayerManager playerManager;
     WeaponHolderSlot slot;
 
     [SerializeField] DamageCollider damageCollider; 
 
     private void Awake()
     {
+        playerManager = GetComponent<PlayerManager>();
+
         Debug.Log("WeaponSlotManager Awake on: " + gameObject.name);
         WeaponHolderSlot[] weaponHolderSlots = GetComponentsInChildren<WeaponHolderSlot>();
        

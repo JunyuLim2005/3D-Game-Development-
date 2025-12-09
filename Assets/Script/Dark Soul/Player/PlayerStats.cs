@@ -1,10 +1,8 @@
 using UnityEngine;
 
-public class PlayerStats : MonoBehaviour
+public class PlayerStats : CharacterStats
 {
     public int lvl = 1;
-    public double maxHealth;
-    public double currentHealth;
     public int strength;
     public int currentMoney;
     public double currentDmg;
@@ -42,6 +40,8 @@ public class PlayerStats : MonoBehaviour
 
     public void TakeDamage(double damage)
     {
+        if (isDead) return;
+
         currentHealth = currentHealth - damage;
         healthBar.SetCurrentHealth((float) currentHealth);
         animatorHandler.PlayTargetAnimation("Damage", true);
@@ -50,6 +50,7 @@ public class PlayerStats : MonoBehaviour
         {
             currentHealth = 0;
             animatorHandler.PlayTargetAnimation("Death", true);
+            isDead = true;
             currentMoney = 0;
         }
     }

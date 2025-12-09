@@ -26,8 +26,8 @@ TagManager:
   - Enviroment
   - PlayerHitBox
   - Controller
-  - test
-  - 
+  - Character
+  - Character Collider Blocker
   - 
   - 
   - 
