@@ -5,6 +5,7 @@ public class SimpleChest : MonoBehaviour
     [Header("基础配置")]
     public Animator chestAnimator; // 拖拽宝箱的Animator组件
     public AudioSource chestAudioSource; // 拖拽宝箱的AudioSource（可选）
+    public ParticleSystem openEffectParticle;
     public string playerTag = "Player"; // 玩家标签
     public float interactRange = 2f; // 可交互距离（2米内按E生效）
     public float destroyDelay = 5f;
@@ -41,6 +42,11 @@ public class SimpleChest : MonoBehaviour
         if (chestAudioSource != null && chestAudioSource.clip != null)
         {
             chestAudioSource.Play();
+        }
+
+        if (openEffectParticle != null)
+        {
+            openEffectParticle.Play();
         }
 
         // 5秒后销毁宝箱（消失）
