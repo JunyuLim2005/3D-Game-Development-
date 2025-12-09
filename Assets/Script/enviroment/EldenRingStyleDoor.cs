@@ -1,4 +1,6 @@
 ﻿using UnityEngine;
+using TMPro;
+using System.Collections;
 
 public class EldenRingStyleDoor : MonoBehaviour
 {
@@ -16,9 +18,15 @@ public class EldenRingStyleDoor : MonoBehaviour
     public string playerTag = "Player"; // 玩家标签（默认Player）
 
     private bool isPlayerInValidSide;   // 玩家是否在「可开门侧」的触发区
+    private bool isPlayerInOutSide;
     private bool isDoorOpened;          // 门是否已打开
     Collider doorCollider;
     GameObject doorTag;
+
+    [Header("UI 提示")]
+    public TMP_Text doorHintText;   // Canvas里的提示文字
+    private Coroutine hideHintCoroutine;
+
 
     private void Awake()
     {
@@ -27,6 +35,10 @@ public class EldenRingStyleDoor : MonoBehaviour
         doorAnim ??= GetComponent<Animator>();
         isPlayerInValidSide = false;
         isDoorOpened = false;
+
+        if (doorHintText != null)
+            doorHintText.gameObject.SetActive(false);
+
     }
 
     // 玩家进入触发区 → 判定是否在可开门侧
@@ -39,17 +51,20 @@ public class EldenRingStyleDoor : MonoBehaviour
         if (doorTag.CompareTag("Out") && doorValidSide == DoorValidSide.Out)
         {
             isPlayerInValidSide = true;
-            Debug.Log("【法环风格】玩家进入外侧（可开门侧），按E开门");
+            isPlayerInOutSide = true;   // ✅ 在 Out
+
         }
         else if (doorTag.CompareTag("In") && doorValidSide == DoorValidSide.In)
         {
             isPlayerInValidSide = true;
-            Debug.Log("【法环风格】玩家进入内侧（可开门侧），按E开门");
+            isPlayerInOutSide = false;  // ✅ 在 In
+
         }
         else
         {
             isPlayerInValidSide = false;
-            Debug.Log("【法环风格】玩家进入不可开门侧，按E无法打开");
+            isPlayerInOutSide = doorTag.CompareTag("Out");
+
         }
     }
 
@@ -59,8 +74,22 @@ public class EldenRingStyleDoor : MonoBehaviour
         if (other.transform.root.CompareTag(playerTag))
         {
             isPlayerInValidSide = false;
-            Debug.Log("【法环风格】玩家离开触发区，重置开门状态");
+            isPlayerInOutSide = false;
+
+
+            if (doorHintText != null)
+                doorHintText.gameObject.SetActive(false);
         }
+
+        if (hideHintCoroutine != null)
+        {
+            StopCoroutine(hideHintCoroutine);
+            hideHintCoroutine = null;
+        }
+
+        if (doorHintText != null)
+            doorHintText.gameObject.SetActive(false);
+
     }
 
     private void Update()
@@ -74,18 +103,43 @@ public class EldenRingStyleDoor : MonoBehaviour
             }
             else
             {
-                Debug.Log("【法环风格】这扇门无法从这一侧打开"); // 复刻法环提示
+                if (Input.GetKeyDown(KeyCode.F) && !isDoorOpened)
+                {
+                    if (!isPlayerInOutSide)
+                        return; // ❌ 不在 Out，直接什么都不做
+
+                    if (isPlayerInValidSide)
+                    {
+                        OpenDoor();
+                    }
+                    else
+                    {
+                        if (doorHintText != null)
+                        {
+                            doorHintText.text = "This door does not open from this side.";
+                            doorHintText.gameObject.SetActive(true);
+
+
+                            if (hideHintCoroutine != null)
+                                StopCoroutine(hideHintCoroutine);
+
+                            hideHintCoroutine = StartCoroutine(HideHintAfterSeconds(2f));
+                        }
+                    }
+                }
             }
+
+
         }
 
         // 可选：G键重置门状态（测试用）
         if (Input.GetKeyDown(KeyCode.G))
         {
             isDoorOpened = false;
-           
+
             if (doorCollider != null && !doorCollider.isTrigger)
                 doorCollider.enabled = true;
-            Debug.Log("【法环风格】门状态重置，可再次开门");
+
         }
     }
 
@@ -94,10 +148,21 @@ public class EldenRingStyleDoor : MonoBehaviour
     {
         isDoorOpened = true;
         doorAnim.SetTrigger(openTriggerName);
-        Debug.Log("【法环风格】按E开门，播放动画");
+
 
         // 禁用门物理碰撞（开门后不阻挡，贴合法环）
         if (doorCollider != null && !doorCollider.isTrigger)
             doorCollider.enabled = false;
     }
+
+    IEnumerator HideHintAfterSeconds(float seconds)
+    {
+        yield return new WaitForSeconds(seconds);
+
+        if (doorHintText != null)
+            doorHintText.gameObject.SetActive(false);
+
+        hideHintCoroutine = null;
+    }
+
 }
