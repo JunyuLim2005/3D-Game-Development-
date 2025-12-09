@@ -4123,6 +4123,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4890941670208215709, guid: f543bf2338e278143a231e1f567bea8a, type: 3}
   m_PrefabInstance: {fileID: 3419804814424858329}
   m_PrefabAsset: {fileID: 0}
+--- !u!136 &2116095274 stripped
+CapsuleCollider:
+  m_CorrespondingSourceObject: {fileID: 5104167219310374540, guid: 87388c0d1461e164f9ba7ad33e338cf0, type: 3}
+  m_PrefabInstance: {fileID: 4892800600538990033}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2146707624 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e9706ddfcbfdeb74eb3c9760e54e2b9b, type: 3}
@@ -4685,9 +4690,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2340901810427536604, guid: 80b157358d1137f48bdc3421e375ce59, type: 3}
-      propertyPath: m_Name
-      value: altar
+    - target: {fileID: 54337072065239931, guid: 87388c0d1461e164f9ba7ad33e338cf0, type: 3}
+      propertyPath: characterCollider
+      value: 
+      objectReference: {fileID: 2116095274}
+    - target: {fileID: 54337072065239931, guid: 87388c0d1461e164f9ba7ad33e338cf0, type: 3}
+      propertyPath: characterColliderBlockerCollider
+      value: 
+      objectReference: {fileID: 1301768581}
+    - target: {fileID: 2238871275751073437, guid: 87388c0d1461e164f9ba7ad33e338cf0, type: 3}
+      propertyPath: lvl
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3114060367973219942, guid: 80b157358d1137f48bdc3421e375ce59, type: 3}
       propertyPath: m_LocalPosition.x
