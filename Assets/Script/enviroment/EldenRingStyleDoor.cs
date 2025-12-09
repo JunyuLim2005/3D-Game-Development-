@@ -17,9 +17,13 @@ public class EldenRingStyleDoor : MonoBehaviour
 
     private bool isPlayerInValidSide;   // 玩家是否在「可开门侧」的触发区
     private bool isDoorOpened;          // 门是否已打开
+    Collider doorCollider;
+    GameObject doorTag;
 
     private void Awake()
     {
+        doorTag = this.gameObject;
+        doorCollider = GetComponent<Collider>();
         doorAnim ??= GetComponent<Animator>();
         isPlayerInValidSide = false;
         isDoorOpened = false;
@@ -29,16 +33,15 @@ public class EldenRingStyleDoor : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         // 仅响应玩家根物体（避免武器/子物体误触发）
-        GameObject playerRoot = other.transform.root.gameObject;
-        if (!playerRoot.CompareTag(playerTag)) return;
+        if (!other.CompareTag(playerTag)) return;
 
         // 判定触发区Tag，匹配门的可开侧
-        if (playerRoot.CompareTag("Out") && doorValidSide == DoorValidSide.Out)
+        if (doorTag.CompareTag("Out") && doorValidSide == DoorValidSide.Out)
         {
             isPlayerInValidSide = true;
             Debug.Log("【法环风格】玩家进入外侧（可开门侧），按E开门");
         }
-        else if (playerRoot.CompareTag("In") && doorValidSide == DoorValidSide.In)
+        else if (doorTag.CompareTag("In") && doorValidSide == DoorValidSide.In)
         {
             isPlayerInValidSide = true;
             Debug.Log("【法环风格】玩家进入内侧（可开门侧），按E开门");
@@ -63,7 +66,7 @@ public class EldenRingStyleDoor : MonoBehaviour
     private void Update()
     {
         // 核心逻辑：E键 + 门未开 + 玩家在可开门侧 → 开门
-        if (Input.GetKeyDown(KeyCode.E) && !isDoorOpened)
+        if (Input.GetKeyDown(KeyCode.F) && !isDoorOpened)
         {
             if (isPlayerInValidSide)
             {
@@ -79,7 +82,7 @@ public class EldenRingStyleDoor : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.G))
         {
             isDoorOpened = false;
-            Collider doorCollider = GetComponent<Collider>();
+           
             if (doorCollider != null && !doorCollider.isTrigger)
                 doorCollider.enabled = true;
             Debug.Log("【法环风格】门状态重置，可再次开门");
@@ -94,7 +97,6 @@ public class EldenRingStyleDoor : MonoBehaviour
         Debug.Log("【法环风格】按E开门，播放动画");
 
         // 禁用门物理碰撞（开门后不阻挡，贴合法环）
-        Collider doorCollider = GetComponent<Collider>();
         if (doorCollider != null && !doorCollider.isTrigger)
             doorCollider.enabled = false;
     }

@@ -22,7 +22,7 @@ public class SimpleChest : MonoBehaviour
     private void Update()
     {
         // 仅当：玩家在范围内 + 宝箱未打开 + 按E键 → 打开宝箱
-        if (isPlayerInRange && !isOpened && Input.GetKeyDown(KeyCode.E))
+        if (isPlayerInRange && !isOpened && Input.GetKeyDown(KeyCode.F))
         {
             OpenChest();
         }
