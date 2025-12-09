@@ -18,7 +18,7 @@ public class PlayerAttack : MonoBehaviour
     {
         if (inputHandler.comboFlag)
         {
-            playerStats.calCurrentDmg(playerStats.strength * 1.1);
+            playerStats.calCurrentDmg(playerStats.strength * 1.5);
             animatorHandler.anim.SetBool("canDoCombo", false);
             if (lastAttack == weapon.light_Attack_1)
             {

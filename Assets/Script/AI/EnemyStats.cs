@@ -16,13 +16,13 @@ public class EnemyStats : CharacterStats
         currentHealth = maxHealth;
     }
 
-    private int SetMaxHealthFromHealthLevel()
+    private double SetMaxHealthFromHealthLevel()
     {
         maxHealth = healthLevel * 10;
         return maxHealth;
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(double damage)
     {
         if (isDead) return;
 

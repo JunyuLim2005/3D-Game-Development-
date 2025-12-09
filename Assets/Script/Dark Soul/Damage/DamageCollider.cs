@@ -3,9 +3,9 @@ using UnityEngine;
 public class DamageCollider : MonoBehaviour
 {
     public Collider dmgCollider;
-    public PlayerStats playerStats;
+    PlayerStats playerStats;
 
-    public double currentDamage;
+    [SerializeField] public double currentDamage;
 
     private void Awake()
     {

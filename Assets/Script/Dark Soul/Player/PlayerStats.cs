@@ -50,6 +50,7 @@ public class PlayerStats : CharacterStats
         {
             currentHealth = 0;
             animatorHandler.PlayTargetAnimation("Death", true);
+            isDead = true;
             currentMoney = 0;
         }
     }

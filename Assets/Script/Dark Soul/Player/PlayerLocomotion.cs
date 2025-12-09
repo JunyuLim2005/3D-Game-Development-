@@ -147,14 +147,11 @@ public class PlayerLocomotion : MonoBehaviour
 
     public void HandleRolling(float delta)
     {
-        // 如果正在翻滚中就直接返回（不允许重复触发）
         if (animatorHandler.anim.GetBool("isInteracting"))
             return;
 
-        // 触发翻滚
         if (inputHandler.rollFlag)
         {
-            // 锁定翻滚方向
             rollDirection = cameraObject.forward * inputHandler.vertical +
                             cameraObject.right * inputHandler.horizontal;
 
@@ -164,10 +161,8 @@ public class PlayerLocomotion : MonoBehaviour
             rollDirection.y = 0;
             rollDirection.Normalize();
 
-            // 播放翻滚动画
-            animatorHandler.PlayTargetAnimation("Roll", true);
+            animatorHandler.PlayTargetAnimation("Dash", true);
 
-            // 角色面朝翻滚方向
             myTransform.rotation = Quaternion.LookRotation(rollDirection);
         }
     }
