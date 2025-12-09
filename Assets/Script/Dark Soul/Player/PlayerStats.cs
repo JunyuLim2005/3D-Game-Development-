@@ -2,6 +2,10 @@ using UnityEngine;
 
 public class PlayerStats : CharacterStats
 {
+    public int lvl = 1;
+    public int strength;
+    public int currentMoney;
+    public double currentDmg;
 
     public HealthBar healthBar;
     AnimatorHandler animatorHandler;
@@ -12,30 +16,41 @@ public class PlayerStats : CharacterStats
     }
     private void Start()
     {
-        maxHealth = SetMaxHealthFromHealthLvl();
+        UpgradeStatByLvl();
         currentHealth = maxHealth;
-        healthBar.SetMaxHealth(maxHealth);
+        healthBar.SetMaxHealth((float)maxHealth);
+        currentMoney = 0;
     }
 
-    private int SetMaxHealthFromHealthLvl()
+    private void UpgradeStatByLvl()
     {
-       maxHealth = healthLevel * 100;
-        return maxHealth;
+       maxHealth = lvl * 100;
+       strength = lvl * 10;
     }
 
-    public void TakeDamage(int damage)
+    public void calCurrentDmg(double dmg)
+    {
+        currentDmg = dmg;
+    }
+
+    public void AddCurrentMoney(int addON)
+    {
+        currentMoney += addON;
+    }
+
+    public void TakeDamage(double damage)
     {
         if (isDead) return;
 
         currentHealth = currentHealth - damage;
-        healthBar.SetCurrentHealth(currentHealth);
+        healthBar.SetCurrentHealth((float) currentHealth);
         animatorHandler.PlayTargetAnimation("Damage", true);
 
         if(currentHealth <= 0)
         {
             currentHealth = 0;
             animatorHandler.PlayTargetAnimation("Death", true);
-            isDead = true;
+            currentMoney = 0;
         }
     }
 }

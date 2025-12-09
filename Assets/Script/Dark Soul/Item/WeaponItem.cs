@@ -12,10 +12,4 @@ public class WeaponItem : Item
 
     [Header("Heavy Attack Skill")]
     public string heavy_Attack_1;
-
-    [Header("Light Attack Damage")]
-    [SerializeField] public int lightAttack1Dmg = 15;
-
-    [Header("Heavy Attack Damage")]
-    [SerializeField] public int heavyAttack1Dmg = 30;
 }

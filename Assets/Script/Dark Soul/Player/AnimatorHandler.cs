@@ -7,6 +7,7 @@ public class AnimatorHandler : MonoBehaviour
     public Animator anim;
     public InputHandler inputHandler;
     public PlayerLocomotion playerLocomotion;
+    Collider collider;
     int vertical;
     int horizontal;
     public bool camRotate;
@@ -19,6 +20,8 @@ public class AnimatorHandler : MonoBehaviour
         playerLocomotion = GetComponentInParent<PlayerLocomotion>();
         vertical = Animator.StringToHash("Vertical");
         horizontal = Animator.StringToHash("Horizontal");
+        collider = GetComponentInParent<CapsuleCollider>();
+
     }
 
     public void UpdateAnimatorValues(float verticalMovement, float horizontalMovement, bool isSprinting)
@@ -110,20 +113,42 @@ public class AnimatorHandler : MonoBehaviour
         anim.SetBool("canDoCombo", false);
 
     }
+
+
+    public void EnableCapsuleCollider()
+    {
+        collider.enabled = true;
+    }
+
+    public void DisableCapsuleCollider()
+    {
+        collider.enabled = false;
+    }
+
     private void OnAnimatorMove()
     {
-        if (anim.GetBool("isInteracting") ==  false)
-        {
+        if (!anim.GetBool("isInteracting"))
             return;
+
+        Vector3 deltaPos = anim.deltaPosition;
+        Quaternion deltaRot = anim.deltaRotation;
+
+        // 将动画位移映射到锁定的翻滚方向
+        Vector3 moveDir = playerLocomotion.rollDirection;
+        moveDir.y = 0;
+        moveDir.Normalize();
+        deltaPos = moveDir * deltaPos.magnitude;
+
+        // Raycast 修正 Y 轴，让角色贴地
+        Vector3 nextPos = playerLocomotion.rigidbody.position + deltaPos;
+        if (Physics.Raycast(nextPos + Vector3.up * 0.5f, Vector3.down, out RaycastHit hit, 1f))
+        {
+            nextPos.y = hit.point.y;
         }
 
-        float delta = Time.deltaTime;
-        playerLocomotion.rigidbody.linearDamping = 0;
-        Vector3 deltaPosition = anim.deltaPosition;
-        deltaPosition.y = 0;
-        Vector3 velocity = deltaPosition / delta;
-        playerLocomotion.rigidbody.linearVelocity = velocity;
-
+        // 用 Rigidbody 移动，保证物理交互
+        playerLocomotion.rigidbody.MovePosition(nextPos);
+        playerLocomotion.rigidbody.MoveRotation(playerLocomotion.rigidbody.rotation * deltaRot);
     }
 }
 

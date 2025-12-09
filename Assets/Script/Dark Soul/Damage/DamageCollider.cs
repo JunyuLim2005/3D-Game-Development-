@@ -2,11 +2,14 @@ using UnityEngine;
 
 public class DamageCollider : MonoBehaviour
 {
-    [SerializeField] public Collider dmgCollider;
+    public Collider dmgCollider;
+    public PlayerStats playerStats;
 
-    [SerializeField]public int currentWeaponDamage;
+    public double currentDamage;
+
     private void Awake()
     {
+        playerStats = FindAnyObjectByType<PlayerStats>();
         dmgCollider = GetComponent<Collider>();
         dmgCollider.isTrigger = true;
         dmgCollider.enabled = false;
@@ -33,7 +36,7 @@ public class DamageCollider : MonoBehaviour
 
             if(playerStats != null)
             {
-                playerStats.TakeDamage(currentWeaponDamage);
+                playerStats.TakeDamage(currentDamage);
             }
         }
 
@@ -42,7 +45,8 @@ public class DamageCollider : MonoBehaviour
             EnemyStats enemyStats = other.GetComponent<EnemyStats>();
             if (enemyStats != null)
             {
-                enemyStats.TakeDamage(currentWeaponDamage);
+                currentDamage = playerStats.currentDmg;
+                enemyStats.TakeDamage(currentDamage);
             }
         }
     }

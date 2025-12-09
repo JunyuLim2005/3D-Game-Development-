@@ -71,7 +71,7 @@ public class PlayerManager : CharacterManager
         inputHandler.lightInput = false;
         inputHandler.heavyInput = false;
         inputHandler.interactInput = false;
-        anim.applyRootMotion = false;
+        anim.applyRootMotion = anim.GetBool("isInteracting");
 
         if (isInAir)
         {
