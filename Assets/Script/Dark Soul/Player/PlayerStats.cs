@@ -41,11 +41,12 @@ public class PlayerStats : CharacterStats
     public void TakeDamage(double damage)
     {
         if (isDead) return;
-
         currentHealth = currentHealth - damage;
-        healthBar.SetCurrentHealth((float) currentHealth);
+        healthBar.SetCurrentHealth((float) currentHealth); //healthBar no signal; 
+        Debug.Log("Animator: " + animatorHandler.name);
         animatorHandler.PlayTargetAnimation("Damage", true);
-;        Debug.Log("Dmg = true");
+        Debug.Log("Dmg = true");
+        ;       
 
         if(currentHealth <= 0)
         {
