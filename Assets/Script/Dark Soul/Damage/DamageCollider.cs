@@ -5,7 +5,7 @@ public class DamageCollider : MonoBehaviour
     public Collider dmgCollider;
     PlayerStats playerStats;
 
-    [SerializeField] public double currentDamage;
+    [SerializeField] public double currentDamage = 25;
 
     private void Awake()
     {
@@ -29,10 +29,8 @@ public class DamageCollider : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("TAG: " + other.tag);
         if(other.CompareTag("Player"))
-        {
-            PlayerStats playerStats = other.GetComponent<PlayerStats>();
+        { 
 
             if(playerStats != null)
             {

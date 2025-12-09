@@ -45,6 +45,7 @@ public class PlayerStats : CharacterStats
         currentHealth = currentHealth - damage;
         healthBar.SetCurrentHealth((float) currentHealth);
         animatorHandler.PlayTargetAnimation("Damage", true);
+;        Debug.Log("Dmg = true");
 
         if(currentHealth <= 0)
         {
