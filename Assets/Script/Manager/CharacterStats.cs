@@ -3,8 +3,8 @@ using UnityEngine;
 public class CharacterStats : MonoBehaviour
 {
     public int healthLevel = 10;
-    public double maxHealth;
-    public double currentHealth;
+    public int maxHealth;
+    public int currentHealth;
 
     public bool isDead;
     

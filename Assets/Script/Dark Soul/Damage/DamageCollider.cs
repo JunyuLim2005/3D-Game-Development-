@@ -5,7 +5,7 @@ public class DamageCollider : MonoBehaviour
     public Collider dmgCollider;
     PlayerStats playerStats;
 
-    [SerializeField] public double currentDamage = 25;
+    [SerializeField] public int currentDamage = 25;
 
     private void Awake()
     {

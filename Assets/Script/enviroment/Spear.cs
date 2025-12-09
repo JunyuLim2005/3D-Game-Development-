@@ -14,10 +14,12 @@ public class Spear : MonoBehaviour
 
         isActive = true;
 
+        anim.SetTrigger("Up");
+
         PlayerStats stats = other.GetComponent<PlayerStats>();
         if (stats != null)
         {
-            anim.SetTrigger("Up");
+            
             stats.TakeDamage(damage);
         }
 
