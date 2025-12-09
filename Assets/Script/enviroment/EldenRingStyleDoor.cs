@@ -33,12 +33,12 @@ public class EldenRingStyleDoor : MonoBehaviour
         if (!playerRoot.CompareTag(playerTag)) return;
 
         // 判定触发区Tag，匹配门的可开侧
-        if (other.CompareTag("Out") && doorValidSide == DoorValidSide.Out)
+        if (playerRoot.CompareTag("Out") && doorValidSide == DoorValidSide.Out)
         {
             isPlayerInValidSide = true;
             Debug.Log("【法环风格】玩家进入外侧（可开门侧），按E开门");
         }
-        else if (other.CompareTag("In") && doorValidSide == DoorValidSide.In)
+        else if (playerRoot.CompareTag("In") && doorValidSide == DoorValidSide.In)
         {
             isPlayerInValidSide = true;
             Debug.Log("【法环风格】玩家进入内侧（可开门侧），按E开门");
