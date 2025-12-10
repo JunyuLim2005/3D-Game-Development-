@@ -9,16 +9,16 @@ public class HealthBar : MonoBehaviour
     {
         slider = GetComponent<Slider>();
     }
-    public void SetMaxHealth(float maxHealth)
+    public void SetMaxHealth(int maxHealth)
     {
         slider.maxValue = maxHealth;
         slider.value = maxHealth;
     }
 
-    public void SetCurrentHealth(float health)
+    public void SetCurrentHealth(int health)
     {
         slider.value = health;
-        SetColor();
+        //SetColor();
     }
 
     public void SetColor()

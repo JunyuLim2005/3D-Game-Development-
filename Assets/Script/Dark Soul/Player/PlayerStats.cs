@@ -1,13 +1,11 @@
 using UnityEngine;
 
-public class PlayerStats : MonoBehaviour
+public class PlayerStats : CharacterStats
 {
     public int lvl = 1;
-    public double maxHealth;
-    public double currentHealth;
     public int strength;
     public int currentMoney;
-    public double currentDmg;
+    public int currentDmg;
 
     public HealthBar healthBar;
     AnimatorHandler animatorHandler;
@@ -15,12 +13,13 @@ public class PlayerStats : MonoBehaviour
     private void Awake()
     {
         animatorHandler = GetComponentInChildren<AnimatorHandler>();
+        healthBar = FindAnyObjectByType<HealthBar>();
     }
     private void Start()
     {
         UpgradeStatByLvl();
         currentHealth = maxHealth;
-        healthBar.SetMaxHealth((float)maxHealth);
+        healthBar.SetMaxHealth(maxHealth);
         currentMoney = 0;
     }
 
@@ -30,7 +29,7 @@ public class PlayerStats : MonoBehaviour
        strength = lvl * 10;
     }
 
-    public void calCurrentDmg(double dmg)
+    public void calCurrentDmg(int dmg)
     {
         currentDmg = dmg;
     }
@@ -40,16 +39,20 @@ public class PlayerStats : MonoBehaviour
         currentMoney += addON;
     }
 
-    public void TakeDamage(double damage)
+    public void TakeDamage(int damage)
     {
+        if (isDead) return;
         currentHealth = currentHealth - damage;
-        healthBar.SetCurrentHealth((float) currentHealth);
+        healthBar.SetCurrentHealth(currentHealth); //healthBar no signal; 
+        Debug.Log("Yes");
         animatorHandler.PlayTargetAnimation("Damage", true);
+        ;       
 
         if(currentHealth <= 0)
         {
             currentHealth = 0;
             animatorHandler.PlayTargetAnimation("Death", true);
+            isDead = true;
             currentMoney = 0;
         }
     }

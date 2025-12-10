@@ -33,16 +33,16 @@ public class CameraHandler : MonoBehaviour
     public float cameraSphereRadius = 0.2f;
     public float cameraCollisionOffset = 0.2f;
     public float minimumCollisionOffset = 0.2f;
-    public float lockedPivotPosition = 2.25f;
-    public float unlockedPivotPosition = 1.65f;
+    public float lockedPivotPosition = 6.5f;
+    public float unlockedPivotPosition = 4.5f;
 
     //Lock On
     List<CharacterManager> availableTarget = new List<CharacterManager>();
     [SerializeField] public float maxLockOnDistance = 30f;
-    public Transform nearestLockOnTarget;
-    public Transform currentLockOnTarget;
-    public Transform leftLockTarget;
-    public Transform rightLockTarget;
+    public CharacterManager nearestLockOnTarget;
+    public CharacterManager currentLockOnTarget;
+    public CharacterManager leftLockTarget;
+    public CharacterManager rightLockTarget;
 
     private void Awake()
     {
@@ -92,14 +92,14 @@ public class CameraHandler : MonoBehaviour
         else
         {
             float velocity = 0;
-            Vector3 dir = currentLockOnTarget.position - transform.position;
+            Vector3 dir = currentLockOnTarget.transform.position - transform.position;
             dir.Normalize();
             dir.y = 0;
 
             Quaternion targetRotation = Quaternion.LookRotation(dir);
             transform.rotation = targetRotation;
 
-            dir = currentLockOnTarget.position - cameraPivotTransform.position;
+            dir = currentLockOnTarget.transform.position - cameraPivotTransform.position;
             dir.Normalize();
 
             targetRotation = Quaternion.LookRotation(dir);
@@ -138,7 +138,7 @@ public class CameraHandler : MonoBehaviour
     public void HandleLockOn()
     {
         float shortestDistance = Mathf.Infinity;
-        float shortestDistanceOfLeftTarget = Mathf.Infinity;
+        float shortestDistanceOfLeftTarget = -Mathf.Infinity;
         float shortestDistanceOfRightTarget = Mathf.Infinity;
 
         Collider[] colliders = Physics.OverlapSphere(targetTransform.position, 26);
@@ -178,25 +178,30 @@ public class CameraHandler : MonoBehaviour
             if(distanceFromTarget < shortestDistance)
             {
                 shortestDistance = distanceFromTarget;
-                nearestLockOnTarget = availableTarget[k].lockOnTransform;
+                nearestLockOnTarget = availableTarget[k];
             }
 
             if (inputHandler.lockOnFlag)
             {
-                Vector3 relativeEnemyPosition = currentLockOnTarget.InverseTransformPoint(availableTarget[k].transform.position);
-                var distanceFromLeftTarget = currentLockOnTarget.transform.position.x - availableTarget[k].transform.position.x;
-                var distanceFromRightTarget = currentLockOnTarget.transform.position.x + availableTarget[k].transform.position.x;
+                //Vector3 relativeEnemyPosition = currentLockOnTarget.transform.InverseTransformPoint(availableTarget[k].transform.position);
+                //var distanceFromLeftTarget = currentLockOnTarget.transform.position.x - availableTarget[k].transform.position.x;
+                //var distanceFromRightTarget = currentLockOnTarget.transform.position.x + availableTarget[k].transform.position.x;
 
-                if(relativeEnemyPosition.x > 0.0 && distanceFromLeftTarget < shortestDistanceOfLeftTarget)
+                Vector3 relativeEnemyPosition = inputHandler.transform.InverseTransformPoint(availableTarget[k].transform.position);
+                var distanceFromLeftTarget = relativeEnemyPosition.x;
+                var distanceFromRightTarget = relativeEnemyPosition.x;
+
+
+                if (relativeEnemyPosition.x <= 0.0 && distanceFromLeftTarget > shortestDistanceOfLeftTarget && availableTarget[k] != currentLockOnTarget)
                 {
                     shortestDistanceOfLeftTarget = distanceFromLeftTarget;
-                    leftLockTarget = availableTarget[k].lockOnTransform;
+                    leftLockTarget = availableTarget[k];
                 }
 
-                if(relativeEnemyPosition.x < 0.0 && distanceFromRightTarget < shortestDistanceOfRightTarget)
+                else if(relativeEnemyPosition.x >= 0.0 && distanceFromRightTarget < shortestDistanceOfRightTarget && availableTarget[k] != currentLockOnTarget)
                 {
                     shortestDistanceOfRightTarget = distanceFromRightTarget;
-                    rightLockTarget = availableTarget[k].lockOnTransform;
+                    rightLockTarget = availableTarget[k];
                 }
             }
         }

@@ -3,9 +3,9 @@ using UnityEngine;
 public class DamageCollider : MonoBehaviour
 {
     public Collider dmgCollider;
-    public PlayerStats playerStats;
+    PlayerStats playerStats;
 
-    public double currentDamage;
+    [SerializeField] public int currentDamage = 25;
 
     private void Awake()
     {
@@ -29,10 +29,8 @@ public class DamageCollider : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("TAG: " + other.tag);
         if(other.CompareTag("Player"))
-        {
-            PlayerStats playerStats = other.GetComponent<PlayerStats>();
+        { 
 
             if(playerStats != null)
             {
@@ -42,7 +40,7 @@ public class DamageCollider : MonoBehaviour
 
         if (other.CompareTag("Enemy"))
         {
-            EnemyStatus enemyStats = other.GetComponent<EnemyStatus>();
+            EnemyStats enemyStats = other.GetComponent<EnemyStats>();
             if (enemyStats != null)
             {
                 currentDamage = playerStats.currentDmg;

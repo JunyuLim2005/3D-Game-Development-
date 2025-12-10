@@ -2,13 +2,15 @@ using UnityEngine;
 
 public class WeaponSlotManager : MonoBehaviour
 {
+    PlayerManager playerManager;
     WeaponHolderSlot slot;
 
     [SerializeField] DamageCollider damageCollider; 
 
     private void Awake()
     {
-        Debug.Log("WeaponSlotManager Awake on: " + gameObject.name);
+        playerManager = GetComponent<PlayerManager>();
+
         WeaponHolderSlot[] weaponHolderSlots = GetComponentsInChildren<WeaponHolderSlot>();
        
         foreach(WeaponHolderSlot weaponSlot in weaponHolderSlots)
@@ -18,14 +20,7 @@ public class WeaponSlotManager : MonoBehaviour
             {
                 
                 slot = weaponSlot;
-                if (slot == null)
-                {
-                    Debug.Log("slot null");
-                }
-                else
-                {
-                    Debug.Log("slot not null");
-                }
+                
             }
         }
     }
@@ -51,20 +46,13 @@ public class WeaponSlotManager : MonoBehaviour
     private void LoadWeaponDamageCollider()
     {
         damageCollider = slot.currentWeaponModel.GetComponentInChildren<DamageCollider>();
-        if (damageCollider == null)
-            Debug.Log("DamageCollider not found on weapon prefab!");
     }
 
     public void OpenDamageCollider()
     {
         if (damageCollider != null)
         {
-            Debug.Log("Collider On");
             damageCollider.EnableDamageCollider();
-        }
-        else
-        {
-            Debug.LogWarning("OpenDamageCollider called but damageCollider is null!");
         }
 
     }
@@ -73,12 +61,7 @@ public class WeaponSlotManager : MonoBehaviour
     {
         if (damageCollider != null)
         {
-            Debug.Log("Collider Off");
             damageCollider.DisableDamageCollider();
-        }
-        else
-        {
-            Debug.LogWarning("CloseDamageCollider called but damageCollider is null!");
         }
     }
 
