@@ -4931,7 +4931,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4fb36254bc49b2a4cafaa261b3bb285d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SteamTrap
-  damage: 10
+  damage: 100
   interval: 0.5
   steamActive: 1
 --- !u!114 &8788168668009671177

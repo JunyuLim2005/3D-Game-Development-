@@ -84,7 +84,7 @@ public class PlayerManager : CharacterManager
         RaycastHit hit;
         if(Physics.SphereCast(transform.position,0.3f,transform.forward, out hit, 1f, cameraHandler.ignoreLayers))
         {
-            if(hit.collider.tag == "Interactable")
+            if(hit.collider.tag == "Interactable" || hit.collider.tag == "CampFire")
             {
                Interactable interactable = hit.collider.GetComponent<Interactable>();
                 if(interactable != null)
