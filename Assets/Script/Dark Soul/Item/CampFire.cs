@@ -1,6 +1,6 @@
 using UnityEngine;
 
-pushusing UnityEngine;
+using UnityEngine;
 
 public class CampFire : Interactable
 {
