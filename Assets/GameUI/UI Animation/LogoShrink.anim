@@ -418,7 +418,7 @@ AnimationClip:
   - time: 5.5
     functionName: LoadNextScene
     data: 
-    objectReferenceParameter: {fileID: 102900000, guid: 29326ee65c9d70c47a5f5facb92c6a30, type: 3}
+    objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0

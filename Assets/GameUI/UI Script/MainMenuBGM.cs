@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class MainMenuBGM : MonoBehaviour
@@ -10,7 +11,7 @@ public class MainMenuBGM : MonoBehaviour
     {
         if(Instance != null && Instance != this)
         {
-            Destroy(Instance );
+            Destroy(gameObject);
             return;
         }
 
@@ -25,6 +26,9 @@ public class MainMenuBGM : MonoBehaviour
             bgmSource.Play();
         }
     }
-
- 
+   
+    public AudioSource GetAudioSource()
+    {
+        return bgmSource;
+    }
 }

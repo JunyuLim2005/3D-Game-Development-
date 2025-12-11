@@ -80,8 +80,10 @@ public class DefeatScreenManager : MonoBehaviour
 
     public void RestartGame()
     {
+        PlayerStats.needRespawn = true;
         Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneManager.LoadScene(3);
+        
     }
 
 
