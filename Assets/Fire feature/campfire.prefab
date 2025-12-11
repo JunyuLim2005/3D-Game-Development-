@@ -9778,6 +9778,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -927199367670048503, guid: b81356fd0338f4d86ba1dd04bdf8be01, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5284445785867636135}
+    - targetCorrespondingSourceObject: {fileID: -927199367670048503, guid: b81356fd0338f4d86ba1dd04bdf8be01, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5028615005672228646}
   m_SourcePrefab: {fileID: 100100000, guid: b81356fd0338f4d86ba1dd04bdf8be01, type: 3}
 --- !u!4 &6498351020873578893 stripped
 Transform:
@@ -9947,3 +9950,18 @@ MonoBehaviour:
   minVolume: 0.0097
   maxDistance: 20
   minDistance: 1
+--- !u!114 &5028615005672228646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7815326494416276382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5184eac4d4e293f4cbf29924b5d233b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CampFire
+  radius: 0.6
+  interactableText: Respawn On
+  campNo: 0

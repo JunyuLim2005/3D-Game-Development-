@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
 
 public class PlayerStats : CharacterStats
 {
@@ -6,6 +8,7 @@ public class PlayerStats : CharacterStats
     public int strength;
     public int currentMoney;
     public int currentDmg;
+    public TMP_Text CoinText;
 
     public HealthBar healthBar;
     AnimatorHandler animatorHandler;
@@ -14,6 +17,7 @@ public class PlayerStats : CharacterStats
     {
         animatorHandler = GetComponentInChildren<AnimatorHandler>();
         healthBar = FindAnyObjectByType<HealthBar>();
+
     }
     private void Start()
     {
@@ -44,7 +48,6 @@ public class PlayerStats : CharacterStats
         if (isDead) return;
         currentHealth = currentHealth - damage;
         healthBar.SetCurrentHealth(currentHealth); //healthBar no signal; 
-        Debug.Log("Yes");
         animatorHandler.PlayTargetAnimation("Damage", true);
         ;       
 
@@ -54,6 +57,18 @@ public class PlayerStats : CharacterStats
             animatorHandler.PlayTargetAnimation("Death", true);
             isDead = true;
             currentMoney = 0;
+
+            //DIsplay Defeat UI
+            Respawn();
         }
     }
+
+    public void Respawn()
+    {
+        currentHealth = maxHealth;
+        isDead = false;
+        healthBar.SetCurrentHealth(currentHealth);
+        gameObject.transform.position = GameObject.FindGameObjectWithTag("CampFire").transform.position;
+    }
+
 }

@@ -127,7 +127,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 341442189228431301, guid: c14c94f4c1c004c4db9a29d80a1ef822, type: 3}
       propertyPath: InitialModule.startSize.scalar
-      value: 30
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 3762708236899377100, guid: c14c94f4c1c004c4db9a29d80a1ef822, type: 3}
       propertyPath: m_Name
@@ -225,8 +225,8 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.7019608, b: 0.36078432, a: 1}
-  m_Intensity: 500
-  m_Range: 50
+  m_Intensity: 10
+  m_Range: 1
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 10, y: 10}
