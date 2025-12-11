@@ -33295,7 +33295,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &45822145
 MeshFilter:
@@ -178826,14 +178825,14 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 253169524}
   m_Enabled: 1
-  serializedVersion: 13
+  serializedVersion: 11
   m_Type: 1
   m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
   m_Intensity: 1
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
-  m_CookieSize2D: {x: 10, y: 10}
+  m_CookieSize: 10
   m_Shadows:
     m_Type: 2
     m_Resolution: -1
@@ -178878,7 +178877,7 @@ Light:
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
-  m_ShapeRadius: 0.025
+  m_ShadowRadius: 0
   m_ShadowAngle: 0
   m_LightUnit: 1
   m_LuxAtDistance: 1
@@ -250533,7 +250532,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &357425855
 MeshFilter:
@@ -254929,7 +254927,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &363960821
 MeshFilter:
@@ -338472,7 +338469,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &486167390
 MeshFilter:
@@ -346607,7 +346603,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &499201185
 MeshFilter:
@@ -367092,7 +367087,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &530715032
 MeshFilter:
@@ -424668,7 +424662,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &613546391
 MeshFilter:
@@ -503318,11 +503311,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1112311039012433047, guid: 22f72f122dfecfe41bc301f345b57a5d, type: 3}
   m_PrefabInstance: {fileID: 1643992541}
   m_PrefabAsset: {fileID: 0}
---- !u!108 &730771067 stripped
-Light:
-  m_CorrespondingSourceObject: {fileID: 6671340109176549912, guid: 22f72f122dfecfe41bc301f345b57a5d, type: 3}
-  m_PrefabInstance: {fileID: 1643992541}
-  m_PrefabAsset: {fileID: 0}
 --- !u!198 &730771069 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 4604191846855140510, guid: 22f72f122dfecfe41bc301f345b57a5d, type: 3}
@@ -503343,7 +503331,7 @@ MonoBehaviour:
   triggerZoneTag: TorchTrigger
   torchTag: Torch
   playerTag: Player
-  torchLight: {fileID: 730771067}
+  torchLight: {fileID: 0}
   torchParticle: {fileID: 730771069}
   lightIntensity: 300
   lightRange: 30
@@ -569776,11 +569764,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1112311039012433047, guid: 22f72f122dfecfe41bc301f345b57a5d, type: 3}
   m_PrefabInstance: {fileID: 761752879}
   m_PrefabAsset: {fileID: 0}
---- !u!108 &827126298 stripped
-Light:
-  m_CorrespondingSourceObject: {fileID: 6671340109176549912, guid: 22f72f122dfecfe41bc301f345b57a5d, type: 3}
-  m_PrefabInstance: {fileID: 761752879}
-  m_PrefabAsset: {fileID: 0}
 --- !u!198 &827126300 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 4604191846855140510, guid: 22f72f122dfecfe41bc301f345b57a5d, type: 3}
@@ -569801,7 +569784,7 @@ MonoBehaviour:
   triggerZoneTag: TorchTrigger
   torchTag: Torch
   playerTag: Player
-  torchLight: {fileID: 827126298}
+  torchLight: {fileID: 0}
   torchParticle: {fileID: 827126300}
   lightIntensity: 300
   lightRange: 30
@@ -571874,7 +571857,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &829569551
 MeshFilter:
@@ -580225,7 +580207,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &843434004
 MeshFilter:
@@ -612502,7 +612483,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &890395176
 MeshFilter:
@@ -624147,7 +624127,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &907107447
 MeshFilter:
@@ -630317,7 +630296,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &916429914
 MeshFilter:
@@ -635252,7 +635230,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &924690546
 MeshFilter:
@@ -731113,7 +731090,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1061570759
 MeshFilter:
@@ -753382,6 +753358,78 @@ Transform:
   - {fileID: 1221743611}
   m_Father: {fileID: 1744677563}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1092698358
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1092698359}
+  - component: {fileID: 1092698361}
+  - component: {fileID: 1092698360}
+  m_Layer: 5
+  m_Name: HealthBarFrame
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1092698359
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1092698358}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1865819275}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -518.41, y: 487.53}
+  m_SizeDelta: {x: 815.9319, y: 49.3479}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1092698360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1092698358}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Texture: {fileID: 2800000, guid: d93e10f2030c1394fbe9a48765125dae, type: 3}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+--- !u!222 &1092698361
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1092698358}
+  m_CullTransparentMesh: 1
 --- !u!1001 &1092711046
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -812205,7 +812253,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1181421154
 MeshFilter:
@@ -839225,7 +839272,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1219080103
 MeshFilter:
@@ -892452,7 +892498,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1294073814
 MeshFilter:
@@ -907474,7 +907519,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1313392134
 MeshFilter:
@@ -922875,7 +922919,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1336271640
 MeshFilter:
@@ -946335,7 +946378,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!199 &1371257001
 ParticleSystemRenderer:
-  serializedVersion: 7
+  serializedVersion: 6
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -946381,7 +946424,6 @@ ParticleSystemRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_RenderMode: 1
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -946413,6 +946455,7 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
+  m_MaskInteraction: 0
 --- !u!198 &1371257002
 ParticleSystem:
   m_ObjectHideFlags: 0
@@ -985928,7 +985971,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1425679327
 MeshFilter:
@@ -1034737,7 +1034779,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1494082735
 MeshFilter:
@@ -1064680,7 +1064721,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1533284577
 MeshFilter:
@@ -1067444,7 +1067484,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1537177762
 MeshFilter:
@@ -1072510,7 +1072549,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1545193482
 MeshFilter:
@@ -1105513,7 +1105551,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1591501603
 MeshFilter:
@@ -1124363,7 +1124400,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1617652853
 MeshFilter:
@@ -1148861,7 +1148897,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1654963174
 MeshFilter:
@@ -1187575,6 +1187610,22 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 954445400119942208, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -0.33129883
+      objectReference: {fileID: 0}
+    - target: {fileID: 954445400119942208, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 954445400119942208, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.16558838
+      objectReference: {fileID: 0}
+    - target: {fileID: 954445400119942208, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3526538442512671135, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1187655,13 +1187706,64 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3804171649107088478, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
+      propertyPath: m_Name
+      value: Red
+      objectReference: {fileID: 0}
     - target: {fileID: 5529875457212241335, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
       propertyPath: m_Name
       value: Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 6174382933360429587, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 637.2772
+      objectReference: {fileID: 0}
+    - target: {fileID: 6174382933360429587, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 13.8896
+      objectReference: {fileID: 0}
+    - target: {fileID: 6174382933360429587, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 441.5907
+      objectReference: {fileID: 0}
+    - target: {fileID: 6174382933360429587, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -52.46942
+      objectReference: {fileID: 0}
+    - target: {fileID: 6351083814702199235, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.4035692
+      objectReference: {fileID: 0}
+    - target: {fileID: 6351083814702199235, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6351083814702199235, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6351083814702199235, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 6.9448
+      objectReference: {fileID: 0}
+    - target: {fileID: 6351083814702199235, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6351083814702199235, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -3.4724
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134981520765529187, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
+      propertyPath: m_Name
+      value: Black
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 3526538442512671135, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
+      insertIndex: 0
+      addedObject: {fileID: 1092698359}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
 --- !u!114 &1707895936 stripped
@@ -1189739,7 +1189841,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1712080371
 MeshFilter:
@@ -1195314,7 +1195415,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1719762128
 MeshFilter:
@@ -1204632,7 +1204732,7 @@ MonoBehaviour:
   triggerZoneTag: TorchTrigger
   torchTag: Torch
   playerTag: Player
-  torchLight: {fileID: 827126298}
+  torchLight: {fileID: 0}
   torchParticle: {fileID: 827126300}
   lightIntensity: 300
   lightRange: 30
@@ -1205949,11 +1206049,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1112311039012433047, guid: 22f72f122dfecfe41bc301f345b57a5d, type: 3}
   m_PrefabInstance: {fileID: 1575782018}
   m_PrefabAsset: {fileID: 0}
---- !u!108 &1734755157 stripped
-Light:
-  m_CorrespondingSourceObject: {fileID: 6671340109176549912, guid: 22f72f122dfecfe41bc301f345b57a5d, type: 3}
-  m_PrefabInstance: {fileID: 1575782018}
-  m_PrefabAsset: {fileID: 0}
 --- !u!198 &1734755159 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 4604191846855140510, guid: 22f72f122dfecfe41bc301f345b57a5d, type: 3}
@@ -1205974,7 +1206069,7 @@ MonoBehaviour:
   triggerZoneTag: TorchTrigger
   torchTag: Torch
   playerTag: Player
-  torchLight: {fileID: 1734755157}
+  torchLight: {fileID: 0}
   torchParticle: {fileID: 1734755159}
   lightIntensity: 300
   lightRange: 30
@@ -1211280,7 +1211375,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1742953188
 MeshFilter:
@@ -1220696,7 +1220790,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1757496258
 MeshFilter:
@@ -1295133,6 +1295226,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4750788990859387176, guid: 120630d667d6ddf429677b7e87b5476f, type: 3}
   m_PrefabInstance: {fileID: 1865814748}
   m_PrefabAsset: {fileID: 0}
+--- !u!224 &1865819275 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3526538442512671135, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
+  m_PrefabInstance: {fileID: 1707895935}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1865856545
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1329948,7 +1330046,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1917323452
 MeshFilter:
@@ -1352624,7 +1352721,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1950870173
 MeshFilter:
@@ -1373417,7 +1373513,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1979256341
 MeshFilter:
@@ -1390113,7 +1390208,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &2003790673
 MeshFilter:
@@ -1454605,7 +1454699,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &2095724750
 MeshFilter:
@@ -1488367,7 +1488460,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!54 &1568482617294768997
 Rigidbody:
@@ -1488500,7 +1488592,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1800224861028831044
 MeshFilter:
@@ -1489111,7 +1489202,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &8003367669875428312
 GameObject:
@@ -1489367,7 +1489457,6 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &9139125657714431995
 GameObject:
