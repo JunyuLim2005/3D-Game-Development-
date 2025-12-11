@@ -8,6 +8,7 @@ public class PlayerManager : CharacterManager
     PlayerLocomotion playerLocomotion;
     PlayerInventory inventory;
     WeaponSlotManager weaponSlotManager;
+    public PlayerStats playerStats;
 
     [Header("Player Stat Flag")]
     public bool isInteracting;
@@ -25,6 +26,7 @@ public class PlayerManager : CharacterManager
 
     void Start()
     {
+        playerStats = GetComponent<PlayerStats>();
         inventory = GetComponent<PlayerInventory>();
         inputHandler = GetComponent<InputHandler>();
         anim = GetComponentInChildren<Animator>();

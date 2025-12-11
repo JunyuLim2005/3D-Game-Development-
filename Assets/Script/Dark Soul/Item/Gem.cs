@@ -4,8 +4,9 @@ public class Gem : Interactable
 {
     public enum Rewards
     {
-        Buff,
-        Coin
+        Health,
+        Coin,
+        Buff
     }
 
     [SerializeField] public Rewards reward;
@@ -32,7 +33,7 @@ public class Gem : Interactable
         playerLocomotion.rigidbody.linearVelocity = Vector3.zero;
         animatorHandler.PlayTargetAnimation("PickUp", true);
 
-        if (reward == Rewards.Buff)
+        if (reward == Rewards.Health)
         {
             playerStats.currentHealth += 20;
             if (playerStats.currentHealth >= playerStats.maxHealth)
@@ -44,7 +45,17 @@ public class Gem : Interactable
         }
         else if (reward == Rewards.Coin)
         {
-            playerStats.currentMoney += Random.RandomRange(100, 200);
+            playerStats.currentMoney += Random.RandomRange(50, 200);
+        }else if(reward == Rewards.Buff)
+        {
+            int ranGem = Random.Range(0, 1);
+            if(ranGem == 0)
+            {
+                playerStats.maxHealthGem += 1;
+            }else if(ranGem == 1)
+            {
+                playerStats.strengthGem += 1;
+            }
         }
 
         Destroy(gameObject);
