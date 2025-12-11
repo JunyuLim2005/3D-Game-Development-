@@ -31,6 +31,12 @@ public class MainMenuController : MonoBehaviour
         AudioSource audioSource = GetComponent<AudioSource>();
         SceneManager.LoadScene(4);
     }
+
+    public void BackToMenu()
+    {
+        AudioSource audioSource = GetComponent<AudioSource>();
+        SceneManager.LoadScene(1);
+    }
     public void ExitGame()
     {
         AudioSource audioSource = GetComponent<AudioSource>();
