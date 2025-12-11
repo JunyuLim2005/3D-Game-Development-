@@ -12,7 +12,7 @@ public class IdleState : State
 
         //look for a pontential target
         //Swtich to the pursue target state if target is found
-        //if  not return this state
+        //if not return this state
 
         #region Handle Enemy Target Detection
 
@@ -30,7 +30,19 @@ public class IdleState : State
 
                 if (viewableAngle > enemyManager.minimumDetectionAngle && viewableAngle < enemyManager.maximumDetectionAngle)
                 {
+                    RaycastHit hit;
+                    Vector3 rayOrigin = enemyManager.transform.position + Vector3.up * 1.5f;
+
+                    if (Physics.Raycast(rayOrigin, targetDirection.normalized, out hit, enemyManager.detectionRadius, detectionLayer))
+                    {
+                        //if hit is not player(ingoneRaycast - wall)
+                        if (!hit.transform.CompareTag("Player"))
+                            return this;  //back to IDLE state, not chase
+                    }
+
+                    //chase player
                     enemyManager.currentTarget = characterStats;
+
                 }
             }
         }
