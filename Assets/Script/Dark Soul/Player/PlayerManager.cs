@@ -8,6 +8,7 @@ public class PlayerManager : CharacterManager
     PlayerLocomotion playerLocomotion;
     PlayerInventory inventory;
     WeaponSlotManager weaponSlotManager;
+    public PlayerStats playerStats;
 
     [Header("Player Stat Flag")]
     public bool isInteracting;
@@ -25,6 +26,7 @@ public class PlayerManager : CharacterManager
 
     void Start()
     {
+        playerStats = GetComponent<PlayerStats>();
         inventory = GetComponent<PlayerInventory>();
         inputHandler = GetComponent<InputHandler>();
         anim = GetComponentInChildren<Animator>();
@@ -49,8 +51,8 @@ public class PlayerManager : CharacterManager
 
         CheckForInteractableObject();
         inventory.HandleWeapon();
-        
-        
+
+
     }
 
     private void FixedUpdate()
@@ -82,12 +84,12 @@ public class PlayerManager : CharacterManager
     public void CheckForInteractableObject()
     {
         RaycastHit hit;
-        if(Physics.SphereCast(transform.position,0.3f,transform.forward, out hit, 1f, cameraHandler.ignoreLayers))
+        if (Physics.SphereCast(transform.position, 0.3f, transform.forward, out hit, 1f, cameraHandler.ignoreLayers))
         {
-            if(hit.collider.tag == "Interactable" || hit.collider.tag == "CampFire")
+            if (hit.collider.tag == "Interactable" || hit.collider.tag == "CampFire")
             {
-               Interactable interactable = hit.collider.GetComponent<Interactable>();
-                if(interactable != null)
+                Interactable interactable = hit.collider.GetComponent<Interactable>();
+                if (interactable != null)
                 {
                     string interactableText = interactable.interactableText;
                     if (inputHandler.interactInput)

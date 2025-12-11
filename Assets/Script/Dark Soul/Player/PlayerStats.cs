@@ -9,6 +9,9 @@ public class PlayerStats : CharacterStats
     public int currentMoney;
     public int currentDmg;
     public TMP_Text CoinText;
+    public int maxHealthGem = 0;
+    public int strengthGem = 0;
+
 
     public HealthBar healthBar;
     AnimatorHandler animatorHandler;
@@ -29,8 +32,8 @@ public class PlayerStats : CharacterStats
 
     private void UpgradeStatByLvl()
     {
-       maxHealth = lvl * 100;
-       strength = lvl * 10;
+        maxHealth = lvl * 100 + maxHealthGem * 20;
+        strength = lvl * 10 + strengthGem * 10;
     }
 
     public void calCurrentDmg(int dmg)
@@ -49,9 +52,9 @@ public class PlayerStats : CharacterStats
         currentHealth = currentHealth - damage;
         healthBar.SetCurrentHealth(currentHealth); //healthBar no signal; 
         animatorHandler.PlayTargetAnimation("Damage", true);
-        ;       
+        ;
 
-        if(currentHealth <= 0)
+        if (currentHealth <= 0)
         {
             currentHealth = 0;
             animatorHandler.PlayTargetAnimation("Death", true);
@@ -61,6 +64,14 @@ public class PlayerStats : CharacterStats
             //DIsplay Defeat UI
             Respawn();
         }
+    }
+
+    public void LvlUpUpdate(int lvlupCoin)
+    {
+        UpgradeStatByLvl();
+        currentHealth = maxHealth;
+        healthBar.SetMaxHealth(maxHealth);
+        currentMoney -= lvlupCoin;
     }
 
     public void Respawn()
