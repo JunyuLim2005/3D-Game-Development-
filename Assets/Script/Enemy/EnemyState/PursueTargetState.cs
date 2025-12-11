@@ -30,35 +30,29 @@ public class PursueTargetState : State
         return this;
     }
 
-    private void HandleRotateTowardsTarget(EnemyManager enemy)
+    private void HandleRotateTowardsTarget(EnemyManager enemyManager)
     {
-        if (enemy.isPreformingAction)
+        if (enemyManager.isPreformingAction)
         {
-            Vector3 dir = enemy.currentTarget.transform.position - enemy.transform.position;
-            dir.y = 0;
+            Vector3 direaction = enemyManager.currentTarget.transform.position - enemyManager.transform.position;
+            direaction.y = 0;
 
-            if (dir.sqrMagnitude > 0.1f)
+            if (direaction.sqrMagnitude > 0.1f)
             {
-                Quaternion targetRot = Quaternion.LookRotation(dir);
-                enemy.transform.rotation = Quaternion.Slerp(
-                    enemy.transform.rotation,
-                    targetRot,
-                    enemy.rotationSpeed * Time.deltaTime
+                Quaternion targetRot = Quaternion.LookRotation(direaction);
+                enemyManager.transform.rotation = Quaternion.Slerp(enemyManager.transform.rotation, targetRot, enemyManager.rotationSpeed * Time.deltaTime
                 );
             }
             return;
         }
 
-        Vector3 agentDir = enemy.navmeshAgent.desiredVelocity;
+        Vector3 agentDir = enemyManager.navmeshAgent.desiredVelocity;
         agentDir.y = 0;
 
         if (agentDir.sqrMagnitude > 0.1f)
         {
             Quaternion targetRot = Quaternion.LookRotation(agentDir);
-            enemy.transform.rotation = Quaternion.Slerp(
-                enemy.transform.rotation,
-                targetRot,
-                enemy.rotationSpeed * Time.deltaTime
+            enemyManager.transform.rotation = Quaternion.Slerp(enemyManager.transform.rotation, targetRot, enemyManager.rotationSpeed * Time.deltaTime
             );
         }
     }

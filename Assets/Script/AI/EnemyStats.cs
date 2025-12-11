@@ -3,13 +3,13 @@ using UnityEngine;
 public class EnemyStats : CharacterStats
 {
     Animator animator;
+    EnemyManager enemyManager;
 
     private void Awake()
     {
         animator = GetComponentInChildren<Animator>();
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         maxHealth = SetMaxHealthFromHealthLevel();
@@ -24,13 +24,26 @@ public class EnemyStats : CharacterStats
 
     public void TakeDamage(int damage)
     {
+        //if state = isDead, return(donot take dmg)
         if (isDead) return;
 
         currentHealth = currentHealth - damage;
 
         animator.Play("Damage");
 
-        if(currentHealth <= 0)
+        GameObject player = GameObject.FindWithTag("Player");
+        if (player != null)
+        {
+            var characterStats = player.GetComponent<CharacterStats>();
+            if (characterStats != null)
+            {
+                enemyManager = GetComponentInParent<EnemyManager>();
+                if (enemyManager != null)
+                    enemyManager.currentTarget = characterStats;
+            }
+        }
+
+        if (currentHealth <= 0)
         {
             currentHealth = 0;
             animator.Play("Death");
@@ -38,14 +51,14 @@ public class EnemyStats : CharacterStats
 
             EnemyManager enemyManager = GetComponent<EnemyManager>();
 
-            // change to dead state
+            //Change to dead state
             enemyManager.currentState = enemyManager.deadstate;
 
-            // stop the ai movement
+            //Stop the enemy movement
             enemyManager.navmeshAgent.enabled = false;
             enemyManager.enemyRigidBody.isKinematic = true;
 
-            // close the collider - 
+            //Close the collider - 
             Collider[] colliders = GetComponentsInChildren<Collider>();
             foreach (Collider col in colliders)
                 col.enabled = false;
