@@ -174,7 +174,7 @@ public class PlayerLocomotion : MonoBehaviour
         Vector3 origin = myTransform.position;
         origin.y += groundDetectionRayStartPoint;
 
-        if (Physics.Raycast(origin, myTransform.forward, out hit, 0.4f)) ;
+        if (Physics.Raycast(origin, myTransform.forward, out hit, 0.4f))
         {
             moveDirection = Vector3.zero;
         }

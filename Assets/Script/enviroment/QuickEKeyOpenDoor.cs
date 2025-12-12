@@ -24,6 +24,7 @@ public class TriggerAreaOpenDoor : MonoBehaviour
     // 玩家进入检测区域（Box Collider触发）
     private void OnTriggerEnter(Collider other)
     {
+       
         // 仅响应玩家根物体（避免武器/子物体误触发）
         GameObject playerRoot = other.transform.root.gameObject;
         if (playerRoot.CompareTag(playerTag))
@@ -36,6 +37,7 @@ public class TriggerAreaOpenDoor : MonoBehaviour
     // 玩家离开检测区域
     private void OnTriggerExit(Collider other)
     {
+       
         GameObject playerRoot = other.transform.root.gameObject;
         if (playerRoot.CompareTag(playerTag))
         {
@@ -49,6 +51,7 @@ public class TriggerAreaOpenDoor : MonoBehaviour
         // 核心逻辑：检测区域内 + 门未开 + 按E键 → 开门
         if (isPlayerInTrigger && !isDoorOpened && Input.GetKeyDown(KeyCode.F))
         {
+          
             OpenDoor();
         }
     }

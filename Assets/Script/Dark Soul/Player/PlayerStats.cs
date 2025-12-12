@@ -56,11 +56,16 @@ public class PlayerStats : CharacterStats
         currentMoney += addON;
     }
 
+    public void SetCurrentHealth(int damage)
+    {
+        currentHealth = currentHealth - damage;
+        healthBar.SetCurrentHealth(currentHealth); //healthBar no signal; 
+    }
+
     public void TakeDamage(int damage)
     {
         if (isDead) return;
-        currentHealth = currentHealth - damage;
-        healthBar.SetCurrentHealth(currentHealth); //healthBar no signal; 
+        SetCurrentHealth(damage);
         animatorHandler.PlayTargetAnimation("Damage", true);
         ;
 
