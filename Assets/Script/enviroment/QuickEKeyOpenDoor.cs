@@ -7,8 +7,8 @@ public class TriggerAreaOpenDoor : MonoBehaviour
     public string openTriggerName = "EldenOpen"; // 开门动画Trigger名称
     public string playerTag = "Player"; // 玩家标签（默认Player）
 
-    private bool isPlayerInTrigger; // 玩家是否在检测区域内
-    private bool isDoorOpened; // 门是否已打开
+   public bool isPlayerInTrigger; // 玩家是否在检测区域内
+    public bool isDoorOpened; // 门是否已打开
 
     private void Awake()
     {
@@ -24,11 +24,13 @@ public class TriggerAreaOpenDoor : MonoBehaviour
     // 玩家进入检测区域（Box Collider触发）
     private void OnTriggerEnter(Collider other)
     {
-       
+        Debug.Log("OnTriggerEnter");
         // 仅响应玩家根物体（避免武器/子物体误触发）
         GameObject playerRoot = other.transform.root.gameObject;
+        Debug.Log(playerRoot);
         if (playerRoot.CompareTag(playerTag))
         {
+            Debug.Log("isTrigger");
             isPlayerInTrigger = true;
            
         }
