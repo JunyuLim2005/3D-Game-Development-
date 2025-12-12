@@ -420,11 +420,11 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 837502577}
-  m_Father: {fileID: 330875970}
+  m_Father: {fileID: 812513237}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 281.63977, y: -39.0486}
+  m_AnchoredPosition: {x: -964.9175, y: 300.64417}
   m_SizeDelta: {x: 510.49365, y: 17.683899}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &123245026
@@ -798,8 +798,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 812513237}
-  - {fileID: 600408157}
-  - {fileID: 123245025}
   - {fileID: 1648395252}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1191,7 +1189,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 600408156}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1199,11 +1197,11 @@ RectTransform:
   - {fileID: 1995938777}
   - {fileID: 435360711}
   - {fileID: 1120993241}
-  m_Father: {fileID: 330875970}
+  m_Father: {fileID: 812513237}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -285.38446, y: 300.38562}
+  m_AnchoredPosition: {x: 388.05823, y: -439.92163}
   m_SizeDelta: {x: 516.98413, y: 546.7924}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &600408158
@@ -1924,7 +1922,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45b43c0b18f8b4b4997909fdbd1686b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryController
-  cameraController: {fileID: 634113337}
+  cameraHandler: {fileID: 0}
   inventoryPanel: {fileID: 600408156}
   toggleKey: 105
   openInventorySound: {fileID: 8300000, guid: 70a5684f9c474f84b92e9424e9156711, type: 3}
@@ -1941,7 +1939,9 @@ Transform:
   m_LocalPosition: {x: 286.55725, y: 200.30724, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 600408157}
+  - {fileID: 123245025}
   m_Father: {fileID: 330875970}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &837502576

@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class PlayerManager : CharacterManager
 {
@@ -18,6 +19,10 @@ public class PlayerManager : CharacterManager
     public bool isCollided;
     public bool canDoCombo;
 
+    //interaction UI
+    public GameObject interactionPanel;
+    public TMP_Text interactionCampFireText;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
@@ -33,6 +38,11 @@ public class PlayerManager : CharacterManager
         playerLocomotion = GetComponent<PlayerLocomotion>();
         weaponSlotManager = GetComponent<WeaponSlotManager>();
         isArmed = false;
+
+        if(interactionCampFireText != null)
+        {
+            interactionCampFireText.gameObject.SetActive(false);
+        }
     }
 
     // Update is called once per frame
@@ -91,6 +101,12 @@ public class PlayerManager : CharacterManager
                 Interactable interactable = hit.collider.GetComponent<Interactable>();
                 if (interactable != null)
                 {
+                    CampFire campfire = hit.collider.GetComponent<CampFire>();
+                    if(campfire != null && interactionCampFireText != null)
+                    {
+                        interactionCampFireText.gameObject.SetActive(true);
+                        interactionCampFireText.text = campfire.GetLevelUpPrompt(playerStats);
+                    }
                     string interactableText = interactable.interactableText;
                     if (inputHandler.interactInput)
                     {
@@ -98,6 +114,22 @@ public class PlayerManager : CharacterManager
                     }
                 }
             }
+            else
+            {
+                HideInteractionPrompt();
+            }
+        }
+        else
+        {
+            HideInteractionPrompt();
+        }
+    }
+
+    private void HideInteractionPrompt()
+    {
+        if (interactionPanel != null)
+        {
+            interactionPanel.gameObject.SetActive(false);
         }
     }
 }
