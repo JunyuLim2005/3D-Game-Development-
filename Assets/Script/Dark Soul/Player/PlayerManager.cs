@@ -20,7 +20,7 @@ public class PlayerManager : CharacterManager
     public bool canDoCombo;
 
     //interaction UI
-    public GameObject interactionPanel;
+    //public GameObject interactionPanel;
     public TMP_Text interactionCampFireText;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -127,9 +127,9 @@ public class PlayerManager : CharacterManager
 
     private void HideInteractionPrompt()
     {
-        if (interactionPanel != null)
+        if (interactionCampFireText != null)
         {
-            interactionPanel.gameObject.SetActive(false);
+            interactionCampFireText.gameObject.SetActive(false);
         }
     }
 }

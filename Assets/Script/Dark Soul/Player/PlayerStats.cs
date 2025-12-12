@@ -79,6 +79,7 @@ public class PlayerStats : CharacterStats
 
     public void LvlUpUpdate(int lvlupCoin)
     {
+        lvl++;
         UpgradeStatByLvl();
         currentHealth = maxHealth;
         healthBar.SetMaxHealth(maxHealth);
