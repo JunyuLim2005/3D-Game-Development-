@@ -39,7 +39,18 @@ public class TrapChest : MonoBehaviour
     private void OpenChest()
     {
         isOpened = true;
+
+        // 原始代码：禁用 Collider (如果宝箱根对象上挂的是 Mesh Collider，这行已经生效)
         GetComponent<Collider>().enabled = false;
+
+        // 【新增代码开始】
+        // 查找并禁用所有 Mesh Collider（包括子对象上的），确保玩家不会被模型的精确碰撞卡住
+        MeshCollider[] meshColliders = GetComponentsInChildren<MeshCollider>();
+        foreach (MeshCollider meshCol in meshColliders)
+        {
+            meshCol.enabled = false;
+        }
+        // 【新增代码结束】
 
         // 播放动画和音效
         chestAnimator.SetTrigger("OpenChest");
@@ -91,7 +102,7 @@ public class TrapChest : MonoBehaviour
         // 可选：让怪物立即锁定玩家为目标（需要怪物的AI脚本支持）
         // if (newMonster.TryGetComponent<EnemyAI>(out EnemyAI ai))
         // {
-        //     ai.SetTarget(playerObject);
+        //      ai.SetTarget(playerObject);
         // }
     }
 
