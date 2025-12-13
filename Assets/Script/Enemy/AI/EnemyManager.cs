@@ -16,7 +16,7 @@ public class EnemyManager : CharacterManager
     public CharacterStats currentTarget;
 
     //use to trigger
-    public bool isPreformingAction;
+    public bool isPerformingAction;
     public bool isInteracting;
 
     //purse value
@@ -42,8 +42,12 @@ public class EnemyManager : CharacterManager
         enemyRigidBody = GetComponent<Rigidbody>();
 
         navmeshAgent.enabled = true;
+        navmeshAgent.updatePosition = true;
         navmeshAgent.updateRotation = false;
-        navmeshAgent.updateUpAxis = false;
+        navmeshAgent.isStopped = false;
+
+        enemyRigidBody.isKinematic = true;
+        enemyRigidBody.interpolation = RigidbodyInterpolation.Interpolate;
     }
 
     private void Start()
@@ -56,12 +60,13 @@ public class EnemyManager : CharacterManager
     {
         HandleRecoveryTimer();
 
-        isInteracting = enemyAnimatorManager.anim.GetBool("isInteracting");
+        HandleStateMachine();
+
     }
 
     private void FixedUpdate()
     {
-        HandleStateMachine();    
+
     }
 
     private void HandleStateMachine()
@@ -96,12 +101,10 @@ public class EnemyManager : CharacterManager
         {
             currentRecoveryTime -= Time.deltaTime;
         }
-        if (isPreformingAction)
+        if (isPerformingAction && currentRecoveryTime <= 0)
         {
-            if(currentRecoveryTime <= 0)
-            {
-                isPreformingAction = false;
-            }
+            isPerformingAction = false;
+            navmeshAgent.isStopped = false;
         }
     }
 

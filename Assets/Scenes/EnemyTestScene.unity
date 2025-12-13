@@ -378,7 +378,14 @@ MonoBehaviour:
   audioSource: {fileID: 431585296}
   lightAttack_01_SFX: {fileID: 8300000, guid: b331672f26213514c8782c0941b6263a, type: 3}
   lightAttack_02_SFX: {fileID: 8300000, guid: 6f97fa2943ebc0846bd9cc8a07d73581, type: 3}
-  HeavyAttack_01_SFX: {fileID: 8300000, guid: 966be440712ca5d4aaeab5fecf0fe5f3, type: 3}
+  heavyAttack_01_SFX: {fileID: 8300000, guid: 966be440712ca5d4aaeab5fecf0fe5f3, type: 3}
+  footstepWalk_SFX:
+  - {fileID: 8300000, guid: 059cb9b8b9e3b3b4b8c4db1c79991df5, type: 3}
+  footstepRun_SFX:
+  - {fileID: 8300000, guid: d0c0d0eeba6019e4ebe287ab248ad8eb, type: 3}
+  playerDash_SFX: {fileID: 8300000, guid: 7fb4e3a7f2970c146a2243adde1fdae1, type: 3}
+  playerDeath_SFX: {fileID: 8300000, guid: e33bafcbc0961374188f388c1b0974a6, type: 3}
+  playerTakeDmg_SFX: {fileID: 8300000, guid: 790983124a4fdc34599d3630cab1004c, type: 3}
 --- !u!1001 &457657507
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -396,12 +403,24 @@ PrefabInstance:
       value: CampFire
       objectReference: {fileID: 0}
     - target: {fileID: 6214266435540021127, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6214266435540021127, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6214266435540021127, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6214266435540021127, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.5
       objectReference: {fileID: 0}
     - target: {fileID: 6214266435540021127, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.37
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 6214266435540021127, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -459,6 +478,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 265904689912602958, guid: 14cd8f15159d51d458b0495e36768d8f, type: 3}
+      propertyPath: enemyAttack.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 265904689912602958, guid: 14cd8f15159d51d458b0495e36768d8f, type: 3}
+      propertyPath: 'enemyAttack.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e6618300162a01e41abf969ed69c0cc9, type: 2}
     - target: {fileID: 309161024078374149, guid: 14cd8f15159d51d458b0495e36768d8f, type: 3}
       propertyPath: m_Radius
       value: 0.25
@@ -467,9 +494,33 @@ PrefabInstance:
       propertyPath: currentState
       value: 
       objectReference: {fileID: 570132386}
+    - target: {fileID: 1650847624573527119, guid: 14cd8f15159d51d458b0495e36768d8f, type: 3}
+      propertyPath: detectionRadius
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 1650847624573527119, guid: 14cd8f15159d51d458b0495e36768d8f, type: 3}
+      propertyPath: maximumAttackRange
+      value: 3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1650847624573527119, guid: 14cd8f15159d51d458b0495e36768d8f, type: 3}
+      propertyPath: maximumDetectionAngle
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 1650847624573527119, guid: 14cd8f15159d51d458b0495e36768d8f, type: 3}
+      propertyPath: minimumDetectionAngle
+      value: -35
+      objectReference: {fileID: 0}
     - target: {fileID: 2840042866662921607, guid: 14cd8f15159d51d458b0495e36768d8f, type: 3}
       propertyPath: m_Name
       value: Dark Knight
+      objectReference: {fileID: 0}
+    - target: {fileID: 3161204913620915556, guid: 14cd8f15159d51d458b0495e36768d8f, type: 3}
+      propertyPath: m_Speed
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3161204913620915556, guid: 14cd8f15159d51d458b0495e36768d8f, type: 3}
+      propertyPath: m_Acceleration
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 5852311376789454439, guid: 14cd8f15159d51d458b0495e36768d8f, type: 3}
       propertyPath: m_LocalScale.x

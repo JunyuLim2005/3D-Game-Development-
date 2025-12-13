@@ -18,7 +18,7 @@ public class CombatStanceState : State
 
         HandleRotateTowardsTarget(enemyManager);
 
-        if (enemyManager.isPreformingAction)
+        if (enemyManager.isPerformingAction)
         {
             enemyAnimatorManager.anim.SetFloat("Vertical", 0, 0.1f, Time.deltaTime);
         }
@@ -37,36 +37,18 @@ public class CombatStanceState : State
         }
         
     }
-    private void HandleRotateTowardsTarget(EnemyManager enemy)
+    private void HandleRotateTowardsTarget(EnemyManager enemyManager)
     {
-        if (enemy.isPreformingAction)
-        {
-            Vector3 dir = enemy.currentTarget.transform.position - enemy.transform.position;
-            dir.y = 0;
-
-            if (dir.sqrMagnitude > 0.1f)
-            {
-                Quaternion targetRot = Quaternion.LookRotation(dir);
-                enemy.transform.rotation = Quaternion.Slerp(
-                    enemy.transform.rotation,
-                    targetRot,
-                    enemy.rotationSpeed * Time.deltaTime
-                );
-            }
+        if (enemyManager.isInteracting)
             return;
-        }
 
-        Vector3 agentDir = enemy.navmeshAgent.desiredVelocity;
-        agentDir.y = 0;
+        Vector3 direaction = enemyManager.currentTarget.transform.position - enemyManager.transform.position;
+        direaction.y = 0;
 
-        if (agentDir.sqrMagnitude > 0.1f)
+        if (direaction.sqrMagnitude > 0.01f)
         {
-            Quaternion targetRot = Quaternion.LookRotation(agentDir);
-            enemy.transform.rotation = Quaternion.Slerp(
-                enemy.transform.rotation,
-                targetRot,
-                enemy.rotationSpeed * Time.deltaTime
-            );
+            Quaternion rot = Quaternion.LookRotation(direaction);
+            enemyManager.transform.rotation = Quaternion.Slerp(enemyManager.transform.rotation, rot, enemyManager.rotationSpeed * Time.deltaTime);
         }
     }
 }

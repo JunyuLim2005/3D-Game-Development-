@@ -167,6 +167,32 @@ public class AnimatorHandler : MonoBehaviour
     {
         playerAudio.PlayHeavyAttack01();
     }
+
+    public void PlayPlayerDash()
+    {
+        playerAudio.PlayDashAudio();
+    }
+
+    public void PlayPlayerLeftFootstep()
+    {
+        bool isSprinting = inputHandler.sprintFlag && inputHandler.moveAmount > 0;
+        playerAudio.PlayLeftFootstep(isSprinting);
+    }
+    public void PlayPlayerRightFootstep()
+    {
+        bool isSprinting = inputHandler.sprintFlag && inputHandler.moveAmount > 0;
+        playerAudio.PlayRightFootstep(isSprinting);
+    }
+    public void PlayPlayerDeath()
+    {
+        playerAudio.PlayDeathAudio();
+    }
+
+    public void PlayPlayerTakeDmg()
+    {
+        playerAudio.PlayTakeDmgAudio();
+    }
 }
+
 
 
