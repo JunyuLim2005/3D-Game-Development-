@@ -7,7 +7,9 @@ public class DoorOpen : MonoBehaviour
     public Animator doorAnim;           // 门的Animator组件
 
     [Header("敌人配置")]
-    public EnemyCube targetEnemyCube;   // 拖拽Cube敌人（挂载了EnemyCube脚本的Cube）
+    // ⚠️ 修改点：这里将类型从 EnemyCube 改为了 EnemyStats
+    public EnemyStats targetEnemy;   // 请在Inspector中拖拽挂载了EnemyStats的那个敌人对象
+
     private bool isDoorOpened = false;  // 门是否已打开
 
     private void Awake()
@@ -19,21 +21,23 @@ public class DoorOpen : MonoBehaviour
 
     private void Update()
     {
-        // 检测：敌人已死亡 + 门未打开 → 触发开门
+        // 如果门没开，且敌人死了，就开门
         if (!isDoorOpened && IsEnemyDead())
         {
             OpenDoor();
         }
     }
 
-    // 判断Cube敌人是否死亡
+    // 判断敌人是否死亡
     private bool IsEnemyDead()
     {
-        // 情况1：Cube被销毁（targetEnemyCube为null）
-        if (targetEnemyCube == null)
+        // 情况1：敌人对象直接被销毁了（targetEnemy为空）
+        if (targetEnemy == null)
             return true;
-        // 情况2：Cube未销毁，但标记为死亡/失活
-        return targetEnemyCube.isDead || !targetEnemyCube.gameObject.activeInHierarchy;
+
+        // 情况2：敌人还在，读取 EnemyStats 脚本中的 isDead 变量
+        // ⚠️ 修改点：直接读取 EnemyStats 中的 public bool isDead
+        return targetEnemy.isDead;
     }
 
     // 触发门打开动画
@@ -41,7 +45,7 @@ public class DoorOpen : MonoBehaviour
     {
         isDoorOpened = true; // 标记门已打开，避免重复触发
         doorAnim.SetTrigger(triggerName); // 播放开门动画
-        Debug.Log("敌人已死亡，门已打开！");
+        Debug.Log("检测到 EnemyStats 死亡，门已打开！");
 
         // 可选：禁用门的碰撞（如果门有Collider，防止阻挡玩家）
         Collider doorCollider = GetComponent<Collider>();

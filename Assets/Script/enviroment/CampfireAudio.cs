@@ -1,34 +1,46 @@
 ﻿using UnityEngine;
 
-public class CampfireAudio : MonoBehaviour
+public class CampfireController : MonoBehaviour
 {
-    [Header("音效配置")]
-    public AudioSource campfireAudioSource; // 拖拽篝火的AudioSource组件
-    [Range(0, 1)] public float maxVolume = 1.0f; // 最近距离时的最大音量
-    [Range(0, 0.1f)] public float minVolume = 0.05f; // 最远距离时的最小音量（避免完全无声）
+    [Header("组件配置")]
+    public AudioSource campfireAudioSource;
+    public Light campfireLight;
+
+    // ⚠️ 修改点：现在有两个变量，分别拖拽火焰和烟雾
+    public ParticleSystem fireParticle;   // 拖拽火焰粒子
+    public ParticleSystem smokeParticle;  // 拖拽烟雾粒子
+
+    [Header("音效参数")]
+    [Range(0, 1)] public float maxVolume = 1.0f;
+    [Range(0, 0.1f)] public float minVolume = 0.05f;
 
     [Header("距离配置")]
-    public float maxDistance = 15f; // 能听到音效的最大距离（和Sphere Collider半径一致）
-    public float minDistance = 2f; // 音量最大的最近距离（玩家靠近篝火2米内，音量最大）
+    public float maxDistance = 15f;
+    public float minDistance = 2f;
 
-    private Transform playerTransform; // 玩家Transform（缓存，避免重复查找）
-    private bool isPlayerInRange = false; // 玩家是否在触发区内
+    private Transform playerTransform;
+    private bool isPlayerInRange = false;
+    private bool isIgnited = false;
 
     private void Awake()
     {
-        // 自动获取AudioSource组件（若未手动赋值）
-        if (campfireAudioSource == null)
-            campfireAudioSource = GetComponent<AudioSource>();
+        if (campfireAudioSource == null) campfireAudioSource = GetComponent<AudioSource>();
+        if (campfireLight == null) campfireLight = GetComponentInChildren<Light>();
 
-        // 初始化音效设置（防止手动配置错误）
+        // 自动查找逻辑（仅作备用，建议手动拖拽）
+        // 如果没拖拽，尝试在子物体里找
+        if (fireParticle == null) fireParticle = transform.Find("Fire")?.GetComponent<ParticleSystem>();
+
         campfireAudioSource.loop = true;
-        campfireAudioSource.spatialBlend = 1f; // 强制3D音效
-        campfireAudioSource.volume = 0f; // 初始音量0
+        campfireAudioSource.spatialBlend = 1f;
+        campfireAudioSource.volume = 0f;
+
+        // 初始状态设为“熄灭”
+        TurnOffCampfire();
     }
 
     private void Start()
     {
-        // 找到玩家（按标签，需确保玩家Tag为"Player"）
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player != null)
             playerTransform = player.transform;
@@ -38,66 +50,95 @@ public class CampfireAudio : MonoBehaviour
 
     private void Update()
     {
-        // 玩家在触发区内时，实时更新音量
-        if (isPlayerInRange && playerTransform != null)
+        if (playerTransform == null) return;
+
+        // 交互逻辑：玩家在范围内 + 未点燃 + 按下F键
+        if (isPlayerInRange && !isIgnited && Input.GetKeyDown(KeyCode.F))
+        {
+            Ignite();
+        }
+
+        if (isIgnited)
+        {
             UpdateAudioVolume();
+        }
     }
 
-    // 核心：根据玩家距离更新音量
+    private void Ignite()
+    {
+        isIgnited = true;
+
+        if (campfireLight != null) campfireLight.enabled = true;
+
+        // ⚠️ 修改点：同时播放两个粒子系统
+        if (fireParticle != null) fireParticle.Play();
+        if (smokeParticle != null) smokeParticle.Play();
+
+        PlayAudio();
+        Debug.Log("篝火已点燃！");
+    }
+
+    private void TurnOffCampfire()
+    {
+        isIgnited = false;
+
+        if (campfireLight != null) campfireLight.enabled = false;
+
+        // ⚠️ 修改点：同时停止两个粒子系统
+        if (fireParticle != null) fireParticle.Stop();
+        if (smokeParticle != null) smokeParticle.Stop();
+
+        StopAudio();
+    }
+
     private void UpdateAudioVolume()
     {
-        // 计算玩家与篝火的距离
         float distance = Vector3.Distance(transform.position, playerTransform.position);
 
-        // 距离超出最大范围 → 停止音效
         if (distance > maxDistance)
         {
-            StopAudio();
+            campfireAudioSource.volume = 0;
             return;
         }
 
-        // 距离在最小范围内 → 音量最大
+        if (!campfireAudioSource.isPlaying) campfireAudioSource.Play();
+
         if (distance <= minDistance)
         {
             campfireAudioSource.volume = maxVolume;
-            return;
         }
-
-        // 距离在[min, max]之间 → 线性插值计算音量（近大远小）
-        float volumeRatio = 1 - ((distance - minDistance) / (maxDistance - minDistance));
-        float targetVolume = Mathf.Lerp(minVolume, maxVolume, volumeRatio);
-        // 平滑过渡音量（避免突变）
-        campfireAudioSource.volume = Mathf.Lerp(campfireAudioSource.volume, targetVolume, Time.deltaTime * 5f);
+        else
+        {
+            float volumeRatio = 1 - ((distance - minDistance) / (maxDistance - minDistance));
+            float targetVolume = Mathf.Lerp(minVolume, maxVolume, volumeRatio);
+            campfireAudioSource.volume = Mathf.Lerp(campfireAudioSource.volume, targetVolume, Time.deltaTime * 5f);
+        }
     }
 
-    // 玩家进入触发区 → 播放音效
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
             isPlayerInRange = true;
-            PlayAudio();
+            if (isIgnited) PlayAudio();
         }
     }
 
-    // 玩家离开触发区 → 停止音效
     private void OnTriggerExit(Collider other)
     {
         if (other.CompareTag("Player"))
         {
             isPlayerInRange = false;
-            StopAudio();
+            campfireAudioSource.volume = 0;
         }
     }
 
-    // 播放音效（确保只播放一次）
     private void PlayAudio()
     {
         if (!campfireAudioSource.isPlaying && campfireAudioSource.clip != null)
             campfireAudioSource.Play();
     }
 
-    // 停止音效并重置音量
     private void StopAudio()
     {
         if (campfireAudioSource.isPlaying)
@@ -105,11 +146,5 @@ public class CampfireAudio : MonoBehaviour
             campfireAudioSource.Stop();
             campfireAudioSource.volume = 0f;
         }
-    }
-
-    // 可选：场景切换时停止音效
-    private void OnDisable()
-    {
-        StopAudio();
     }
 }
