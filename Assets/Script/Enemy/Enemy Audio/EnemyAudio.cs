@@ -7,8 +7,8 @@ public class EnemyAudio : MonoBehaviour
     [Header("Attack SFX")]
     public AudioClip lightAttack_01_SFX;
     public AudioClip lightAttack_02_SFX;
+    public AudioClip lightAttack_03_SFX;
 
-    public AudioClip heavyAttack_01_SFX;
 
     [Header("Movement SFX")]
     public AudioClip footstepWalk_SFX;
@@ -21,8 +21,11 @@ public class EnemyAudio : MonoBehaviour
     private void Awake()
     {
         audioSource = GetComponent<AudioSource>();
+        audioSource.spatialBlend = 1f;   // 3D sound
+        audioSource.playOnAwake = false;
     }
 
+    #region Attack Sound
     public void PlayLightAttack01()
     {
         audioSource.PlayOneShot(lightAttack_01_SFX);
@@ -33,16 +36,26 @@ public class EnemyAudio : MonoBehaviour
         audioSource.PlayOneShot(lightAttack_02_SFX);
     }
 
-    public void PlayHeavyAttack01()
+    public void PlayLightAttack03()
     {
-        audioSource.PlayOneShot(heavyAttack_01_SFX);
+        audioSource.PlayOneShot(lightAttack_03_SFX);
+    }
+    #endregion
+
+    #region Movement Sound
+    public void PlayFootstepWalk()
+    {
+        audioSource.PlayOneShot(footstepWalk_SFX);
     }
 
-    public void PlayFootstep(bool isRunning)
+    public void PlayFootstepRun()
     {
-        audioSource.PlayOneShot(isRunning ? footstepRun_SFX : footstepWalk_SFX);
+        audioSource.PlayOneShot(footstepRun_SFX);
     }
+    #endregion
 
+
+    #region States Sound
     public void PlayDeathAudio()
     {
         audioSource.PlayOneShot(enemyDeath_SFX);
@@ -52,4 +65,6 @@ public class EnemyAudio : MonoBehaviour
     {
         audioSource.PlayOneShot(enemyTakeDmg_SFX);
     }
+
+    #endregion
 }

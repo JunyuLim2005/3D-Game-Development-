@@ -29,10 +29,21 @@ public class EnemyAnimatorManager : AnimatorManager
         Vector3 delta = anim.deltaPosition;
         delta.y = 0;
 
-        enemyManager.transform.position += delta;
+        Vector3 targetPos = enemyManager.transform.position + delta;
 
-        // synco NavMeshAgent position
-        enemyManager.navmeshAgent.Warp(enemyManager.transform.position);
+        // check player
+        if (Physics.CapsuleCast(enemyManager.transform.position + Vector3.up * 0.5f, enemyManager.transform.position + Vector3.up * 1.5f,
+            0.4f, delta.normalized, delta.magnitude, LayerMask.GetMask("Player", "Obstacles")))
+        {
+            // be blocked, stop movement
+            return;
+        }
+
+        // move
+        enemyManager.transform.position = targetPos;
+
+        // synco navmesh positionÅj
+        enemyManager.navmeshAgent.nextPosition = targetPos;
 
         enemyManager.transform.rotation *= anim.deltaRotation;
     }

@@ -10,23 +10,51 @@ public class EnemyAnimatorHandler : MonoBehaviour
     {
 
         anim = GetComponent<Animator>();
-        enemyAudio = GetComponent<EnemyAudio>();
-        enemyManager = GetComponent<EnemyManager>();
+        enemyAudio = GetComponentInParent<EnemyAudio>();
 
     }
 
-    public void PlayEnemyFootstep()
+    #region Movement Sound
+    public void PlayEnemyFootstepWalk()
     {
+        enemyAudio.PlayFootstepWalk();
 
     }
 
-    public void PlayEnemyAttack()
+    public void PlayEnemyFootstepRun()
     {
+        enemyAudio.PlayFootstepRun();
 
     }
 
-    public void PlayEnemyHit()
+    #endregion
+
+    #region Attack Sound
+
+    public void PlayEnemyLightAttack01()
     {
-
+        enemyAudio.PlayLightAttack01();
     }
+
+    public void PlayEnemyLightAttack02()
+    {
+        enemyAudio.PlayLightAttack02();
+    }
+    public void PlayEnemyLightAttack03()
+    {
+        enemyAudio.PlayLightAttack03();
+    }
+
+    public void PlayEnemyTakeDmg()
+    {
+        enemyAudio.PlayTakeDmgAudio();
+    }
+    #endregion
+
+    #region Status Sound
+    public void PlayEnemyDeath()
+    {
+        enemyAudio.PlayDeathAudio();
+    }
+    #endregion
 }
