@@ -1,4 +1,5 @@
 using UnityEngine;
+using static TreeEditor.TreeGroup;
 
 public class PlayerManager : CharacterManager
 {
@@ -77,6 +78,14 @@ public class PlayerManager : CharacterManager
         {
             playerLocomotion.inAirTimer = playerLocomotion.inAirTimer + Time.deltaTime;
         }
+
+        if (cameraHandler.currentLockOnTarget != null && cameraHandler.currentLockOnTarget.GetComponent<CharacterStats>().isDead)
+        {
+            inputHandler.lockOnInput = false;
+            inputHandler.lockOnFlag = false;
+            cameraHandler.ClearLockOn();
+        }
+
     }
 
     public void CheckForInteractableObject()

@@ -6,7 +6,7 @@ public class EnemyManager : CharacterManager
     //component
     EnemyLocomotionManager enemyLocomotionManager;
     EnemyAnimatorManager enemyAnimatorManager;
-    EnemyStats enemyStats;
+    public EnemyStats enemyStats;
     public DeadState deadstate;
 
     public Rigidbody enemyRigidBody;

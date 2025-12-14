@@ -15,6 +15,7 @@ TagManager:
   - In
   - Out
   - CampFire
+  - LockOnTransform
   layers:
   - Default
   - TransparentFX

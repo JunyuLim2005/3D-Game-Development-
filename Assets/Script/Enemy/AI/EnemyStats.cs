@@ -53,6 +53,7 @@ public class EnemyStats : CharacterStats
 
             //Change to dead state
             enemyManager.currentState = enemyManager.deadstate;
+            
 
             //Stop the enemy movement
             enemyManager.navmeshAgent.enabled = false;

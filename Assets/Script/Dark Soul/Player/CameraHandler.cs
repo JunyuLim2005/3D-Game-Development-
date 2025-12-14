@@ -1,6 +1,7 @@
-using NUnit.Framework;
+﻿using NUnit.Framework;
 using System.Collections.Generic;
 using Unity.Cinemachine;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CameraHandler : MonoBehaviour
@@ -145,6 +146,7 @@ public class CameraHandler : MonoBehaviour
 
         for (int i = 0; i < colliders.Length; i++)
         {
+            
             CharacterManager character = colliders[i].GetComponent<CharacterManager>();
             if (character != null)
             {

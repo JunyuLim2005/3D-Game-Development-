@@ -150,9 +150,10 @@ public class InputHandler : MonoBehaviour
 
     private void LockOnInput()
     {
-        lockOnInput = inputActions.PlayerActions.LockOn.IsPressed();
-        leftLockInput = inputActions.PlayerMovement.LockOnLeft.IsPressed();
-        rightLockInput = inputActions.PlayerMovement.LockOnRight.IsPressed();
+
+        lockOnInput = inputActions.PlayerActions.LockOn.triggered;
+        leftLockInput = inputActions.PlayerMovement.LockOnLeft.triggered;
+        rightLockInput = inputActions.PlayerMovement.LockOnRight.triggered;
 
         if (lockOnInput && !lockOnFlag )
         {
