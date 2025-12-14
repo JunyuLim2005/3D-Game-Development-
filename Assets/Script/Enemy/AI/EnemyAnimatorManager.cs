@@ -1,4 +1,4 @@
-using UnityEngine;
+Ôªøusing UnityEngine;
 
 public class EnemyAnimatorManager : AnimatorManager
 {
@@ -31,20 +31,13 @@ public class EnemyAnimatorManager : AnimatorManager
 
         Vector3 targetPos = enemyManager.transform.position + delta;
 
-        // check player
-        if (Physics.CapsuleCast(enemyManager.transform.position + Vector3.up * 0.5f, enemyManager.transform.position + Vector3.up * 1.5f,
-            0.4f, delta.normalized, delta.magnitude, LayerMask.GetMask("Player", "Obstacles")))
-        {
-            // be blocked, stop movement
-            return;
-        }
-
         // move
         enemyManager.transform.position = targetPos;
 
-        // synco navmesh positionÅj
+        // synco navmesh position
         enemyManager.navmeshAgent.nextPosition = targetPos;
 
+        // rotate
         enemyManager.transform.rotation *= anim.deltaRotation;
     }
 
@@ -62,6 +55,11 @@ public class EnemyAnimatorManager : AnimatorManager
     public void EndAttack()
     {
         enemyManager.isPerformingAction = false;
+        enemyManager.isInteracting = false;
+
+        // synco NavMeshAgent to Transform
+        enemyManager.navmeshAgent.Warp(enemyManager.transform.position);
+
         enemyManager.navmeshAgent.isStopped = false;
         enemyManager.navmeshAgent.ResetPath();
     }

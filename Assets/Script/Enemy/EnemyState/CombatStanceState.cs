@@ -18,6 +18,7 @@ public class CombatStanceState : State
 
         HandleRotateTowardsTarget(enemyManager);
 
+        //when performing - stand
         if (enemyManager.isPerformingAction)
         {
             enemyAnimatorManager.anim.SetFloat("Vertical", 0, 0.1f, Time.deltaTime);

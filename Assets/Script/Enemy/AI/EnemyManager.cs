@@ -42,7 +42,7 @@ public class EnemyManager : CharacterManager
         enemyRigidBody = GetComponent<Rigidbody>();
 
         navmeshAgent.enabled = true;
-        navmeshAgent.updatePosition = true;
+        navmeshAgent.updatePosition = false;
         navmeshAgent.updateRotation = false;
         navmeshAgent.isStopped = false;
 
@@ -64,9 +64,16 @@ public class EnemyManager : CharacterManager
 
     }
 
-    private void FixedUpdate()
+    private void LateUpdate()
     {
+        if (enemyStats.isDead) return;
 
+        // if not using rootMotionÅCuse NavMesh to move
+        if (!isInteracting)
+        {
+            Vector3 nextPos = navmeshAgent.nextPosition;
+            transform.position = nextPos;
+        }
     }
 
     private void HandleStateMachine()

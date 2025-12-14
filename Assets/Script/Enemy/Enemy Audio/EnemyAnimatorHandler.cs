@@ -14,6 +14,7 @@ public class EnemyAnimatorHandler : MonoBehaviour
 
     }
 
+
     #region Movement Sound
     public void PlayEnemyFootstepWalk()
     {
@@ -28,6 +29,7 @@ public class EnemyAnimatorHandler : MonoBehaviour
     }
 
     #endregion
+
 
     #region Attack Sound
 
@@ -45,16 +47,19 @@ public class EnemyAnimatorHandler : MonoBehaviour
         enemyAudio.PlayLightAttack03();
     }
 
-    public void PlayEnemyTakeDmg()
-    {
-        enemyAudio.PlayTakeDmgAudio();
-    }
     #endregion
+
 
     #region Status Sound
     public void PlayEnemyDeath()
     {
         enemyAudio.PlayDeathAudio();
     }
+
+    public void PlayEnemyTakeDmg()
+    {
+        enemyAudio.PlayTakeDmgAudio();
+    }
+
     #endregion
 }
