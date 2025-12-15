@@ -9,7 +9,7 @@ public class CampFire : Interactable
 
     public string GetLevelUpPrompt(PlayerStats stats)
     {
-        if (stats.currentMoney >= lvlUpCoin)
+        if(stats.currentMoney >= lvlUpCoin)
         {
             return "[F] Level Up( Cost: " + lvlUpCoin + " Coins)";
         }
@@ -22,7 +22,7 @@ public class CampFire : Interactable
     public override void Interact(PlayerManager manager)
     {
         base.Interact(manager);
-        if (manager.playerStats.currentMoney >= lvlUpCoin)
+        if(manager.playerStats.currentMoney >= lvlUpCoin)
         {
             LvlUp(manager);
             Debug.Log("Level Up");
@@ -31,7 +31,7 @@ public class CampFire : Interactable
         {
             Debug.Log("Not enough money");
         }
-
+        
         ActiveCampFire(manager);
 
     }

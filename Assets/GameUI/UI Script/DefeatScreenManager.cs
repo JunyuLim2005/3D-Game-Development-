@@ -11,7 +11,7 @@ public class DefeatScreenManager : MonoBehaviour
     [SerializeField] CanvasGroup buttonsGroup;
 
     [Header("Timing Settings")]
-    [SerializeField] float blackFadeDuration = 1.5f;
+    [SerializeField] float initialDelay = 0.5f;
     [SerializeField] float textFadeDuration = 1f;
     [SerializeField] float buttonFadeDuration = 0.8f;
     [SerializeField] float delayBeforeText = 0.5f;
@@ -22,7 +22,7 @@ public class DefeatScreenManager : MonoBehaviour
 
         if (blackOut != null)
         {
-            blackOut.alpha = 0;
+            blackOut.alpha = 1;
         }
         if (defeatText != null)
         {
@@ -41,7 +41,7 @@ public class DefeatScreenManager : MonoBehaviour
     IEnumerator PlayDefeatSequence()
     {
 
-        yield return StartCoroutine(FadeIn(blackOut, blackFadeDuration));
+        yield return new WaitForSeconds(initialDelay);
 
 
         yield return new WaitForSeconds(delayBeforeText);
@@ -75,8 +75,6 @@ public class DefeatScreenManager : MonoBehaviour
         }
         canvasGroup.alpha = 1f;
     }
-
-
 
     public void RestartGame()
     {
