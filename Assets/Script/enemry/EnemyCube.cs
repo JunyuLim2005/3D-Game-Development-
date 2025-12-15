@@ -29,6 +29,6 @@ public class EnemyCube : MonoBehaviour
     {
         isDead = true;
         gameObject.SetActive(false);
-        Debug.Log("Cube敌人已死亡！");
+       
     }
 }

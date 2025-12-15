@@ -1,6 +1,7 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class PlayerStats : CharacterStats
 {
@@ -16,6 +17,9 @@ public class PlayerStats : CharacterStats
     public HealthBar healthBar;
     AnimatorHandler animatorHandler;
 
+    //respawn mark
+    public static bool needRespawn = false;
+
     private void Awake()
     {
         animatorHandler = GetComponentInChildren<AnimatorHandler>();
@@ -27,7 +31,13 @@ public class PlayerStats : CharacterStats
         UpgradeStatByLvl();
         currentHealth = maxHealth;
         healthBar.SetMaxHealth(maxHealth);
-        currentMoney = 0;
+        currentMoney = 999;
+
+        if(needRespawn)
+        {
+            Respawn();
+            needRespawn = false;
+        }
     }
 
     private void UpgradeStatByLvl()
@@ -46,11 +56,16 @@ public class PlayerStats : CharacterStats
         currentMoney += addON;
     }
 
+    public void SetCurrentHealth(int damage)
+    {
+        currentHealth = currentHealth - damage;
+        healthBar.SetCurrentHealth(currentHealth); //healthBar no signal; 
+    }
+
     public void TakeDamage(int damage)
     {
         if (isDead) return;
-        currentHealth = currentHealth - damage;
-        healthBar.SetCurrentHealth(currentHealth); //healthBar no signal; 
+        SetCurrentHealth(damage);
         animatorHandler.PlayTargetAnimation("Damage", true);
         ;
 
@@ -62,7 +77,8 @@ public class PlayerStats : CharacterStats
             currentMoney = 0;
 
             //DIsplay Defeat UI
-            Respawn();
+            //Respawn();
+            SceneManager.LoadScene(5);
         }
     }
 
@@ -76,6 +92,7 @@ public class PlayerStats : CharacterStats
 
     public void Respawn()
     {
+        
         currentHealth = maxHealth;
         isDead = false;
         healthBar.SetCurrentHealth(currentHealth);

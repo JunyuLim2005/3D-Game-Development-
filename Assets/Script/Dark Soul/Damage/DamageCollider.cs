@@ -47,5 +47,20 @@ public class DamageCollider : MonoBehaviour
                 enemyStats.TakeDamage(currentDamage);
             }
         }
+
+        DestructibleWall wall = other.GetComponent<DestructibleWall>();
+
+        if (wall != null)
+        {
+            // 如果找到了脚本，则对其造成 1 点伤害 (一次击打)
+            // 您只需确保 maxHealth 在 DestructibleWall 中设置为 3
+            wall.TakeDamage(1);
+
+            // 立即禁用武器碰撞体，确保一次挥动只扣除 1 次生命值
+            DisableDamageCollider();
+        }
+
     }
+
+
 }

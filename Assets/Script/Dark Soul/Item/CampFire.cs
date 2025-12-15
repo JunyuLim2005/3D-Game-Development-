@@ -1,6 +1,5 @@
 using UnityEngine;
 
-pushusing UnityEngine;
 
 public class CampFire : Interactable
 {
@@ -8,9 +7,31 @@ public class CampFire : Interactable
     [SerializeField] public int campNo = 0;
     public int lvlUpCoin = 1000;
 
+    public string GetLevelUpPrompt(PlayerStats stats)
+    {
+        if (stats.currentMoney >= lvlUpCoin)
+        {
+            return "[F] Level Up( Cost: " + lvlUpCoin + " Coins)";
+        }
+        else
+        {
+            return "Not enough coins( Need: " + lvlUpCoin + ", Current: " + stats.currentMoney + ")";
+        }
+    }
+
     public override void Interact(PlayerManager manager)
     {
         base.Interact(manager);
+        if (manager.playerStats.currentMoney >= lvlUpCoin)
+        {
+            LvlUp(manager);
+            Debug.Log("Level Up");
+        }
+        else
+        {
+            Debug.Log("Not enough money");
+        }
+
         ActiveCampFire(manager);
 
     }
@@ -37,6 +58,7 @@ public class CampFire : Interactable
         //Display CampFire UI -Display Coin needed to lvl up -Display LvlUp button
 
         gameObject.tag = "CampFire";
+
     }
 
     public void LvlUpButton(PlayerManager manager)
@@ -57,5 +79,11 @@ public class CampFire : Interactable
     {
         manager.playerStats.LvlUpUpdate(lvlUpCoin);
         lvlUpCoin = (int)(lvlUpCoin * 1.1);
+
+        PlayerLevelPopUp popUp = manager.GetComponent<PlayerLevelPopUp>();
+        if (popUp != null)
+        {
+            popUp.ShowLevelUp();
+        }
     }
 }

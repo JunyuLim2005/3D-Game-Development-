@@ -8,18 +8,18 @@ public class Teleporter : MonoBehaviour
     public string playerTag = "Player";
 
     [Header("特效与过渡配置")]
-
     public ParticleSystem teleportEffect;
 
+    // 控制淡入/淡出的速度。例如 1.0s 变黑，1.0s 变亮。
     public float transitionTime = 1.0f;
 
-    private bool isTeleporting = false; 
+    // 新增：控制屏幕完全变黑后，保持黑屏状态的时间。
+    public float blackScreenHoldTime = 1.0f; // 默认保持 1.0 秒
 
-    // 关键函数：当另一个Collider进入触发器时调用
+    private bool isTeleporting = false;
+
     private void OnTriggerEnter(Collider other)
     {
-        // 1. 检查进入触发器的对象是否为玩家
-        // 2. 检查是否正在传送中
         if (other.CompareTag(playerTag) && !isTeleporting)
         {
             if (teleportTarget == null)
@@ -28,35 +28,57 @@ public class Teleporter : MonoBehaviour
                 return;
             }
 
-            // 启动传送序列，并传入玩家的根对象
             StartCoroutine(TeleportSequence(other.transform.root));
         }
     }
 
-    // 核心协程：控制传送的节奏、特效和延迟
     private IEnumerator TeleportSequence(Transform playerRoot)
     {
-        // ... (初始化代码)
+        isTeleporting = true;
 
-        // 阶段 1: 屏幕淡出
+        // ---------------------------------------------------
+        // 阶段 1: 屏幕淡出 (变黑)
+        // ---------------------------------------------------
+
+        // 播放特效
+        if (teleportEffect != null)
+        {
+            ParticleSystem newEffect = Instantiate(teleportEffect, playerRoot.position, Quaternion.identity);
+            newEffect.Play();
+            Destroy(newEffect.gameObject, 5f);
+        }
+
+        // 调用淡出，并等待淡出完成
         if (ScreenFader.Instance != null)
         {
-            ScreenFader.Instance.FadeOut(transitionTime / 2);
+            // 淡出时长为 transitionTime
+            ScreenFader.Instance.FadeOut(transitionTime);
         }
-        // 等待淡出完成
-        yield return new WaitForSeconds(transitionTime / 2);
+        yield return new WaitForSeconds(transitionTime); // 等待屏幕完全变黑
 
-        // 执行传送 (在黑屏状态下完成)
+        // ---------------------------------------------------
+        // 阶段 2: 执行传送和黑屏停留 (屏幕已全黑)
+        // ---------------------------------------------------
+
+        // **现在执行传送：确保在屏幕完全变黑的状态下完成**
         playerRoot.position = teleportTarget.position;
+        Debug.Log($"玩家已传送到 {teleportTarget.name}", this);
 
-        // 阶段 2: 屏幕淡入
+        // **新增：保持黑屏一段时间**
+        yield return new WaitForSeconds(blackScreenHoldTime);
+
+        // ---------------------------------------------------
+        // 阶段 3: 屏幕淡入 (变亮)
+        // ---------------------------------------------------
+
+        // 调用淡入，并等待淡入完成
         if (ScreenFader.Instance != null)
         {
-            ScreenFader.Instance.FadeIn(transitionTime / 2);
+            // 淡入时长为 transitionTime
+            ScreenFader.Instance.FadeIn(transitionTime);
         }
-        // 等待淡入完成
-        yield return new WaitForSeconds(transitionTime / 2);
+        yield return new WaitForSeconds(transitionTime);
 
-        // ... (结束代码)
+        isTeleporting = false;
     }
 }

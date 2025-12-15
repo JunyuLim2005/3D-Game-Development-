@@ -6525,7 +6525,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.04695, y: 0, z: 1.27306}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.3, y: 1.3, z: 1.3}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7865163915869667575}
@@ -6656,6 +6656,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
   lockOnTransform: {fileID: 7641842512273269927}
+  playerStats: {fileID: 0}
   isInteracting: 0
   isInAir: 0
   isGrounded: 0
@@ -6695,6 +6696,9 @@ MonoBehaviour:
   strength: 0
   currentMoney: 0
   currentDmg: 0
+  CoinText: {fileID: 0}
+  maxHealthGem: 0
+  strengthGem: 0
   healthBar: {fileID: 0}
 --- !u!114 &5817227348109769417
 MonoBehaviour:

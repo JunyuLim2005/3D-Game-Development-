@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 7594223b197a9cf4c8a2af7cda3e25ac
+PrefabImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 203664
+  packageName: Old Torch
+  packageVersion: 1.0.0
+  assetPath: Assets/Old Torch/Prefab/TorchHighPoly.prefab
+  uploadId: 478580
