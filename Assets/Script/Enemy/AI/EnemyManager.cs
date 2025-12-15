@@ -52,12 +52,13 @@ public class EnemyManager : CharacterManager
 
     private void Start()
     {
-        enemyRigidBody.isKinematic = true;
         enemyRigidBody.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
     }
 
     private void Update()
     {
+        HandleTargetState();
+
         HandleRecoveryTimer();
 
         HandleStateMachine();
@@ -115,6 +116,18 @@ public class EnemyManager : CharacterManager
         }
     }
 
+    private void HandleTargetState()
+    {
+        if (currentTarget == null) return;
+
+        //check target is dead, curret Targert reset
+        if (currentTarget.isDead)
+        {
+            currentTarget = null;
+            currentState = GetComponent<IdleState>();
+            navmeshAgent.ResetPath();
+        }
+    }
 }
 
 

@@ -9,6 +9,14 @@ public class IdleState : State
 
     public override State Tick(EnemyManager enemyManager, EnemyStats enemyStats, EnemyAnimatorManager enemyAnimatorManager)
     {
+        if (enemyManager.currentTarget != null)
+        {
+            if (enemyManager.currentTarget.isDead)
+            {
+                enemyManager.currentTarget = null;
+            }
+        }
+
         if (enemyStats.isDead) return this;
 
         //look for a pontential target
