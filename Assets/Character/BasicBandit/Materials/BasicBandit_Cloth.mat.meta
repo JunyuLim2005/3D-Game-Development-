@@ -11,5 +11,5 @@ AssetOrigin:
   productId: 89978
   packageName: Basic Bandit
   packageVersion: 1.0
-  assetPath: Assets/BasicBandit/Materials/BasicBandit_Cloth.mat
+  assetPath: Assets/Character/BasicBandit/Materials/BasicBandit_Cloth.mat
   uploadId: 181855

@@ -17,6 +17,9 @@ public class PlayerLocomotion : MonoBehaviour
     public Vector3 rollDirection;
 
     [Header("Ground & Air Detection Stats")]
+    [SerializeField] float groundCheckRadius = 0.3f;
+    [SerializeField] float groundCheckDistance = 0.6f;
+    [SerializeField] float maxGroundAngle = 45f;
     [SerializeField] float groundDetectionRayStartPoint = 0.7f;
     [SerializeField] float minimumDistanceNeededToBeginFall = 1.5f;
     [SerializeField] float groundDirectionRayDistance = 0.2f;
@@ -46,7 +49,7 @@ public class PlayerLocomotion : MonoBehaviour
         cameraObject = Camera.main.transform;
         myTransform = transform;
         animatorHandler.Initialize();
-        capsule= GetComponent<CapsuleCollider>();
+        capsule = GetComponent<CapsuleCollider>();
 
         playerManager.isGrounded = true;
         ignoreForGroundCheck = ~(1 << 8 | 1 << 11);
@@ -86,10 +89,10 @@ public class PlayerLocomotion : MonoBehaviour
                 rotationDirection.y = 0;
                 rotationDirection.Normalize();
                 Quaternion tr = Quaternion.LookRotation(rotationDirection);
-                Quaternion targetRotation = Quaternion.Slerp(transform.rotation, tr, rotationSpeed * Time.deltaTime);  
+                Quaternion targetRotation = Quaternion.Slerp(transform.rotation, tr, rotationSpeed * Time.deltaTime);
                 transform.rotation = targetRotation;
             }
-                
+
         }
         else
         {
@@ -113,13 +116,13 @@ public class PlayerLocomotion : MonoBehaviour
             myTransform.rotation = targetRotation;
         }
 
-            
+
 
     }
 
     public void HandleMovement(float delta)
     {
-        
+
         moveDirection = cameraObject.forward * inputHandler.vertical;
         moveDirection += cameraObject.right * inputHandler.horizontal;
         moveDirection.Normalize();
@@ -129,7 +132,7 @@ public class PlayerLocomotion : MonoBehaviour
 
         //only can SPRINT when moving
         bool canSprint = inputHandler.sprintFlag && inputHandler.moveAmount > 0;
-
+        
         if (canSprint)
         {
             speed = sprintSpeed;
@@ -171,95 +174,83 @@ public class PlayerLocomotion : MonoBehaviour
         }
     }
 
-    public void HandleFalling(float delta, Vector3 moveDirection)
+    private bool CheckGrounded(out RaycastHit groundHit)
     {
-        playerManager.isGrounded = false;
+        Vector3 origin = myTransform.position + Vector3.up * groundDetectionRayStartPoint;
+
+        bool hit = Physics.SphereCast(
+            origin,
+            groundCheckRadius,
+            Vector3.down,
+            out groundHit,
+            groundCheckDistance,
+            ignoreForGroundCheck
+        );
+
+        if (!hit)
+            return false;
+
+        // 斜坡角度限制（防止判定墙为地面）
+        float angle = Vector3.Angle(groundHit.normal, Vector3.up);
+        if (angle > maxGroundAngle)
+            return false;
+
+        return true;
+    }
+
+    public void HandleFalling(float delta, Vector3 moveDir)
+    {
         RaycastHit hit;
-        Vector3 origin = myTransform.position;
-        origin.y += groundDetectionRayStartPoint;
 
-        if (Physics.Raycast(origin, myTransform.forward, out hit, 0.4f))
-        {
-            moveDirection = Vector3.zero;
-        }
+        bool grounded = CheckGrounded(out hit);
 
-        if (playerManager.isInAir)
-        {
-            rigidbody.AddForce(-Vector3.up * fallingSpeed);
-            rigidbody.AddForce(moveDirection * fallingSpeed / 10f);
-        }
-
-        Vector3 dir = moveDirection;
-        dir.Normalize();
-        origin = origin + dir * groundDirectionRayDistance;
-
-        targetPosition = myTransform.position;
-
-        Debug.DrawRay(origin, -Vector3.up * minimumDistanceNeededToBeginFall, Color.red, 0.1f, false);
-        if (Physics.Raycast(origin, -Vector3.up, out hit, minimumDistanceNeededToBeginFall, ignoreForGroundCheck))
+        if (grounded)
         {
             normalVector = hit.normal;
-            Vector3 tp = hit.point;
             playerManager.isGrounded = true;
-            targetPosition.y = tp.y;
+
+            targetPosition = myTransform.position;
+            targetPosition.y = hit.point.y;
 
             if (playerManager.isInAir)
             {
-                if (inAirTimer > 0.3f && inAirTimer < 2.0f)
-                {
+                if (inAirTimer > 0.3f && inAirTimer < 2f)
                     animatorHandler.PlayTargetAnimation("Land", true);
-                    inAirTimer = 0;
-                }else if(inAirTimer > 2.0f)
-                {
+                else if (inAirTimer >= 2f)
                     animatorHandler.PlayTargetAnimation("Death", true);
-                    inAirTimer = 0;
-                }
-                else
-                {
-                    animatorHandler.PlayTargetAnimation("Empty", false);
-                    inAirTimer = 0;
 
-                }
-
+                inAirTimer = 0;
                 playerManager.isInAir = false;
             }
         }
         else
         {
-            if (playerManager.isGrounded)
-            {
-                playerManager.isGrounded = false;
-            }
+            playerManager.isGrounded = false;
 
-            if (playerManager.isInAir == false)
+            if (!playerManager.isInAir)
             {
-                if (playerManager.isInteracting == false)
-                {
-                    animatorHandler.PlayTargetAnimation("Falling",false);
-                }
+                if (!playerManager.isInteracting)
+                    animatorHandler.PlayTargetAnimation("Falling", false);
 
                 Vector3 vel = rigidbody.linearVelocity;
-                vel.Normalize();
-                rigidbody.linearVelocity = vel * (movementSpeed / 2);
+                vel.y = 0;
+                rigidbody.linearVelocity = vel * 0.5f;
+
                 playerManager.isInAir = true;
-
             }
+
+            inAirTimer += delta;
+            rigidbody.AddForce(Vector3.down * fallingSpeed);
         }
 
-        if (playerManager.isInteracting || inputHandler.moveAmount > 0)
-        {
-            myTransform.position = Vector3.Lerp(myTransform.position, targetPosition, Time.deltaTime);
-        }
-        else
-        {
-            myTransform.position = targetPosition;
-        }
-
-
+        // 平滑贴地（避免抖动）
+        if (playerManager.isGrounded)
+            myTransform.position = Vector3.Lerp(myTransform.position, targetPosition, delta * 10f);
     }
+
+
+
     #endregion
 
 
 }
-
-

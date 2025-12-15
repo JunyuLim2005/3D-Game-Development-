@@ -62,5 +62,5 @@ AssetOrigin:
   productId: 89978
   packageName: Basic Bandit
   packageVersion: 1.0
-  assetPath: Assets/BasicBandit/BasicBanditTextures/BasicBandit_Cloth_MetallicSmoothness.png
+  assetPath: Assets/Character/BasicBandit/BasicBanditTextures/BasicBandit_Cloth_MetallicSmoothness.png
   uploadId: 181855

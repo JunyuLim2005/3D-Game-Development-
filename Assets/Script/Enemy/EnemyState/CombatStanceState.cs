@@ -22,21 +22,24 @@ public class CombatStanceState : State
         if (enemyManager.isPerformingAction)
         {
             enemyAnimatorManager.anim.SetFloat("Vertical", 0, 0.1f, Time.deltaTime);
+            return this;
+
         }
 
-        if(enemyManager.currentRecoveryTime <= 0 && distanceFromTarget <= enemyManager.maximumAttackRange)
-        {
-            return attackState;
-        }
-        else if(distanceFromTarget > enemyManager.maximumAttackRange)
+        if (distanceFromTarget > enemyManager.maximumAttackRange)
         {
             return pursueTargetState;
         }
-        else
+
+        if (enemyManager.currentRecoveryTime > 0)
         {
-            return this;
+            return pursueTargetState;
         }
-        
+
+       
+        return attackState;
+
+
     }
     private void HandleRotateTowardsTarget(EnemyManager enemyManager)
     {

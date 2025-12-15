@@ -94,7 +94,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6214266435540021127, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -274.32123
+      value: -277.09
       objectReference: {fileID: 0}
     - target: {fileID: 6214266435540021127, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -102,7 +102,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6214266435540021127, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 150.34778
+      value: -22.09
       objectReference: {fileID: 0}
     - target: {fileID: 6214266435540021127, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
       propertyPath: m_LocalRotation.w
@@ -140,13 +140,18 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Respawn
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedComponents:
+    - {fileID: 6459616771061180202, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
+    m_RemovedGameObjects:
+    - {fileID: 3577903306331770284, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 7815326494416276382, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7508653596792109648}
+    - targetCorrespondingSourceObject: {fileID: 7815326494416276382, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8800134645621221372}
     - targetCorrespondingSourceObject: {fileID: 102289070571641598, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4124440864502215794}
@@ -154,6 +159,11 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2505544232580868525}
   m_SourcePrefab: {fileID: 100100000, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
+--- !u!82 &1375649169667062195 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 3305401387149104977, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
+  m_PrefabInstance: {fileID: 4523985316457737954}
+  m_PrefabAsset: {fileID: 0}
 --- !u!198 &2345662319514126808 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 2181180237933668154, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
@@ -278,7 +288,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -286,6 +296,26 @@ CapsuleCollider:
   m_Height: 5
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &8800134645621221372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5962188281115993468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4df998e738965d34d9079618dff11d70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CampfireController
+  campfireAudioSource: {fileID: 1375649169667062195}
+  campfireLight: {fileID: 4124440864502215794}
+  fireParticle: {fileID: 8917571876742180965}
+  smokeParticle: {fileID: 2345662319514126808}
+  maxVolume: 1
+  minVolume: 0.0041
+  maxDistance: 15
+  minDistance: 2
 --- !u!198 &8917571876742180965 stripped
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 4974780985845538439, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}

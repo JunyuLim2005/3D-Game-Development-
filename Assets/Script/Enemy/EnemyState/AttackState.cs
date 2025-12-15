@@ -25,6 +25,11 @@ public class AttackState : State
         if (currentAttack == null)
         {
             GetNewAttack(enemyManager);
+
+            // no atk, continue chase
+            if (currentAttack == null)
+                return combatStanceState;
+
             return this;
         }
 

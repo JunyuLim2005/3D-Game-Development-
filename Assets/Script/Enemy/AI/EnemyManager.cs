@@ -21,7 +21,7 @@ public class EnemyManager : CharacterManager
 
     //purse value
     public float distanceFromTarget;
-    public float rotationSpeed = 25;
+    public float rotationSpeed = 80;
     public float maximumAttackRange = 1.5f;
 
     [Header("A.I Settings")]

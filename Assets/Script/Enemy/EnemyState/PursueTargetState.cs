@@ -17,6 +17,11 @@ public class PursueTargetState : State
             return this;
         }
 
+        if (!enemyManager.navmeshAgent.hasPath)
+        {
+            enemyManager.navmeshAgent.SetDestination(enemyManager.currentTarget.transform.position);
+        }
+
         //if not action, moving
         if (!enemyManager.isPerformingAction)
         {
