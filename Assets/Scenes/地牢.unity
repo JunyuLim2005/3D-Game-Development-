@@ -180807,7 +180807,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &257106985
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1183019,6 +1183019,10 @@ PrefabInstance:
     - target: {fileID: 5529875457212241335, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
       propertyPath: m_Name
       value: Canvas
+      objectReference: {fileID: 0}
+    - target: {fileID: 5529875457212241335, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6174382933360429587, guid: 27768439e2b67af45ab8727f2cfbe71d, type: 3}
       propertyPath: m_SizeDelta.x

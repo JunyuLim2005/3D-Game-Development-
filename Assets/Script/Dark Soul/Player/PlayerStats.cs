@@ -60,6 +60,7 @@ public class PlayerStats : CharacterStats
     {
         if (isDead) return;
         currentHealth = currentHealth - damage;
+
         healthBar.SetCurrentHealth(currentHealth); //healthBar no signal; 
         animatorHandler.PlayTargetAnimation("Damage", true);
         ;
