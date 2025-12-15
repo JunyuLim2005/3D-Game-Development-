@@ -18,8 +18,8 @@ public class AttackState : State
         HandleRotateTowardsTarget(enemyManager);
 
         // Can't attack while performing another action
-        if (enemyManager.isPreformingAction)
-            return combatStanceState;
+        if (enemyManager.isPerformingAction)
+            return this;
 
         // If we don't have an attack selected, choose one
         if (currentAttack == null)
@@ -32,7 +32,7 @@ public class AttackState : State
         if (distanceFromTarget < currentAttack.minimumDistanceNeededToAttack)
         {
             currentAttack = null;
-            return this;
+            return combatStanceState;
         }
 
         // Attackable distance
@@ -44,12 +44,15 @@ public class AttackState : State
             {
                 if (enemyManager.currentRecoveryTime <= 0)
                 {
-                    enemyAnimatorManager.anim.SetFloat("Vertical", 0, 0.1f, Time.deltaTime);
-                    enemyAnimatorManager.anim.SetFloat("Horizontal", 0, 0.1f, Time.deltaTime);
+                    enemyManager.navmeshAgent.isStopped = true;
+                    enemyManager.navmeshAgent.ResetPath();
+
+                    //enemyAnimatorManager.anim.SetFloat("Vertical", 0, 0.1f, Time.deltaTime);
+                    //enemyAnimatorManager.anim.SetFloat("Horizontal", 0, 0.1f, Time.deltaTime);
 
                     enemyAnimatorManager.PlayTargetAnimation(currentAttack.actionAnimation, true);
 
-                    enemyManager.isPreformingAction = true;
+                    enemyManager.isPerformingAction = true;
                     enemyManager.currentRecoveryTime = currentAttack.recoveryTime;
 
                     currentAttack = null;
@@ -102,36 +105,19 @@ public class AttackState : State
                angle <= attack.maximunAttackAngle &&
                angle >= attack.minimumAttackAngle;
     }
-    private void HandleRotateTowardsTarget(EnemyManager enemy)
+
+    private void HandleRotateTowardsTarget(EnemyManager enemyManager)
     {
-        if (enemy.isPreformingAction)
-        {
-            Vector3 dir = enemy.currentTarget.transform.position - enemy.transform.position;
-            dir.y = 0;
-
-            if (dir.sqrMagnitude > 0.1f)
-            {
-                Quaternion targetRot = Quaternion.LookRotation(dir);
-                enemy.transform.rotation = Quaternion.Slerp(
-                    enemy.transform.rotation,
-                    targetRot,
-                    enemy.rotationSpeed * Time.deltaTime
-                );
-            }
+        if (enemyManager.isInteracting)
             return;
-        }
 
-        Vector3 agentDir = enemy.navmeshAgent.desiredVelocity;
-        agentDir.y = 0;
+        Vector3 direaction = enemyManager.currentTarget.transform.position - enemyManager.transform.position;
+        direaction.y = 0;
 
-        if (agentDir.sqrMagnitude > 0.1f)
+        if (direaction.sqrMagnitude > 0.01f)
         {
-            Quaternion targetRot = Quaternion.LookRotation(agentDir);
-            enemy.transform.rotation = Quaternion.Slerp(
-                enemy.transform.rotation,
-                targetRot,
-                enemy.rotationSpeed * Time.deltaTime
-            );
+            Quaternion rot = Quaternion.LookRotation(direaction);
+            enemyManager.transform.rotation = Quaternion.Slerp(enemyManager.transform.rotation, rot, enemyManager.rotationSpeed * Time.deltaTime);
         }
     }
 }

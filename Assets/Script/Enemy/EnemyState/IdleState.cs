@@ -4,7 +4,8 @@ public class IdleState : State
 {
     public PursueTargetState pursueTargetState;
 
-    public LayerMask detectionLayer;
+    public LayerMask detectionLayer; //player
+    public LayerMask obstacleLayer; //wall
 
     public override State Tick(EnemyManager enemyManager, EnemyStats enemyStats, EnemyAnimatorManager enemyAnimatorManager)
     {
@@ -16,35 +17,40 @@ public class IdleState : State
 
         #region Handle Enemy Target Detection
 
-        Collider[] colliders = Physics.OverlapSphere(transform.position, enemyManager.detectionRadius, detectionLayer);
+        Collider[] colliders = Physics.OverlapSphere(enemyManager.transform.position, enemyManager.detectionRadius, detectionLayer);
 
         for (int i = 0; i < colliders.Length; i++)
         {
-            CharacterStats characterStats = colliders[i].transform.GetComponent<CharacterStats>();
+            CharacterStats characterStats =
+                colliders[i].GetComponent<CharacterStats>();
 
-            if (characterStats != null)
+            if (characterStats == null)
+                continue;
+
+            Vector3 targetDir =
+                characterStats.transform.position - enemyManager.transform.position;
+            targetDir.y = 0;
+
+            float viewableAngle =
+                Vector3.Angle(enemyManager.transform.forward, targetDir);
+
+            if (viewableAngle < enemyManager.minimumDetectionAngle ||
+                viewableAngle > enemyManager.maximumDetectionAngle)
+                continue;
+
+            // Raycast check wall
+            Vector3 rayOrigin = enemyManager.transform.position + Vector3.up;
+            Vector3 targetPoint = characterStats.transform.position + Vector3.up;
+
+            if (Physics.Linecast(rayOrigin, targetPoint, obstacleLayer))
             {
-                //Check for team ID
-                Vector3 targetDirection = characterStats.transform.position - transform.position;
-                float viewableAngle = Vector3.Angle(targetDirection, transform.forward);
-
-                if (viewableAngle > enemyManager.minimumDetectionAngle && viewableAngle < enemyManager.maximumDetectionAngle)
-                {
-                    RaycastHit hit;
-                    Vector3 rayOrigin = enemyManager.transform.position + Vector3.up * 1.5f;
-
-                    if (Physics.Raycast(rayOrigin, targetDirection.normalized, out hit, enemyManager.detectionRadius, detectionLayer))
-                    {
-                        //if hit is not player(ingoneRaycast - wall)
-                        if (!hit.transform.CompareTag("Player"))
-                            return this;  //back to IDLE state, not chase
-                    }
-
-                    //chase player
-                    enemyManager.currentTarget = characterStats;
-
-                }
+                Debug.DrawLine(rayOrigin, targetPoint, Color.red);
+                continue;
             }
+
+            //if not wall, pursue target
+            enemyManager.currentTarget = characterStats;
+            return pursueTargetState;
         }
         #endregion
 

@@ -7,6 +7,8 @@ public class AnimatorHandler : MonoBehaviour
     public Animator anim;
     public InputHandler inputHandler;
     public PlayerLocomotion playerLocomotion;
+    public PlayerAudio playerAudio;
+
     Collider collider;
     int vertical;
     int horizontal;
@@ -21,6 +23,7 @@ public class AnimatorHandler : MonoBehaviour
         vertical = Animator.StringToHash("Vertical");
         horizontal = Animator.StringToHash("Horizontal");
         collider = GetComponentInParent<CapsuleCollider>();
+        playerAudio = GetComponentInParent<PlayerAudio>();
 
     }
 
@@ -133,23 +136,63 @@ public class AnimatorHandler : MonoBehaviour
         Vector3 deltaPos = anim.deltaPosition;
         Quaternion deltaRot = anim.deltaRotation;
 
-        // 将动画位移映射到锁定的翻滚方向
         Vector3 moveDir = playerLocomotion.rollDirection;
         moveDir.y = 0;
         moveDir.Normalize();
         deltaPos = moveDir * deltaPos.magnitude;
 
-        // Raycast 修正 Y 轴，让角色贴地
+        // Raycast  
         Vector3 nextPos = playerLocomotion.rigidbody.position + deltaPos;
         if (Physics.Raycast(nextPos + Vector3.up * 0.5f, Vector3.down, out RaycastHit hit, 1f))
         {
             nextPos.y = hit.point.y;
         }
 
-        // 用 Rigidbody 移动，保证物理交互
+        // Rigidbody 
         playerLocomotion.rigidbody.MovePosition(nextPos);
         playerLocomotion.rigidbody.MoveRotation(playerLocomotion.rigidbody.rotation * deltaRot);
     }
+
+    public void PlayPlayerLightAttack01()
+    {
+        playerAudio.PlayLightAttack01();
+    }
+
+    public void PlayPlayerLightAttack02()
+    {
+        playerAudio.PlayLightAttack02();
+    }
+
+    public void PlayPlayerHeavyAttack01()
+    {
+        playerAudio.PlayHeavyAttack01();
+    }
+
+    public void PlayPlayerDash()
+    {
+        playerAudio.PlayDashAudio();
+    }
+
+    public void PlayPlayerLeftFootstep()
+    {
+        bool isSprinting = inputHandler.sprintFlag && inputHandler.moveAmount > 0;
+        playerAudio.PlayLeftFootstep(isSprinting);
+    }
+    public void PlayPlayerRightFootstep()
+    {
+        bool isSprinting = inputHandler.sprintFlag && inputHandler.moveAmount > 0;
+        playerAudio.PlayRightFootstep(isSprinting);
+    }
+    public void PlayPlayerDeath()
+    {
+        playerAudio.PlayDeathAudio();
+    }
+
+    public void PlayPlayerTakeDmg()
+    {
+        playerAudio.PlayTakeDmgAudio();
+    }
 }
+
 
 

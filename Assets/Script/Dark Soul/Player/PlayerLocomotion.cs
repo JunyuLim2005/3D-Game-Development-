@@ -126,7 +126,11 @@ public class PlayerLocomotion : MonoBehaviour
         moveDirection.y = 0;
 
         float speed = movementSpeed;
-        if (inputHandler.sprintFlag)
+
+        //only can SPRINT when moving
+        bool canSprint = inputHandler.sprintFlag && inputHandler.moveAmount > 0;
+
+        if (canSprint)
         {
             speed = sprintSpeed;
         }
@@ -136,7 +140,7 @@ public class PlayerLocomotion : MonoBehaviour
         Vector3 projectedVelocity = Vector3.ProjectOnPlane(moveDirection, normalVector);
         rigidbody.linearVelocity = projectedVelocity;
 
-        animatorHandler.UpdateAnimatorValues(inputHandler.moveAmount, 0, inputHandler.sprintFlag);
+        animatorHandler.UpdateAnimatorValues(inputHandler.moveAmount, 0, canSprint);
 
 
         if (animatorHandler.camRotate)
@@ -174,7 +178,7 @@ public class PlayerLocomotion : MonoBehaviour
         Vector3 origin = myTransform.position;
         origin.y += groundDetectionRayStartPoint;
 
-        if (Physics.Raycast(origin, myTransform.forward, out hit, 0.4f)) ;
+        if (Physics.Raycast(origin, myTransform.forward, out hit, 0.4f))
         {
             moveDirection = Vector3.zero;
         }
