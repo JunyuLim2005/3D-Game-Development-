@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: EnemyAttack_01
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttackAction
   actionAnimation: EnemyLightAttack1
-  attackScore: 3
+  attackScore: 5
   recoveryTime: 1.8
   maximunAttackAngle: 35
   minimumAttackAngle: -35

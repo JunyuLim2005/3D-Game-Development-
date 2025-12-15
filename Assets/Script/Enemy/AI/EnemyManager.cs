@@ -24,6 +24,9 @@ public class EnemyManager : CharacterManager
     public float rotationSpeed = 80;
     public float maximumAttackRange = 1.5f;
 
+    Vector3 lastPosition;
+    public float movementSpeed;
+
     [Header("A.I Settings")]
     public float detectionRadius = 20;
     //The higher and lower respectively these angles
@@ -63,18 +66,22 @@ public class EnemyManager : CharacterManager
 
         HandleStateMachine();
 
+
     }
 
     private void LateUpdate()
     {
         if (enemyStats.isDead) return;
 
+        Vector3 currentPos = transform.position;
+
         // if not using rootMotionCuse NavMesh to move
-        if (!isInteracting)
+        if (!isInteracting && navmeshAgent.enabled && navmeshAgent.isOnNavMesh)
         {
-            Vector3 nextPos = navmeshAgent.nextPosition;
-            transform.position = nextPos;
+            transform.position = navmeshAgent.nextPosition;
         }
+
+        movementSpeed = ((transform.position - currentPos).magnitude) / Time.deltaTime;
     }
 
     private void HandleStateMachine()
@@ -105,14 +112,22 @@ public class EnemyManager : CharacterManager
 
     private void HandleRecoveryTimer()
     {
-        if(currentRecoveryTime > 0)
+        if (currentRecoveryTime > 0)
         {
             currentRecoveryTime -= Time.deltaTime;
+            return;
         }
-        if (isPerformingAction && currentRecoveryTime <= 0)
+
+        if (isPerformingAction)
         {
             isPerformingAction = false;
-            navmeshAgent.isStopped = false;
+
+            if (navmeshAgent != null &&
+                navmeshAgent.enabled &&
+                navmeshAgent.isOnNavMesh)
+            {
+                navmeshAgent.isStopped = false;
+            }
         }
     }
 
@@ -127,6 +142,16 @@ public class EnemyManager : CharacterManager
             currentState = GetComponent<IdleState>();
             navmeshAgent.ResetPath();
         }
+    }
+
+    public void ResumeNavMeshAgent()
+    {
+        if (navmeshAgent == null) return;
+        if (!navmeshAgent.enabled) return;
+        if (!navmeshAgent.isOnNavMesh) return;
+
+        navmeshAgent.Warp(transform.position);
+        navmeshAgent.isStopped = false;
     }
 }
 

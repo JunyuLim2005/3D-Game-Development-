@@ -17,7 +17,7 @@ public class PursueTargetState : State
             return this;
         }
 
-        if (!enemyManager.navmeshAgent.hasPath)
+        if (!enemyManager.navmeshAgent.hasPath || enemyManager.navmeshAgent.destination != enemyManager.currentTarget.transform.position)
         {
             enemyManager.navmeshAgent.SetDestination(enemyManager.currentTarget.transform.position);
         }
@@ -29,7 +29,7 @@ public class PursueTargetState : State
 
             enemyManager.navmeshAgent.SetDestination(enemyManager.currentTarget.transform.position);
 
-            float speedPercent = enemyManager.navmeshAgent.velocity.magnitude / enemyManager.navmeshAgent.speed;
+            float speedPercent = enemyManager.movementSpeed / enemyManager.navmeshAgent.speed;
 
             enemyAnimatorManager.anim.SetFloat("Vertical", speedPercent, 0.1f, Time.deltaTime);
         }
