@@ -31,7 +31,7 @@ public class PlayerStatUI : MonoBehaviour
 
         if (StrengthText != null)
         {
-            StrengthText.text = "Streagth: " + playerStats.strength;
+            StrengthText.text = "Attack: " + playerStats.strength;
         }
 
         if (MoneyText != null)

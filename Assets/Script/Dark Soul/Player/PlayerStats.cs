@@ -78,7 +78,15 @@ public class PlayerStats : CharacterStats
 
             //DIsplay Defeat UI
             //Respawn();
-            SceneManager.LoadScene(5);
+            if(BlackOutTransition.Instance != null)
+            {
+                BlackOutTransition.Instance.StartBlackOut();
+            }
+            else
+            {
+                SceneManager.LoadScene(5);
+            }
+            
         }
     }
 
