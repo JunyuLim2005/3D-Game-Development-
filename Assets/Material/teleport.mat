@@ -52,7 +52,11 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
+<<<<<<< Updated upstream:Assets/Material/teleport.mat
         m_Texture: {fileID: 2800000, guid: 9957c361682c26a468496b2801f83c08, type: 3}
+=======
+        m_Texture: {fileID: 2800000, guid: af0f36fb9206de94e899e6f0d25bf45c, type: 3}
+>>>>>>> Stashed changes:Assets/新的场景物品/家具/Stylized_Dungeon_Props_Pack/Materials/M_Barrel_Moss_Wood.mat
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
