@@ -140,7 +140,7 @@ GameObject:
   - component: {fileID: 935646102788625923}
   m_Layer: 0
   m_Name: "Chest\u5B9D\u7BB1"
-  m_TagString: Untagged
+  m_TagString: Interactable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -153,7 +153,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4069344152777107091}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.70710677, z: 0, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 5.769373, y: -0.021195441, z: -4.125554}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -163,7 +163,7 @@ Transform:
   - {fileID: 7494709260278212}
   - {fileID: 5779224063076342289}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!33 &1130135399132692592
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -261,6 +261,8 @@ MonoBehaviour:
   playerTag: Player
   interactRange: 2
   destroyDelay: 5
+  minCoin: 50
+  maxCoin: 200
 --- !u!65 &1462324010329974540
 BoxCollider:
   m_ObjectHideFlags: 0
