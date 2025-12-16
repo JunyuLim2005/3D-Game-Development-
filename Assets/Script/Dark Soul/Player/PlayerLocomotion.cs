@@ -23,6 +23,8 @@ public class PlayerLocomotion : MonoBehaviour
     [SerializeField] float groundDetectionRayStartPoint = 0.7f;
     [SerializeField] float minimumDistanceNeededToBeginFall = 1.5f;
     [SerializeField] float groundDirectionRayDistance = 0.2f;
+    [SerializeField] float inAirTimeForDead = 3f;
+
     LayerMask ignoreForGroundCheck;
     public float inAirTimer;
 
@@ -214,9 +216,9 @@ public class PlayerLocomotion : MonoBehaviour
 
             if (playerManager.isInAir)
             {
-                if (inAirTimer > 0.3f && inAirTimer < 2f)
+                if (inAirTimer > 0.3f && inAirTimer < inAirTimeForDead)
                     animatorHandler.PlayTargetAnimation("Land", true);
-                else if (inAirTimer >= 2f)
+                else if (inAirTimer >= inAirTimeForDead)
                     animatorHandler.PlayTargetAnimation("Death", true);
 
                 inAirTimer = 0;

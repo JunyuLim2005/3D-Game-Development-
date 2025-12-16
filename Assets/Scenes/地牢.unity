@@ -42760,11 +42760,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5521712150349565211, guid: bb4d57f25a01b1a458dc682beb3feddb, type: 3}
       propertyPath: m_Name
-<<<<<<< HEAD
       value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09"
-=======
-      value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (2)"
->>>>>>> 20df81aa69789f913c143e6d3f4a6ea834acb86e
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -43171,11 +43167,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5521712150349565211, guid: bb4d57f25a01b1a458dc682beb3feddb, type: 3}
       propertyPath: m_Name
-<<<<<<< HEAD
       value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (9)"
-=======
-      value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (10)"
->>>>>>> 20df81aa69789f913c143e6d3f4a6ea834acb86e
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -46668,11 +46660,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5521712150349565211, guid: bb4d57f25a01b1a458dc682beb3feddb, type: 3}
       propertyPath: m_Name
-<<<<<<< HEAD
       value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (3)"
-=======
-      value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09"
->>>>>>> 20df81aa69789f913c143e6d3f4a6ea834acb86e
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -56325,11 +56313,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5521712150349565211, guid: bb4d57f25a01b1a458dc682beb3feddb, type: 3}
       propertyPath: m_Name
-<<<<<<< HEAD
       value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (2)"
-=======
-      value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09"
->>>>>>> 20df81aa69789f913c143e6d3f4a6ea834acb86e
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -58317,11 +58301,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5521712150349565211, guid: bb4d57f25a01b1a458dc682beb3feddb, type: 3}
       propertyPath: m_Name
-<<<<<<< HEAD
       value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (10)"
-=======
-      value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (3)"
->>>>>>> 20df81aa69789f913c143e6d3f4a6ea834acb86e
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -76668,11 +76648,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5521712150349565211, guid: bb4d57f25a01b1a458dc682beb3feddb, type: 3}
       propertyPath: m_Name
-<<<<<<< HEAD
       value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (2)"
-=======
-      value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (7)"
->>>>>>> 20df81aa69789f913c143e6d3f4a6ea834acb86e
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -83289,11 +83265,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5521712150349565211, guid: bb4d57f25a01b1a458dc682beb3feddb, type: 3}
       propertyPath: m_Name
-<<<<<<< HEAD
       value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (7)"
-=======
-      value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (2)"
->>>>>>> 20df81aa69789f913c143e6d3f4a6ea834acb86e
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -85821,11 +85793,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5521712150349565211, guid: bb4d57f25a01b1a458dc682beb3feddb, type: 3}
       propertyPath: m_Name
-<<<<<<< HEAD
       value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (5)"
-=======
-      value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (3)"
->>>>>>> 20df81aa69789f913c143e6d3f4a6ea834acb86e
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -87229,11 +87197,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5521712150349565211, guid: bb4d57f25a01b1a458dc682beb3feddb, type: 3}
       propertyPath: m_Name
-<<<<<<< HEAD
       value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (1)"
-=======
-      value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (5)"
->>>>>>> 20df81aa69789f913c143e6d3f4a6ea834acb86e
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -92617,11 +92581,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5521712150349565211, guid: bb4d57f25a01b1a458dc682beb3feddb, type: 3}
       propertyPath: m_Name
-<<<<<<< HEAD
       value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (6)"
-=======
-      value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (8)"
->>>>>>> 20df81aa69789f913c143e6d3f4a6ea834acb86e
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -103052,11 +103012,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5521712150349565211, guid: bb4d57f25a01b1a458dc682beb3feddb, type: 3}
       propertyPath: m_Name
-<<<<<<< HEAD
       value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (3)"
-=======
-      value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (1)"
->>>>>>> 20df81aa69789f913c143e6d3f4a6ea834acb86e
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -122379,11 +122335,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5521712150349565211, guid: bb4d57f25a01b1a458dc682beb3feddb, type: 3}
       propertyPath: m_Name
-<<<<<<< HEAD
       value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (4)"
-=======
-      value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (6)"
->>>>>>> 20df81aa69789f913c143e6d3f4a6ea834acb86e
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -122983,11 +122935,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5521712150349565211, guid: bb4d57f25a01b1a458dc682beb3feddb, type: 3}
       propertyPath: m_Name
-<<<<<<< HEAD
       value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (3)"
-=======
-      value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (1)"
->>>>>>> 20df81aa69789f913c143e6d3f4a6ea834acb86e
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -131721,11 +131669,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5521712150349565211, guid: bb4d57f25a01b1a458dc682beb3feddb, type: 3}
       propertyPath: m_Name
-<<<<<<< HEAD
       value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (1)"
-=======
-      value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (9)"
->>>>>>> 20df81aa69789f913c143e6d3f4a6ea834acb86e
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -135500,11 +135444,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5521712150349565211, guid: bb4d57f25a01b1a458dc682beb3feddb, type: 3}
       propertyPath: m_Name
-<<<<<<< HEAD
       value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (2)"
-=======
-      value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09"
->>>>>>> 20df81aa69789f913c143e6d3f4a6ea834acb86e
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -141250,11 +141190,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5521712150349565211, guid: bb4d57f25a01b1a458dc682beb3feddb, type: 3}
       propertyPath: m_Name
-<<<<<<< HEAD
       value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (2)"
-=======
-      value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (7)"
->>>>>>> 20df81aa69789f913c143e6d3f4a6ea834acb86e
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -162254,11 +162190,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5521712150349565211, guid: bb4d57f25a01b1a458dc682beb3feddb, type: 3}
       propertyPath: m_Name
-<<<<<<< HEAD
       value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09"
-=======
-      value: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09 (3)"
->>>>>>> 20df81aa69789f913c143e6d3f4a6ea834acb86e
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

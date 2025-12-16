@@ -60,7 +60,6 @@ public class PlayerManager : CharacterManager
         playerLocomotion.HandleFalling(delta, playerLocomotion.moveDirection);
 
         CheckForInteractableObject();
-        inventory.HandleWeapon();
 
 
     }

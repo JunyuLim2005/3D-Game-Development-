@@ -25,23 +25,18 @@ public class PlayerInventory : MonoBehaviour
     {
         weaponSlotManager.LoadWeaponOnSlot(weapon);
     }
-
-    //Hide Weapon
-    public void HandleWeapon()
+    
+    public bool CheckItemName(string checkName)
     {
-        //if (inputHandler.weaponFlag)
-        //{
-        //    if (playerManager.isArmed)
-        //    {
-        //        weaponSlotManager.HiddenWeaponOnSlot(weapon,false);
-        //        playerManager.isArmed = false;
-        //    }
-        //    else if (!playerManager.isArmed)
-        //    {
-        //        weaponSlotManager.HiddenWeaponOnSlot(weapon,true);
-        //        playerManager.isArmed = true;
-        //    }
-               
-        //}
+        bool isTrue = false;
+        for (int i=0;  i< weaponsInventory.Count; i++)
+        {
+            string name = weaponsInventory[i].itemName;
+            if(checkName == name)
+            {
+                isTrue = true;
+            }
+        }
+        return isTrue;
     }
 }
