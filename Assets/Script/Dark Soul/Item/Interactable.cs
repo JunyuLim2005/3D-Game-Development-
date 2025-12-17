@@ -13,7 +13,7 @@ public class Interactable : MonoBehaviour
 
     public virtual void Interact(PlayerManager manager)
     {
-        
+        Debug.Log("Pick up something");
 
     }
 }
