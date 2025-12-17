@@ -52,6 +52,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Debris.003
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2ca0d514904adf549b4cd0e3c3626565, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 2ca0d514904adf549b4cd0e3c3626565, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

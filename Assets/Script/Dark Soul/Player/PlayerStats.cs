@@ -5,14 +5,15 @@ using UnityEngine.SceneManagement;
 
 public class PlayerStats : CharacterStats
 {
-    public int lvl = 1;
+    public static int staticlvl = 1;
+    public int lvl;
     public int strength;
     public int currentMoney;
     public int currentDmg;
     public TMP_Text CoinText;
     public int maxHealthGem = 0;
     public int strengthGem = 0;
-
+    public static Vector3 position;
 
     public HealthBar healthBar;
     AnimatorHandler animatorHandler;
@@ -22,6 +23,10 @@ public class PlayerStats : CharacterStats
 
     private void Awake()
     {
+        if (needRespawn)
+        {
+            transform.position = position - new Vector3(0,0,-1); needRespawn = false;
+        }
         animatorHandler = GetComponentInChildren<AnimatorHandler>();
         healthBar = FindAnyObjectByType<HealthBar>();
 
@@ -29,9 +34,7 @@ public class PlayerStats : CharacterStats
     private void Start()
     {
         UpgradeStatByLvl();
-        currentHealth = maxHealth;
-        healthBar.SetMaxHealth(maxHealth);
-        currentMoney = 999;
+        currentMoney = 0;
 
         if(needRespawn)
         {
@@ -40,9 +43,12 @@ public class PlayerStats : CharacterStats
         }
     }
 
-    private void UpgradeStatByLvl()
+    public void UpgradeStatByLvl()
     {
+        lvl = staticlvl;
         maxHealth = lvl * 100 + maxHealthGem * 20;
+        currentHealth = maxHealth;
+        healthBar.SetMaxHealth(maxHealth);
         strength = lvl * 10 + strengthGem * 10;
     }
 
@@ -67,7 +73,7 @@ public class PlayerStats : CharacterStats
         if (isDead) return;
         SetCurrentHealth(damage);
         animatorHandler.PlayTargetAnimation("Damage", true);
-        ;
+        
 
         if (currentHealth <= 0)
         {
@@ -75,23 +81,27 @@ public class PlayerStats : CharacterStats
             animatorHandler.PlayTargetAnimation("Death", true);
             isDead = true;
             currentMoney = 0;
+            position = GameObject.FindGameObjectWithTag("CampFire").transform.position;
 
-            //DIsplay Defeat UI
-            //Respawn();
-            if(BlackOutTransition.Instance != null)
+            if (isDead)
             {
-                BlackOutTransition.Instance.StartBlackOut();
+                if (BlackOutTransition.Instance != null)
+                {
+                    BlackOutTransition.Instance.StartBlackOut();
+                }
+                else
+                {
+                    SceneManager.LoadScene(5);
+                }
             }
-            else
-            {
-                SceneManager.LoadScene(5);
-            }
-            
         }
+
+        
     }
 
     public void LvlUpUpdate(int lvlupCoin)
     {
+        staticlvl++;
         UpgradeStatByLvl();
         currentHealth = maxHealth;
         healthBar.SetMaxHealth(maxHealth);
@@ -100,11 +110,12 @@ public class PlayerStats : CharacterStats
 
     public void Respawn()
     {
-        
         currentHealth = maxHealth;
         isDead = false;
         healthBar.SetCurrentHealth(currentHealth);
         gameObject.transform.position = GameObject.FindGameObjectWithTag("CampFire").transform.position;
+        Debug.Log("CampFire Position");
+
     }
 
 }

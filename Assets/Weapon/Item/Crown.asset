@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Crown
   m_EditorClassIdentifier: Assembly-CSharp::WeaponItem
   itemIcon: {fileID: 0}
-  itemName: 
+  itemName: Crown
   modelPrefab: {fileID: 0}
   isUnarmed: 0
   light_Attack_1: 

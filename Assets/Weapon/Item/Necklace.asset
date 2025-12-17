@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Necklace
   m_EditorClassIdentifier: Assembly-CSharp::WeaponItem
   itemIcon: {fileID: 0}
-  itemName: 
+  itemName: Necklace
   modelPrefab: {fileID: 0}
   isUnarmed: 0
   light_Attack_1: 

@@ -3,7 +3,7 @@ using UnityEngine;
 public class Interactable : MonoBehaviour
 {
 
-    public float radius = 0.6f;
+    public float radius = 1f;
     public string interactableText;
     private void OnDrawGizmosSelected()
     {

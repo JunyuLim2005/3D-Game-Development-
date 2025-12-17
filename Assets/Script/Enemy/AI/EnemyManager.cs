@@ -3,6 +3,7 @@ using UnityEngine.AI;
 
 public class EnemyManager : CharacterManager
 {
+    
     //component
     EnemyLocomotionManager enemyLocomotionManager;
     EnemyAnimatorManager enemyAnimatorManager;

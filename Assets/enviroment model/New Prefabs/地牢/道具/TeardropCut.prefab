@@ -13,12 +13,12 @@ GameObject:
   - component: {fileID: 8806750594485738918}
   - component: {fileID: 7697599219724364288}
   - component: {fileID: 3379315500208877724}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: TeardropCut
   m_TagString: Interactable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &7432966169766687618
 Transform:

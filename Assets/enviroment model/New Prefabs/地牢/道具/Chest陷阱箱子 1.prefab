@@ -5090,12 +5090,12 @@ GameObject:
   - component: {fileID: 1663876697893528282}
   - component: {fileID: 7253564271500586864}
   - component: {fileID: 3730058724872526005}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: "Chest\u9677\u9631\u7BB1\u5B50 1"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &8019188601384188573
 Transform:

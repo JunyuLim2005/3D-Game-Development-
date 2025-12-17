@@ -13,12 +13,12 @@ GameObject:
   - component: {fileID: 540038430260771631}
   - component: {fileID: 4007286617897157580}
   - component: {fileID: 9201520772982410110}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: RoundCut
   m_TagString: Interactable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &4430272123682500639
 Transform:

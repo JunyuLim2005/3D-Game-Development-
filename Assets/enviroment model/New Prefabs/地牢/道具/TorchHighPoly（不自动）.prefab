@@ -12,12 +12,12 @@ GameObject:
   - component: {fileID: 8089877579142797316}
   - component: {fileID: 6314595893280828622}
   - component: {fileID: 2094501117562001468}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: "TorchHighPoly\uFF08\u4E0D\u81EA\u52A8\uFF09"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &5182199918533220257
 Transform:
@@ -225,8 +225,8 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.7019608, b: 0.36078432, a: 1}
-  m_Intensity: 100
-  m_Range: 10
+  m_Intensity: 30
+  m_Range: 3
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 10, y: 10}

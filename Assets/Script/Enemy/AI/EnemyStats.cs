@@ -2,11 +2,14 @@ using UnityEngine;
 
 public class EnemyStats : CharacterStats
 {
+    PlayerStats playerStats;
     Animator animator;
     EnemyManager enemyManager;
+    public int deadMoney = 50;
 
     private void Awake()
     {
+        playerStats = FindAnyObjectByType<PlayerStats>();
         animator = GetComponentInChildren<Animator>();
     }
 
@@ -50,9 +53,11 @@ public class EnemyStats : CharacterStats
             isDead = true;
 
             EnemyManager enemyManager = GetComponent<EnemyManager>();
+           
 
             //Change to dead state
             enemyManager.currentState = enemyManager.deadstate;
+            playerStats.currentMoney += deadMoney;
 
             //Stop the enemy movement
             enemyManager.navmeshAgent.enabled = false;

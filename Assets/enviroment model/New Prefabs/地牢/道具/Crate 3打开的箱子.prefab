@@ -50,7 +50,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8728808172021130163, guid: fe813b67823a61248a4f502192803cd6, type: 3}
       propertyPath: m_Name
-      value: Crate 3 Variant
+      value: "Crate 3\u6253\u5F00\u7684\u7BB1\u5B50"
+      objectReference: {fileID: 0}
+    - target: {fileID: 8728808172021130163, guid: fe813b67823a61248a4f502192803cd6, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8728808172021130163, guid: fe813b67823a61248a4f502192803cd6, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

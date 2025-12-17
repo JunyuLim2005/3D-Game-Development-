@@ -23,7 +23,7 @@ public class PlayerLocomotion : MonoBehaviour
     [SerializeField] float groundDetectionRayStartPoint = 0.7f;
     [SerializeField] float minimumDistanceNeededToBeginFall = 1.5f;
     [SerializeField] float groundDirectionRayDistance = 0.2f;
-    [SerializeField] float inAirTimeForDead = 3f;
+    [SerializeField] float inAirTimeForDead = 8f;
 
     LayerMask ignoreForGroundCheck;
     public float inAirTimer;
@@ -36,6 +36,7 @@ public class PlayerLocomotion : MonoBehaviour
 
     public CapsuleCollider characterCollider;
     public CapsuleCollider characterColliderBlockerCollider;
+    PlayerStats playerStats;
 
     private void Awake()
     {
@@ -52,7 +53,7 @@ public class PlayerLocomotion : MonoBehaviour
         myTransform = transform;
         animatorHandler.Initialize();
         capsule = GetComponent<CapsuleCollider>();
-
+        playerStats = GetComponent<PlayerStats>();
         playerManager.isGrounded = true;
         ignoreForGroundCheck = ~(1 << 8 | 1 << 11);
 
@@ -219,8 +220,9 @@ public class PlayerLocomotion : MonoBehaviour
                 if (inAirTimer > 0.3f && inAirTimer < inAirTimeForDead)
                     animatorHandler.PlayTargetAnimation("Land", true);
                 else if (inAirTimer >= inAirTimeForDead)
-                    animatorHandler.PlayTargetAnimation("Death", true);
-
+                {
+                    playerStats.TakeDamage(playerStats.maxHealth);
+                }
                 inAirTimer = 0;
                 playerManager.isInAir = false;
             }

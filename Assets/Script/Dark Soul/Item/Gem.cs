@@ -58,7 +58,9 @@ public class Gem : Interactable
             {
                 playerStats.strengthGem += 1;
             }
-        }
+
+            playerStats.UpgradeStatByLvl();
+        }   
 
         Destroy(gameObject);
     }

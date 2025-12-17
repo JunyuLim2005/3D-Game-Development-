@@ -16,10 +16,11 @@ public class DefeatScreenManager : MonoBehaviour
     [SerializeField] float buttonFadeDuration = 0.8f;
     [SerializeField] float delayBeforeText = 0.5f;
     [SerializeField] float delayBeforeButtons = 0.3f;
+    PlayerStats playerStats;
 
     void Start()
     {
-
+        playerStats = FindAnyObjectByType<PlayerStats>();
         if (blackOut != null)
         {
             blackOut.alpha = 1;
@@ -81,7 +82,7 @@ public class DefeatScreenManager : MonoBehaviour
         PlayerStats.needRespawn = true;
         Time.timeScale = 1f;
         SceneManager.LoadScene(3);
-        
+
     }
 
 

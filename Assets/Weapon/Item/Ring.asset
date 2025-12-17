@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Ring
   m_EditorClassIdentifier: Assembly-CSharp::WeaponItem
   itemIcon: {fileID: 0}
-  itemName: 
+  itemName: Ring
   modelPrefab: {fileID: 0}
   isUnarmed: 0
   light_Attack_1: 

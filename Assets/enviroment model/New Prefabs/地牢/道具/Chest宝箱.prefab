@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 3310403615336608469}
   - component: {fileID: 2087778999754174101}
   - component: {fileID: 8885613783846668045}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Chest Top
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -138,12 +138,12 @@ GameObject:
   - component: {fileID: 1462324010329974540}
   - component: {fileID: 4613106413016925976}
   - component: {fileID: 935646102788625923}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: "Chest\u5B9D\u7BB1"
   m_TagString: Interactable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &2821307535750884270
 Transform:
@@ -414,7 +414,7 @@ GameObject:
   - component: {fileID: 7357563253250976078}
   - component: {fileID: 7040047824414319018}
   - component: {fileID: 8348474790079171898}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Chest Hinge
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5398,7 +5398,7 @@ GameObject:
   - component: {fileID: 7494709260278212}
   - component: {fileID: 6257869647977626194}
   - component: {fileID: 6857622083418173867}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Lock
   m_TagString: Untagged
   m_Icon: {fileID: 0}

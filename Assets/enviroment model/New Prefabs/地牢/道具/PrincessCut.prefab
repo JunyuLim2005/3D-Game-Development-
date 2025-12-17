@@ -13,12 +13,12 @@ GameObject:
   - component: {fileID: 4780502593290998043}
   - component: {fileID: 4657182734397845709}
   - component: {fileID: 6158678847270502197}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: PrincessCut
   m_TagString: Interactable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &4563728481531946210
 Transform:
