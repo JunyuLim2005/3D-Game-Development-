@@ -13,9 +13,11 @@ public class InventoryController : MonoBehaviour
     [SerializeField] private AudioClip closeInventorySound;
     private AudioSource audioSource;
 
+    PlayerInventory playerInventory;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        playerInventory = FindAnyObjectByType<PlayerInventory>();
         audioSource = gameObject.AddComponent<AudioSource>();
 
         if(inventoryPanel != null)
@@ -40,6 +42,10 @@ public class InventoryController : MonoBehaviour
     {
         isInventoryOpen = !isInventoryOpen;
         inventoryPanel.SetActive(isInventoryOpen);
+
+        playerInventory.CheckItemName("Crown");
+        playerInventory.CheckItemName("Ring");
+        playerInventory.CheckItemName("Necklace");
 
 
        

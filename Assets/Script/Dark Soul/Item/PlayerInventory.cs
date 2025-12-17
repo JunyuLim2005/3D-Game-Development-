@@ -29,14 +29,19 @@ public class PlayerInventory : MonoBehaviour
     public bool CheckItemName(string checkName)
     {
         bool isTrue = false;
-        for (int i=0;  i< weaponsInventory.Count; i++)
+        if(weaponsInventory.Count != 0)
         {
-            string name = weaponsInventory[i].itemName;
-            if(checkName == name)
+            for (int i = 0; i < weaponsInventory.Count; i++)
             {
-                isTrue = true;
+                string name = weaponsInventory[i].itemName;
+                if (checkName == name)
+                {
+                    isTrue = true;
+                    Debug.Log(checkName + ": true");
+                }
             }
         }
+        
         return isTrue;
     }
 }
