@@ -13,12 +13,14 @@ GameObject:
   - component: {fileID: 4780502593290998043}
   - component: {fileID: 4657182734397845709}
   - component: {fileID: 6158678847270502197}
+  - component: {fileID: 4512442040857019926}
+  - component: {fileID: 296806128112212177}
   m_Layer: 6
   m_Name: PrincessCut
   m_TagString: Interactable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &4563728481531946210
 Transform:
@@ -28,13 +30,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7489666273556259120}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.7071068, y: -0, z: -0, w: 0.7071067}
+  m_LocalRotation: {x: -0.7069834, y: 0, z: 0, w: 0.7072302}
   m_LocalPosition: {x: 5.119203, y: 0.38695097, z: 2.6294272}
-  m_LocalScale: {x: 101.4059, y: 101.405876, z: 101.405876}
+  m_LocalScale: {x: 101.4059, y: 101.40586, z: 101.40586}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -89.98, y: 0, z: 0}
 --- !u!33 &3713055112724684370
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -68,7 +70,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 6317993435498272974, guid: bf1a835409b07464fa6547c04a47276d, type: 3}
+  - {fileID: 2100000, guid: 5579c71bd5b77a84ab3a46d7d3630da0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -128,3 +130,39 @@ MonoBehaviour:
   radius: 0.6
   interactableText: 
   reward: 1
+--- !u!114 &4512442040857019926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7489666273556259120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d8c244a2360aad48a775d4d7f0302c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GemRotate
+  rotateSpeed: 100
+  useFloat: 1
+  floatAmplitude: 0.15
+  floatFrequency: 1.5
+  baseIntensity: 2
+  pulseSpeed: 2
+--- !u!114 &296806128112212177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7489666273556259120}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d8c244a2360aad48a775d4d7f0302c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GemRotate
+  rotateSpeed: 60
+  useFloat: 1
+  floatAmplitude: 0.2
+  floatFrequency: 1
+  baseIntensity: 2
+  pulseSpeed: 2

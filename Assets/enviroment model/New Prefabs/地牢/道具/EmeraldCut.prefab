@@ -13,12 +13,13 @@ GameObject:
   - component: {fileID: 8239507985587285059}
   - component: {fileID: 1384416001603215240}
   - component: {fileID: 749271588672821553}
+  - component: {fileID: 1643810416682810907}
   m_Layer: 6
   m_Name: EmeraldCut
   m_TagString: Interactable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &7057388272712580119
 Transform:
@@ -68,7 +69,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 5142094025955436049, guid: bf1a835409b07464fa6547c04a47276d, type: 3}
+  - {fileID: 2100000, guid: d40e83ce405574a41ae8420707e0aec0, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -128,3 +129,19 @@ MonoBehaviour:
   radius: 0.6
   interactableText: 
   reward: 0
+--- !u!114 &1643810416682810907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 967596108377861511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d8c244a2360aad48a775d4d7f0302c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GemRotate
+  rotateSpeed: 100
+  useFloat: 1
+  floatAmplitude: 0.15
+  floatFrequency: 1.5

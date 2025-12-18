@@ -11011,6 +11011,7 @@ MonoBehaviour:
   groundDetectionRayStartPoint: 0.7
   minimumDistanceNeededToBeginFall: 1.5
   groundDirectionRayDistance: 0.2
+  inAirTimeForDead: 8
   inAirTimer: 0
   movementSpeed: 3
   sprintSpeed: 6
@@ -11161,6 +11162,7 @@ MonoBehaviour:
   maxHealth: 0
   currentHealth: 0
   isDead: 0
+  deadMoney: 50
 --- !u!114 &4492521185931623413
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13270,6 +13272,7 @@ MonoBehaviour:
   distanceFromTarget: 0
   rotationSpeed: 80
   maximumAttackRange: 1.5
+  movementSpeed: 0
   detectionRadius: 20
   minimumDetectionAngle: -50
   maximumDetectionAngle: 50

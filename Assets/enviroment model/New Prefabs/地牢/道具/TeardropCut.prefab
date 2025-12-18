@@ -13,12 +13,13 @@ GameObject:
   - component: {fileID: 8806750594485738918}
   - component: {fileID: 7697599219724364288}
   - component: {fileID: 3379315500208877724}
+  - component: {fileID: 9126867053795817097}
   m_Layer: 6
   m_Name: TeardropCut
   m_TagString: Interactable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &7432966169766687618
 Transform:
@@ -68,7 +69,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 7713870208516813153, guid: bf1a835409b07464fa6547c04a47276d, type: 3}
+  - {fileID: 2100000, guid: 0b871d1160292d4479c0f94e89da391f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -128,3 +129,19 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.020551281, y: 0.029322471, z: 0.013413873}
   m_Center: {x: -0.000008672475, y: 0.004428035, z: -0.0008715212}
+--- !u!114 &9126867053795817097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 105589723895798275}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d8c244a2360aad48a775d4d7f0302c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GemRotate
+  rotateSpeed: 100
+  useFloat: 1
+  floatAmplitude: 0.15
+  floatFrequency: 1.5

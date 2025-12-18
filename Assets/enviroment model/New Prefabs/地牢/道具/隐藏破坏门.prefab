@@ -97,6 +97,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestructibleWall
   maxHealth: 3
+  canDropMoney: 0
   crackedPrefab: {fileID: 0}
   destructionFXPrefab: {fileID: 0}
   hitAudioSource: {fileID: 0}
