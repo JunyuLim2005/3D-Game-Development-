@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
@@ -6,10 +6,14 @@ using TMPro;
 public class WeaponSlotColor : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] private TMP_Text itemText;
-    [SerializeField] private GameObject weaponFullImage;
+    [SerializeField] private Image itemFullImage;
     [SerializeField] private RawImage slotImage;
-    [SerializeField] private Color hoverColor = Color.white;
-    [SerializeField] private Color normalColor = new Color(0.3f, 0.3f, 0.3f, 1.0f);
+    [SerializeField] private Color hoverColor = new Color(0.75f, 0.75f, 0.75f, 1.0f);
+    [SerializeField] private Color normalColor = new Color(1.0f, 1.0f, 1.0f, 1.0f);
+
+    //weapon name and image
+    [SerializeField] private string weaponName = "None";
+    [SerializeField] private Sprite itemSprite;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -19,17 +23,17 @@ public class WeaponSlotColor : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
     void Start()
     {
-        if(slotImage != null)
+        if (slotImage != null)
         {
             slotImage.color = normalColor;
         }
 
-        if(weaponFullImage != null)
+        if (itemFullImage != null)
         {
-            weaponFullImage.SetActive(false);
+            itemFullImage.gameObject.SetActive(false);
         }
 
-        if(itemText != null)
+        if (itemText != null)
         {
             itemText.text = "None";
         }
@@ -38,26 +42,28 @@ public class WeaponSlotColor : MonoBehaviour, IPointerEnterHandler, IPointerExit
     // Update is called once per frame
     void Update()
     {
-      
-        
+
+
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        if(slotImage != null)
+        if (slotImage != null)
         {
             slotImage.color = hoverColor;
             Debug.Log("In");
         }
 
-        if(weaponFullImage != null) 
+        if (itemFullImage != null && itemSprite != null)
         {
-            weaponFullImage.SetActive(true);
+            itemFullImage.sprite = itemSprite;
+            itemFullImage.gameObject.SetActive(true);
+
         }
 
         if (itemText != null)
         {
-            itemText.text = "Katana";
+            itemText.text = weaponName;
         }
     }
 
@@ -69,14 +75,14 @@ public class WeaponSlotColor : MonoBehaviour, IPointerEnterHandler, IPointerExit
             Debug.Log("Out");
         }
 
-        if (weaponFullImage != null)
+        if (itemFullImage != null)
         {
-            weaponFullImage.SetActive(false);
+            itemFullImage.gameObject.SetActive(false);
         }
 
         if (itemText != null)
         {
-            itemText.text = "None";
+            itemText.text = "";
         }
     }
 }

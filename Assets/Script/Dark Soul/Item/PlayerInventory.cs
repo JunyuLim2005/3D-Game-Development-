@@ -11,7 +11,7 @@ public class PlayerInventory : MonoBehaviour
     public WeaponItem weapon;
 
     public List<WeaponItem> weaponsInventory;
-
+   
     private void Awake()
     {
         weaponSlotManager = GetComponentInChildren<WeaponSlotManager>();

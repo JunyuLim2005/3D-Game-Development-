@@ -915,7 +915,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -1147,7 +1147,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 59d24b9d7c4e53541940f185e27a4b44, type: 3}
+  m_Texture: {fileID: 2800000, guid: ff4a77fd80bad4a468031fbc8d4be552, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -1165,6 +1165,7 @@ GameObject:
   - component: {fileID: 5455216648527374479}
   - component: {fileID: 1237392402160751829}
   - component: {fileID: 2252910239779517338}
+  - component: {fileID: 4181611089089771665}
   m_Layer: 5
   m_Name: CrownSlot
   m_TagString: Untagged
@@ -1227,6 +1228,25 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
+--- !u!114 &4181611089089771665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2942720029759610858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64268ad386632ab418b6c40360b98cb4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSlotColor
+  itemText: {fileID: 2458392233064822411}
+  itemFullImage: {fileID: 7872022806810625909}
+  slotImage: {fileID: 2252910239779517338}
+  hoverColor: {r: 0.75, g: 0.75, b: 0.75, a: 1}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  weaponName: Crown
+  itemSprite: {fileID: 21300000, guid: 2421c64d16a9eab4ba8e25ab67cde96e, type: 3}
 --- !u!1 &3062578249504470068
 GameObject:
   m_ObjectHideFlags: 0
@@ -1653,14 +1673,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0.3, g: 0.3, b: 0.3, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 0}
+  m_Texture: {fileID: 2800000, guid: 1ecb124ffec00ef489e1fdd44e3615c9, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -1680,10 +1700,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponSlotColor
   itemText: {fileID: 2458392233064822411}
-  weaponFullImage: {fileID: 5897743885085064519}
+  itemFullImage: {fileID: 7872022806810625909}
   slotImage: {fileID: 8283581345402511275}
-  hoverColor: {r: 1, g: 1, b: 1, a: 1}
-  normalColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
+  hoverColor: {r: 0.75, g: 0.75, b: 0.75, a: 1}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  weaponName: Katana
+  itemSprite: {fileID: 21300000, guid: f6b73805fb800254195f4f597b43210e, type: 3}
 --- !u!1 &3515057723127234920
 GameObject:
   m_ObjectHideFlags: 0
@@ -1896,7 +1918,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 6439f5bad7b4b0941a2fe3c1065d809a, type: 3}
+  m_Texture: {fileID: 2800000, guid: 07623d5003121b24b8595a3c030bd80c, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -2467,6 +2489,54 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
+--- !u!1 &4989900658370563069
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 345093795635237548}
+  - component: {fileID: 3999545542222314964}
+  m_Layer: 5
+  m_Name: PauseManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &345093795635237548
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4989900658370563069}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3740433846936584548}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &3999545542222314964
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4989900658370563069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cba995856e603d6448b60df9f7d5a7c2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseSetting
 --- !u!1 &5057511594566897883
 GameObject:
   m_ObjectHideFlags: 0
@@ -2577,11 +2647,12 @@ RectTransform:
   - {fileID: 1588153051382500413}
   - {fileID: 4318972973612665285}
   - {fileID: 3493220992363174500}
-  - {fileID: 3212940532948539129}
   - {fileID: 533300612223571901}
   - {fileID: 3712242312011345206}
   - {fileID: 6466343109567306841}
   - {fileID: 3615588670138586118}
+  - {fileID: 345093795635237548}
+  - {fileID: 3212940532948539129}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2792,7 +2863,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 3303036d406353d4d9a69a14e5083a54, type: 3}
+  m_Texture: {fileID: 2800000, guid: 2421c64d16a9eab4ba8e25ab67cde96e, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -2956,9 +3027,9 @@ GameObject:
   m_Component:
   - component: {fileID: 2321514204009337733}
   - component: {fileID: 5276047001361257646}
-  - component: {fileID: 6605392934460763435}
+  - component: {fileID: 7872022806810625909}
   m_Layer: 5
-  m_Name: WeaponImage
+  m_Name: ItemImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2991,7 +3062,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5897743885085064519}
   m_CullTransparentMesh: 1
---- !u!114 &6605392934460763435
+--- !u!114 &7872022806810625909
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3000,9 +3071,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 5897743885085064519}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
@@ -3011,13 +3082,16 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: f6b73805fb800254195f4f597b43210e, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &6036325237061817605
 GameObject:
   m_ObjectHideFlags: 0
@@ -3656,6 +3730,7 @@ GameObject:
   - component: {fileID: 7029145229599261631}
   - component: {fileID: 1874751100895072032}
   - component: {fileID: 451498305310050461}
+  - component: {fileID: 8844065345982146968}
   m_Layer: 5
   m_Name: RingSlot
   m_TagString: Untagged
@@ -3718,6 +3793,25 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
+--- !u!114 &8844065345982146968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6538272826709193403}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64268ad386632ab418b6c40360b98cb4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSlotColor
+  itemText: {fileID: 2458392233064822411}
+  itemFullImage: {fileID: 7872022806810625909}
+  slotImage: {fileID: 451498305310050461}
+  hoverColor: {r: 0.75, g: 0.75, b: 0.75, a: 1}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  weaponName: Ring
+  itemSprite: {fileID: 21300000, guid: 07623d5003121b24b8595a3c030bd80c, type: 3}
 --- !u!1 &6722337332810479406
 GameObject:
   m_ObjectHideFlags: 0
@@ -4076,78 +4170,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!1 &7263012465569795049
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 8666325358728385745}
-  - component: {fileID: 6717495337985393894}
-  - component: {fileID: 1669373144804164015}
-  m_Layer: 5
-  m_Name: WeaponLogoImage
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &8666325358728385745
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7263012465569795049}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 452616881196490063}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.000027418, y: 0.0000019073}
-  m_SizeDelta: {x: 87.322, y: 90.492}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!222 &6717495337985393894
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7263012465569795049}
-  m_CullTransparentMesh: 1
---- !u!114 &1669373144804164015
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7263012465569795049}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: d16c8e8cf32bcb344bb0f36376fff906, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
 --- !u!1 &7614417775384412392
 GameObject:
   m_ObjectHideFlags: 0
@@ -4703,13 +4725,12 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 8666325358728385745}
+  m_Children: []
   m_Father: {fileID: 2444816093293902694}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.000061035156, y: -0}
+  m_AnchoredPosition: {x: 0.00012207, y: -0.000091554}
   m_SizeDelta: {x: 87.3223, y: 90.4918}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8740038279628141528
@@ -4740,7 +4761,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 1ecb124ffec00ef489e1fdd44e3615c9, type: 3}
+  m_Texture: {fileID: 2800000, guid: f6b73805fb800254195f4f597b43210e, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -4758,6 +4779,7 @@ GameObject:
   - component: {fileID: 8679179775914034814}
   - component: {fileID: 7554464768086225733}
   - component: {fileID: 307477275573807539}
+  - component: {fileID: 1218651856496569135}
   m_Layer: 5
   m_Name: NecklacesSlot
   m_TagString: Untagged
@@ -4820,6 +4842,25 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
+--- !u!114 &1218651856496569135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8692426395398282170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64268ad386632ab418b6c40360b98cb4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSlotColor
+  itemText: {fileID: 2458392233064822411}
+  itemFullImage: {fileID: 7872022806810625909}
+  slotImage: {fileID: 307477275573807539}
+  hoverColor: {r: 0.75, g: 0.75, b: 0.75, a: 1}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  weaponName: Necklace
+  itemSprite: {fileID: 21300000, guid: ff4a77fd80bad4a468031fbc8d4be552, type: 3}
 --- !u!1 &8958489640590237953
 GameObject:
   m_ObjectHideFlags: 0
