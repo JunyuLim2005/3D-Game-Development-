@@ -29,7 +29,7 @@ public class UnifiedAxeTrap : MonoBehaviour
 
         // 初始化时，如果你的模型是整体，请确保 Collider 能够覆盖斧头刃
         // 建议在这里加上一个 Debug.Log 提醒您检查 Collider
-        Debug.Log("请确保该物体或子物体上的 Collider 勾选了 Is Trigger 并覆盖了斧头刃。");
+
     }
 
     private void Update()
