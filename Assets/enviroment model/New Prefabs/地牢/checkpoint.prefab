@@ -8,6 +8,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5028615005672228646, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
+      propertyPath: interactSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: cec90295c5e5eb649959e3a7ce425f0c, type: 3}
+    - target: {fileID: 5028615005672228646, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
+      propertyPath: igniteLoopSFX
+      value: 
+      objectReference: {fileID: 8300000, guid: 8a90a3f16c7104070950e2932cef3253, type: 3}
+    - target: {fileID: 5028615005672228646, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
+      propertyPath: campfireAudioSource
+      value: 
+      objectReference: {fileID: 866740212913931330}
     - target: {fileID: 5894246088442832083, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
       propertyPath: m_Name
       value: checkpoint
@@ -57,3 +69,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
+--- !u!82 &866740212913931330 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 3661192355765283488, guid: 0a338f70bac783f48a7ee14a2f91984c, type: 3}
+  m_PrefabInstance: {fileID: 4523985316457737954}
+  m_PrefabAsset: {fileID: 0}

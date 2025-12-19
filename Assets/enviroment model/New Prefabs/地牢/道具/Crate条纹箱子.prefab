@@ -126,6 +126,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestructibleWall
   maxHealth: 1
+  canDropMoney: 1
   crackedPrefab: {fileID: 0}
   destructionFXPrefab: {fileID: 0}
   hitAudioSource: {fileID: 3141627458539710780}
@@ -152,7 +153,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 500
+  MaxDistance: 10
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0

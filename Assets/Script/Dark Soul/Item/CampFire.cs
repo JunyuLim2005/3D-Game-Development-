@@ -11,8 +11,14 @@ public class CampFire : Interactable
     public ParticleSystem fireParticle;   // 拖拽火焰粒子
     public ParticleSystem smokeParticle;  // 拖拽烟雾粒子
 
+    [Header("音效配置")]
+    // ✨ 新增：点燃后持续循环的燃烧声 (在这里拖入持续燃烧音效)
+    public AudioClip igniteLoopSFX;
+    // ✨ 新增：点击交互时播放一次的声音 (在这里拖入点击/拾取音效)
+    public AudioClip interactSFX;
+
     [Header("音效参数")]
-    [Range(0, 1)] public float maxVolume = 1.0f;    
+    [Range(0, 1)] public float maxVolume = 1.0f;
     [Range(0, 0.1f)] public float minVolume = 0.05f;
 
     [Header("距离配置")]
@@ -34,6 +40,9 @@ public class CampFire : Interactable
         campfireAudioSource.loop = true;
         campfireAudioSource.spatialBlend = 1f;
         campfireAudioSource.volume = 0f;
+
+        // ✨ 将持续点燃音效赋值给 AudioSource 的 Clip
+        if (igniteLoopSFX != null) campfireAudioSource.clip = igniteLoopSFX;
 
         // 初始状态设为“熄灭”
         TurnOffCampfire();
@@ -74,6 +83,12 @@ public class CampFire : Interactable
     public override void Interact(PlayerManager manager)
     {
         base.Interact(manager);
+
+        // ✨ 播放交互音效：只播一次，不影响持续燃烧声
+        if (campfireAudioSource != null && interactSFX != null)
+        {
+            campfireAudioSource.PlayOneShot(interactSFX);
+        }
 
         // 如果未点燃，点击交互时点燃
         if (!isIgnited)

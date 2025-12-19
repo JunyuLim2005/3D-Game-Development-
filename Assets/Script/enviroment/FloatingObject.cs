@@ -1,29 +1,82 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class FloatingObject : MonoBehaviour
 {
-    [Header("ÔË¶¯ÉèÖÃ")]
-    public float rotateSpeed = 50f;      // Ğı×ªËÙ¶È
-    public float floatAmplitude = 0.5f;  // ¸¡¶¯¸ß¶È£¨ÉÏÏÂÒÆ¶¯µÄ¾àÀë£©
-    public float floatFrequency = 1f;    // ¸¡¶¯ÆµÂÊ£¨ÉÏÏÂÒÆ¶¯µÄ¿ìÂı£©
+    [Header("è¿åŠ¨è®¾ç½®")]
+    public float rotateSpeed = 50f;
+    public float floatAmplitude = 0.5f;
+    public float floatFrequency = 1f;
+
+    [Header("éŸ³æ•ˆè®¾ç½®")]
+    public AudioSource audioSource;
+    public AudioClip ambientClip;
+    [Range(0, 1)] public float volume = 1.0f;
 
     private Vector3 startPos;
+    private bool isStopped = false;
+    private bool isPlayerInRange = false; // âœ¨ æ–°å¢ï¼šæ ‡è®°ç©å®¶æ˜¯å¦åœ¨å¯äº¤äº’èŒƒå›´å†…
+
+    private void Awake()
+    {
+        if (audioSource == null) audioSource = GetComponent<AudioSource>();
+
+        if (audioSource != null && ambientClip != null)
+        {
+            audioSource.clip = ambientClip;
+            audioSource.loop = true;
+            audioSource.volume = volume;
+            audioSource.spatialBlend = 1f;
+            audioSource.Play();
+        }
+    }
 
     private void Start()
     {
-        // ¼ÇÂ¼³õÊ¼Î»ÖÃ£¬×÷Îª¸¡¶¯µÄÖĞĞÄµã
         startPos = transform.position;
     }
 
     private void Update()
     {
-        // 1. ×Ô×ªÂß¼­ (ÈÆYÖáĞı×ª)
+        // âœ¨ ä¿®æ”¹ï¼šåªæœ‰åœ¨èŒƒå›´å†…ä¸”æŒ‰ä¸‹ F æ—¶æ‰åœæ­¢
+        if (isPlayerInRange && Input.GetKeyDown(KeyCode.F) && !isStopped)
+        {
+            StopEffect();
+        }
+
+        if (isStopped) return;
+
         transform.Rotate(Vector3.up, rotateSpeed * Time.deltaTime);
-
-        // 2. Ğü¸¡Âß¼­ (Ê¹ÓÃ Sin º¯ÊıÊµÏÖÆ½»¬µÄÉÏÏÂºôÎüÔË¶¯)
         float newY = startPos.y + Mathf.Sin(Time.time * floatFrequency) * floatAmplitude;
-
-        // ¸üĞÂÎ»ÖÃ (±£³ÖXºÍZ²»±ä£¬Ö»¸Ä±äY)
         transform.position = new Vector3(startPos.x, newY, startPos.z);
+    }
+
+    // âœ¨ æ–°å¢ï¼šæ£€æµ‹ç©å®¶è¿›å…¥è§¦å‘åŒº
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            isPlayerInRange = true;
+            Debug.Log("è¿›å…¥ç”µåŠ›æ ¸å¿ƒèŒƒå›´ï¼ŒæŒ‰ F åœæ­¢");
+        }
+    }
+
+    // âœ¨ æ–°å¢ï¼šæ£€æµ‹ç©å®¶ç¦»å¼€è§¦å‘åŒº
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            isPlayerInRange = false;
+        }
+    }
+
+    private void StopEffect()
+    {
+        isStopped = true;
+
+        if (audioSource != null && audioSource.isPlaying)
+        {
+            audioSource.Stop();
+            Debug.Log("ç”µåŠ›æ ¸å¿ƒå·²å…³é—­");
+        }
     }
 }

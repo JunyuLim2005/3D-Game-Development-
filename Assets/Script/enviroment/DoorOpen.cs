@@ -7,8 +7,12 @@ public class DoorOpen : MonoBehaviour
     public Animator doorAnim;           // 门的Animator组件
 
     [Header("敌人配置")]
-    // ⚠️ 修改点：这里将类型从 EnemyCube 改为了 EnemyStats
     public EnemyStats targetEnemy;   // 请在Inspector中拖拽挂载了EnemyStats的那个敌人对象
+
+    [Header("音效配置")]
+    public AudioSource audioSource;  // 拖入 AudioSource 组件
+    public AudioClip stoneDoorSFX;   // 拖入石门开启音效
+    [Range(0, 1)] public float volume = 1.0f; // 控制音效音量
 
     private bool isDoorOpened = false;  // 门是否已打开
 
@@ -17,6 +21,10 @@ public class DoorOpen : MonoBehaviour
         // 自动获取门的Animator组件
         if (doorAnim == null)
             doorAnim = GetComponent<Animator>();
+
+        // 如果没拖拽，尝试自动获取当前物体上的 AudioSource
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
     }
 
     private void Update()
@@ -31,12 +39,9 @@ public class DoorOpen : MonoBehaviour
     // 判断敌人是否死亡
     private bool IsEnemyDead()
     {
-        // 情况1：敌人对象直接被销毁了（targetEnemy为空）
         if (targetEnemy == null)
             return true;
 
-        // 情况2：敌人还在，读取 EnemyStats 脚本中的 isDead 变量
-        // ⚠️ 修改点：直接读取 EnemyStats 中的 public bool isDead
         return targetEnemy.isDead;
     }
 
@@ -44,10 +49,21 @@ public class DoorOpen : MonoBehaviour
     private void OpenDoor()
     {
         isDoorOpened = true; // 标记门已打开，避免重复触发
-        doorAnim.SetTrigger(triggerName); // 播放开门动画
+
+        // 1. 播放开门动画
+        if (doorAnim != null)
+            doorAnim.SetTrigger(triggerName);
+
+        // 2. ✨ 播放石门音效
+        if (audioSource != null && stoneDoorSFX != null)
+        {
+            audioSource.PlayOneShot(stoneDoorSFX, volume);
+            Debug.Log("播放石门开启音效！");
+        }
+
         Debug.Log("检测到 EnemyStats 死亡，门已打开！");
 
-        // 可选：禁用门的碰撞（如果门有Collider，防止阻挡玩家）
+        // 可选：禁用门的碰撞
         Collider doorCollider = GetComponent<Collider>();
         if (doorCollider != null)
             doorCollider.enabled = false;
