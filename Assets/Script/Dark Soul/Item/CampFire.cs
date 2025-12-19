@@ -20,7 +20,6 @@ public class CampFire : Interactable
     public float minDistance = 2f;
 
     private Transform playerTransform;
-    private bool isPlayerInRange = false;
     private bool isIgnited = false;
 
     private void Awake()
@@ -86,11 +85,6 @@ public class CampFire : Interactable
         if (manager.playerStats.currentMoney >= lvlUpCoin)
         {
             LvlUp(manager);
-            Debug.Log("Level Up");
-        }
-        else
-        {
-            Debug.Log("Not enough money");
         }
 
         ActiveCampFire(manager);
@@ -173,26 +167,6 @@ public class CampFire : Interactable
             float volumeRatio = 1 - ((distance - minDistance) / (maxDistance - minDistance));
             float targetVolume = Mathf.Lerp(minVolume, maxVolume, volumeRatio);
             campfireAudioSource.volume = Mathf.Lerp(campfireAudioSource.volume, targetVolume, Time.deltaTime * 5f);
-        }
-    }
-
-    // --- 触发检测 ---
-
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.CompareTag("Player"))
-        {
-            isPlayerInRange = true;
-            if (isIgnited) PlayAudio();
-        }
-    }
-
-    private void OnTriggerExit(Collider other)
-    {
-        if (other.CompareTag("Player"))
-        {
-            isPlayerInRange = false;
-            campfireAudioSource.volume = 0;
         }
     }
 

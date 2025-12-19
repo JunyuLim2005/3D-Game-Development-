@@ -4760,7 +4760,7 @@ ParticleSystem:
     vectorLabel1_3: W
 --- !u!199 &2013775286303250228
 ParticleSystemRenderer:
-  serializedVersion: 7
+  serializedVersion: 6
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -4806,7 +4806,6 @@ ParticleSystemRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -4838,6 +4837,7 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
+  m_MaskInteraction: 0
 --- !u!108 &5175559553744439482
 Light:
   m_ObjectHideFlags: 0
@@ -4846,14 +4846,14 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 102289070571641598}
   m_Enabled: 0
-  serializedVersion: 13
+  serializedVersion: 11
   m_Type: 2
   m_Color: {r: 0.96470594, g: 0.7411765, b: 0.3921569, a: 1}
   m_Intensity: 5
   m_Range: 20
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
-  m_CookieSize2D: {x: 10, y: 10}
+  m_CookieSize: 10
   m_Shadows:
     m_Type: 0
     m_Resolution: -1
@@ -4898,7 +4898,7 @@ Light:
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
-  m_ShapeRadius: 0.025
+  m_ShadowRadius: 0
   m_ShadowAngle: 0
   m_LightUnit: 1
   m_LuxAtDistance: 1
@@ -9724,7 +9724,7 @@ ParticleSystem:
     vectorLabel1_3: W
 --- !u!199 &3531179280422011283
 ParticleSystemRenderer:
-  serializedVersion: 7
+  serializedVersion: 6
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -9770,7 +9770,6 @@ ParticleSystemRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
   m_SortMode: 0
@@ -9802,6 +9801,7 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
+  m_MaskInteraction: 0
 --- !u!1001 &2257555878950392471
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9995,13 +9995,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5184eac4d4e293f4cbf29924b5d233b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CampFire
-  radius: 0.6
-  interactableText: Respawn On
+  radius: 1
+  interactableText: Campfire On
   lvlUpCoin: 1000
   campfireAudioSource: {fileID: 3305401387149104977}
   campfireLight: {fileID: 5175559553744439482}
   fireParticle: {fileID: 4974780985845538439}
   smokeParticle: {fileID: 2181180237933668154}
+  maxVolume: 1
+  minVolume: 0.05
+  maxDistance: 15
+  minDistance: 2
 --- !u!65 &8662751868352974780
 BoxCollider:
   m_ObjectHideFlags: 0

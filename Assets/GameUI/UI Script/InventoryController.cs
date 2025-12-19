@@ -1,10 +1,15 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class InventoryController : MonoBehaviour
 {
     [SerializeField] CameraHandler cameraHandler;
 
     [SerializeField] private GameObject inventoryPanel;
+    [SerializeField] private GameObject Ring;
+    [SerializeField] private GameObject Weapon;
+    [SerializeField] private GameObject Crown;
+    [SerializeField] private GameObject Necklace;
     [SerializeField] private KeyCode toggleKey = KeyCode.I;
 
     private bool isInventoryOpen = false;
@@ -17,6 +22,9 @@ public class InventoryController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        
+
+
         playerInventory = FindAnyObjectByType<PlayerInventory>();
         audioSource = gameObject.AddComponent<AudioSource>();
 
@@ -43,9 +51,32 @@ public class InventoryController : MonoBehaviour
         isInventoryOpen = !isInventoryOpen;
         inventoryPanel.SetActive(isInventoryOpen);
 
-        playerInventory.CheckItemName("Crown");
-        playerInventory.CheckItemName("Ring");
-        playerInventory.CheckItemName("Necklace");
+        if (playerInventory.CheckItemName("Crown"))
+        {
+            if (GameObject.FindGameObjectWithTag("Crown") != null)
+            {
+                Crown = GameObject.FindGameObjectWithTag("Crown");
+                Crown.GetComponent<RawImage>().enabled = true;
+            }
+        }
+
+        if (playerInventory.CheckItemName("Ring"))
+        {
+            if (GameObject.FindGameObjectWithTag("Ring") != null)
+            {
+                Ring = GameObject.FindGameObjectWithTag("Ring");
+                Ring.GetComponent<RawImage>().enabled = true;
+            }
+        }
+
+        if (playerInventory.CheckItemName("Necklace"))
+        {
+            if (GameObject.FindGameObjectWithTag("Necklace") != null)
+            {
+                Necklace = GameObject.FindGameObjectWithTag("Necklace");
+                Necklace.GetComponent<RawImage>().enabled = true;
+            }
+        }
 
 
        

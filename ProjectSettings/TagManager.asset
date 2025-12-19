@@ -15,6 +15,9 @@ TagManager:
   - In
   - Out
   - CampFire
+  - Ring
+  - Crown
+  - Necklace
   layers:
   - Default
   - TransparentFX
