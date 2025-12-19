@@ -72,7 +72,7 @@ public class CampFire : Interactable
     {
         if (stats.currentMoney >= lvlUpCoin)
         {
-            return "[F] Level Up( Cost: " + lvlUpCoin + " Coins)";
+            return "[F] Level Up\nCost: " + lvlUpCoin + " Coins";
         }
         else
         {
