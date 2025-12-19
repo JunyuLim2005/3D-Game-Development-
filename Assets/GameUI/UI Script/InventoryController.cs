@@ -10,6 +10,17 @@ public class InventoryController : MonoBehaviour
     [SerializeField] private GameObject Weapon;
     [SerializeField] private GameObject Crown;
     [SerializeField] private GameObject Necklace;
+
+    [SerializeField] private GameObject RingLogo;
+    [SerializeField] private GameObject WeaponLogo;
+    [SerializeField] private GameObject CrownLogo;
+    [SerializeField] private GameObject NecklaceLogo;
+
+    [SerializeField] private WeaponSlotColor weaponSlot;
+    [SerializeField] private WeaponSlotColor ringSlot;
+    [SerializeField] private WeaponSlotColor crownSlot;
+    [SerializeField] private WeaponSlotColor necklaceSlot;
+
     [SerializeField] private KeyCode toggleKey = KeyCode.I;
 
     private bool isInventoryOpen = false;
@@ -22,7 +33,9 @@ public class InventoryController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        CrownLogo.SetActive(true);
+        RingLogo.SetActive(true);
+        NecklaceLogo.SetActive(true);
 
 
         playerInventory = FindAnyObjectByType<PlayerInventory>();
@@ -51,10 +64,14 @@ public class InventoryController : MonoBehaviour
         isInventoryOpen = !isInventoryOpen;
         inventoryPanel.SetActive(isInventoryOpen);
 
+        weaponSlot.SetCollected(true);
+
         if (playerInventory.CheckItemName("Crown"))
         {
             if (GameObject.FindGameObjectWithTag("Crown") != null)
             {
+                crownSlot.SetCollected(true);
+                CrownLogo.SetActive(false) ;
                 Crown = GameObject.FindGameObjectWithTag("Crown");
                 Crown.GetComponent<RawImage>().enabled = true;
             }
@@ -64,6 +81,8 @@ public class InventoryController : MonoBehaviour
         {
             if (GameObject.FindGameObjectWithTag("Ring") != null)
             {
+                ringSlot.SetCollected(true);
+                RingLogo.SetActive(false);
                 Ring = GameObject.FindGameObjectWithTag("Ring");
                 Ring.GetComponent<RawImage>().enabled = true;
             }
@@ -73,6 +92,8 @@ public class InventoryController : MonoBehaviour
         {
             if (GameObject.FindGameObjectWithTag("Necklace") != null)
             {
+                necklaceSlot.SetCollected(true);
+                NecklaceLogo.SetActive(false);
                 Necklace = GameObject.FindGameObjectWithTag("Necklace");
                 Necklace.GetComponent<RawImage>().enabled = true;
             }

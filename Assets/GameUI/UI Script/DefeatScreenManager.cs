@@ -2,6 +2,7 @@
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using UnityEngine.Audio;
 
 public class DefeatScreenManager : MonoBehaviour
 {
@@ -17,6 +18,9 @@ public class DefeatScreenManager : MonoBehaviour
     [SerializeField] float delayBeforeText = 0.5f;
     [SerializeField] float delayBeforeButtons = 0.3f;
     PlayerStats playerStats;
+
+    private float sceneTransitionDelay = 0.5f;
+    private AudioSource audioSource;
 
     void Start()
     {
@@ -81,7 +85,7 @@ public class DefeatScreenManager : MonoBehaviour
     {
         PlayerStats.needRespawn = true;
         Time.timeScale = 1f;
-        SceneManager.LoadScene(3);
+        LoadSceneWithAudio(6);
 
     }
 
@@ -89,6 +93,28 @@ public class DefeatScreenManager : MonoBehaviour
     public void ReturnToMainMenu()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("MainMenu");
+        LoadSceneWithAudio(1);
+    }
+
+    private void LoadSceneWithAudio(int sceneIndex)
+    {
+        PlayButtonSound();
+        StartCoroutine(LoadSceneCoroutine(sceneIndex));
+    }
+
+    private void PlayButtonSound()
+    {
+        if (audioSource != null && audioSource.clip != null)
+        {
+            audioSource.Play();
+        }
+    }
+
+    private IEnumerator LoadSceneCoroutine(int sceneIndex)
+    {
+    
+        yield return new WaitForSeconds(sceneTransitionDelay);
+
+        SceneManager.LoadScene(sceneIndex);
     }
 }

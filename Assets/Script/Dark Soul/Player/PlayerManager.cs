@@ -129,6 +129,7 @@ public class PlayerManager : CharacterManager
         if (interactionPanel != null)
         {
             interactionPanel.gameObject.SetActive(false);
+            interactionCampFireText.gameObject.SetActive(false);
         }
     }
 }

@@ -67,7 +67,7 @@ public class CampFire : Interactable
         }
         else
         {
-            return "Not enough coins( Need: " + lvlUpCoin + ", Current: " + stats.currentMoney + ")";
+            return "Not enough coins( Need: " + lvlUpCoin + "\nInventory: " + stats.currentMoney + ")";
         }
     }
 
