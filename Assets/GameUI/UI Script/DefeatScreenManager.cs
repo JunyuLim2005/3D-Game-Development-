@@ -85,7 +85,7 @@ public class DefeatScreenManager : MonoBehaviour
     {
         PlayerStats.needRespawn = true;
         Time.timeScale = 1f;
-        LoadSceneWithAudio(6);
+        LoadSceneWithAudio(3);
 
     }
 

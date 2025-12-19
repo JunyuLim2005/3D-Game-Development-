@@ -13971,6 +13971,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4989900658370563069, guid: 9ff9e3c89f907c54f87f43d02d07239a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5184005089464823427, guid: 9ff9e3c89f907c54f87f43d02d07239a, type: 3}
       propertyPath: m_Name
       value: "\u5730\u7262Canvas"

@@ -20,13 +20,6 @@ public class PauseSetting : MonoBehaviour
         }
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
     void Update()
     {
         if(Input.GetKeyDown(KeyCode.Escape)) 
@@ -42,12 +35,14 @@ public class PauseSetting : MonoBehaviour
         if (isPause)
         {
             
-            SceneManager.LoadScene(4);
+            SceneManager.LoadScene(4, LoadSceneMode.Additive);
+            Time.timeScale = 0.0f;
         }
         else
         {
            
-            SceneManager.LoadScene(6);
+            SceneManager.UnloadSceneAsync(4);
+            Time.timeScale = 1.0f;
         }
     }
 }
