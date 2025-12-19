@@ -9,11 +9,15 @@ public class WeaponSlotColor : MonoBehaviour, IPointerEnterHandler, IPointerExit
     [SerializeField] private Image itemFullImage;
     [SerializeField] private RawImage slotImage;
     [SerializeField] private Color hoverColor = new Color(0.75f, 0.75f, 0.75f, 1.0f);
+    [SerializeField] private Color hiddenColor = new Color(0.0f, 0.0f, 0.0f, 1.0f);
     [SerializeField] private Color normalColor = new Color(1.0f, 1.0f, 1.0f, 1.0f);
 
     //weapon name and image
     [SerializeField] private string weaponName = "None";
+    [SerializeField] private Sprite logoSprite;
     [SerializeField] private Sprite itemSprite;
+
+    private bool isCollected = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -35,15 +39,8 @@ public class WeaponSlotColor : MonoBehaviour, IPointerEnterHandler, IPointerExit
 
         if (itemText != null)
         {
-            itemText.text = "None";
+            itemText.text = "";
         }
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
-
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -53,17 +50,38 @@ public class WeaponSlotColor : MonoBehaviour, IPointerEnterHandler, IPointerExit
             slotImage.color = hoverColor;
             Debug.Log("In");
         }
-
+        
         if (itemFullImage != null && itemSprite != null)
         {
-            itemFullImage.sprite = itemSprite;
-            itemFullImage.gameObject.SetActive(true);
+            if(!isCollected)
+            {
+                itemFullImage.color = hiddenColor;
+                itemFullImage.sprite = itemSprite;
+                itemFullImage.gameObject.SetActive(true);
+            }
+            
+
+            if(isCollected)
+            {
+                itemFullImage.color = normalColor;
+                itemFullImage.sprite = itemSprite;
+                itemFullImage.gameObject.SetActive(true);
+            }
+            
 
         }
 
         if (itemText != null)
         {
-            itemText.text = weaponName;
+            if(isCollected)
+            {
+                itemText.text = weaponName;
+            }
+            else
+            {
+                itemText.text = "???";
+            }
+            
         }
     }
 
@@ -84,5 +102,10 @@ public class WeaponSlotColor : MonoBehaviour, IPointerEnterHandler, IPointerExit
         {
             itemText.text = "";
         }
+    }
+
+    public void SetCollected(bool collected)
+    { 
+        isCollected = collected;
     }
 }

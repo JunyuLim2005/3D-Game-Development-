@@ -8,7 +8,7 @@ public class MainMenuController : MonoBehaviour
 {
 
     private string gameSceneName = "UI test";
-    private int game = 6;
+    private int game = 3;
     private int setting = 4;
     private int menu = 1;
     private float ExitTime = 0.5f;
