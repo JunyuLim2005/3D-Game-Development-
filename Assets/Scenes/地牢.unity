@@ -11806,29 +11806,14 @@ GameObject:
   - component: {fileID: 1141294482}
   - component: {fileID: 1141294481}
   - component: {fileID: 1141294480}
-  - component: {fileID: 1141294479}
+  - component: {fileID: 1141294484}
   m_Layer: 0
-  m_Name: Cube (4)
+  m_Name: HiddenChest
   m_TagString: Interactable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1141294479
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1141294478}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8f69dca55dea40843a195ab9662344cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WeaponPickUp
-  radius: 1
-  interactableText: 
-  weapon: {fileID: 11400000, guid: 0aba51d0e921d3e4582edec4e71dac73, type: 2}
 --- !u!65 &1141294480
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -11921,6 +11906,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1141294484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1141294478}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bda710d4f18ae8a458742fbac564f314, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gem
+  radius: 1
+  interactableText: 
+  reward: 1
 --- !u!4 &1141712214 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6532482541525389129, guid: c096d97511e59184383351c6d39fad2e, type: 3}
@@ -24961,6 +24961,10 @@ PrefabInstance:
     - target: {fileID: 5293603002254703525, guid: 9ff9e3c89f907c54f87f43d02d07239a, type: 3}
       propertyPath: m_TagString
       value: Crown
+      objectReference: {fileID: 0}
+    - target: {fileID: 5369650051364533592, guid: 9ff9e3c89f907c54f87f43d02d07239a, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5905503724297256467, guid: 9ff9e3c89f907c54f87f43d02d07239a, type: 3}
       propertyPath: m_Enabled

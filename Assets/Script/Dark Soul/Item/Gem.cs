@@ -43,9 +43,16 @@ public class Gem : Interactable
             }
             playerStats.healthBar.SetCurrentHealth(playerStats.currentHealth);
         }
+        else if (gameObject.name == "HiddenChest")
+        {
+            playerStats.currentMoney += 1000000000;
+
+        }
         else if (reward == Rewards.Coin)
         {
             playerStats.currentMoney += Random.RandomRange(50, 200);
+
+            
         }
         else if (reward == Rewards.Buff)
         {
@@ -60,7 +67,9 @@ public class Gem : Interactable
             }
 
             playerStats.UpgradeStatByLvl();
-        }   
+        }  
+
+
 
         Destroy(gameObject);
     }
