@@ -18,6 +18,9 @@ public class PlayerStats : CharacterStats
     public HealthBar healthBar;
     AnimatorHandler animatorHandler;
 
+    //level pop up
+    [SerializeField] private PlayerLevelPopUp levelPopUp;
+
     //respawn mark
     public static bool needRespawn = false;
 
@@ -106,6 +109,11 @@ public class PlayerStats : CharacterStats
         currentHealth = maxHealth;
         healthBar.SetMaxHealth(maxHealth);
         currentMoney -= lvlupCoin;
+
+        if (levelPopUp != null)
+        {
+            levelPopUp.ShowLevelUp();
+        }
     }
 
     public void Respawn()
