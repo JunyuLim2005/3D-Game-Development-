@@ -19,12 +19,21 @@ public class DefeatScreenManager : MonoBehaviour
     [SerializeField] float delayBeforeButtons = 0.3f;
     PlayerStats playerStats;
 
+    private string game = "dungeon";
+    private string setting = "SettingMenu";
+    private string menu = "MainMenu";
+
     private float sceneTransitionDelay = 0.5f;
     private AudioSource audioSource;
 
     void Start()
     {
         playerStats = FindAnyObjectByType<PlayerStats>();
+
+        // ✨ 新增：显示并解锁鼠标，方便玩家点击按钮
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+
         if (blackOut != null)
         {
             blackOut.alpha = 1;
@@ -39,33 +48,22 @@ public class DefeatScreenManager : MonoBehaviour
             buttonsGroup.interactable = false;
         }
 
-
         StartCoroutine(PlayDefeatSequence());
     }
 
     IEnumerator PlayDefeatSequence()
     {
-
         yield return new WaitForSeconds(initialDelay);
-
-
         yield return new WaitForSeconds(delayBeforeText);
-
         yield return StartCoroutine(FadeIn(defeatText, textFadeDuration));
-
-
         yield return new WaitForSeconds(delayBeforeButtons);
-
-
         yield return StartCoroutine(FadeIn(buttonsGroup, buttonFadeDuration));
-
 
         if (buttonsGroup != null)
         {
             buttonsGroup.interactable = true;
         }
     }
-
 
     IEnumerator FadeIn(CanvasGroup canvasGroup, float duration)
     {
@@ -83,23 +81,29 @@ public class DefeatScreenManager : MonoBehaviour
 
     public void RestartGame()
     {
+        // ✨ 新增：点击重启后隐藏并锁定鼠标
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+
         PlayerStats.needRespawn = true;
         Time.timeScale = 1f;
-        LoadSceneWithAudio(3);
-
+        LoadSceneWithAudio(game);
     }
-
 
     public void ReturnToMainMenu()
     {
+        // ✨ 新增：返回主菜单通常需要继续显示鼠标
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+
         Time.timeScale = 1f;
-        LoadSceneWithAudio(1);
+        LoadSceneWithAudio(menu);
     }
 
-    private void LoadSceneWithAudio(int sceneIndex)
+    private void LoadSceneWithAudio(string sceneName)
     {
         PlayButtonSound();
-        StartCoroutine(LoadSceneCoroutine(sceneIndex));
+        StartCoroutine(LoadSceneCoroutine(sceneName));
     }
 
     private void PlayButtonSound()
@@ -110,11 +114,9 @@ public class DefeatScreenManager : MonoBehaviour
         }
     }
 
-    private IEnumerator LoadSceneCoroutine(int sceneIndex)
+    private IEnumerator LoadSceneCoroutine(string sceneName)
     {
-    
         yield return new WaitForSeconds(sceneTransitionDelay);
-
-        SceneManager.LoadScene(sceneIndex);
+        SceneManager.LoadScene(sceneName);
     }
 }

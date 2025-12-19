@@ -113,5 +113,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e85b8c3bfbc5b274f984646d07eb46a0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spikes
-  damage: 1
+  damage: 20
   damageCooldown: 2
+  audioSource: {fileID: 0}
+  burnSound: {fileID: 0}

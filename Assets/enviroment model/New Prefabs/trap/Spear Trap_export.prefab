@@ -67,7 +67,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spear
   anim: {fileID: 7607453701281409314}
-  damage: 2
+  damage: 30
   audioSource: {fileID: 8063418567352656818}
   spearUpSound: {fileID: 8300000, guid: 8595bc782af8f9146b1fa00b9865eba2, type: 3}
   spearDownSound: {fileID: 0}

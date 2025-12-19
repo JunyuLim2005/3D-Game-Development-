@@ -31,7 +31,7 @@ public class Gem : Interactable
         playerStats = manager.GetComponentInChildren<PlayerStats>();
 
         playerLocomotion.rigidbody.linearVelocity = Vector3.zero;
-        animatorHandler.PlayTargetAnimation("PickUp", true);
+        animatorHandler.PlayTargetAnimation("PickUp", false);
 
         if (reward == Rewards.Health)
         {

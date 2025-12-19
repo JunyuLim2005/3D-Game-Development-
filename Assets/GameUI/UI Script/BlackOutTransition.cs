@@ -41,7 +41,7 @@ public class BlackOutTransition : MonoBehaviour
 
         yield return new WaitForSeconds(0.5f);
 
-        SceneManager.LoadScene(5);
+        SceneManager.LoadScene("Defeat");
     }
 
     private IEnumerator FadeToBlack()

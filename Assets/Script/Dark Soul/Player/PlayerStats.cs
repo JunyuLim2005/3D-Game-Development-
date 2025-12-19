@@ -94,7 +94,7 @@ public class PlayerStats : CharacterStats
                 }
                 else
                 {
-                    SceneManager.LoadScene(5);
+                    SceneManager.LoadScene("Defeat");
                 }
             }
         }

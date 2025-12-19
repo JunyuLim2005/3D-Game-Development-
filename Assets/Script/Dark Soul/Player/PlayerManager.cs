@@ -10,6 +10,7 @@ public class PlayerManager : CharacterManager
     PlayerInventory inventory;
     WeaponSlotManager weaponSlotManager;
     public PlayerStats playerStats;
+   
 
     [Header("Player Stat Flag")]
     public bool isInteracting;
@@ -18,6 +19,7 @@ public class PlayerManager : CharacterManager
     public bool isArmed;
     public bool isCollided;
     public bool canDoCombo;
+    public bool isActive;
 
     //interaction UI
     public GameObject interactionPanel;

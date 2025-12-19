@@ -5,18 +5,18 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Animations/Combat/Grruzam Powerful Sword Animation(Great Sword,
       Katana)/Scenes/Scenes_Grruzam_Animation.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: 29326ee65c9d70c47a5f5facb92c6a30
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/UI test.unity
     guid: 92f56c9764c619446bdd9334c1af4679
   - enabled: 1
-    path: "Assets/Scenes/\u5730\u7262.unity"
+    path: Assets/Scenes/dungeon.unity
     guid: 0671d01e757bcb1498797ed36861bc28
   - enabled: 1
     path: Assets/Scenes/SettingMenu.unity
@@ -24,10 +24,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Defeat.unity
     guid: 1d81dbfdc035d5f4b881c9896a7c41a6
-  - enabled: 1
+  - enabled: 0
     path: "Assets/Scenes/\u5730\u7262cgtest.unity"
     guid: ef0f976a1ebf4834e83c21bf26082a59
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 9e7be553448fa2546aea5752021cbcf7, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  m_UseUCBPForAssetBundles: 0

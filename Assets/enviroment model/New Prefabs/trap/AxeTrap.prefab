@@ -146,7 +146,7 @@ MonoBehaviour:
   angleLimit: 75
   randomStart: 1
   rotationAxis: 90
-  damage: 10
+  damage: 50
   damageCooldown: 1
   knockbackForce: 50
   upwardLift: 0.5

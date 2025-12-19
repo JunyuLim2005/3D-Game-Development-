@@ -6,11 +6,10 @@ using UnityEngine.UI;
 
 public class MainMenuController : MonoBehaviour
 {
+    private string game = "dungeon";
+    private string setting = "SettingMenu";
+    private string menu = "MainMenu";
 
-    private string gameSceneName = "UI test";
-    private int game = 3;
-    private int setting = 4;
-    private int menu = 1;
     private float ExitTime = 0.5f;
 
 
@@ -21,7 +20,7 @@ public class MainMenuController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        audioSource = GetComponent<AudioSource>();  
+        audioSource = GetComponent<AudioSource>();
     }
 
     public void PlayGame()
@@ -39,10 +38,10 @@ public class MainMenuController : MonoBehaviour
         LoadSceneWithAudio(setting);
     }
 
-    private void LoadSceneWithAudio(int sceneIndex)
+    private void LoadSceneWithAudio(string sceneName)
     {
         PlayButtonSound();
-        StartCoroutine(LoadSceneCoroutine(sceneIndex));
+        StartCoroutine(LoadSceneCoroutine(sceneName));
     }
 
     private void PlayButtonSound()
@@ -53,12 +52,12 @@ public class MainMenuController : MonoBehaviour
         }
     }
 
-    private IEnumerator LoadSceneCoroutine(int sceneIndex)
+    private IEnumerator LoadSceneCoroutine(string sceneName)
     {
-    
+
         yield return new WaitForSeconds(sceneTransitionDelay);
 
-        SceneManager.LoadScene(sceneIndex);
+        SceneManager.LoadScene(sceneName);
     }
 
     public void ExitGame()
@@ -72,7 +71,11 @@ public class MainMenuController : MonoBehaviour
     private IEnumerator QuitDelay()
     {
         yield return new WaitForSeconds(ExitTime);
+        #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
-        Application.Quit();
+        #else
+        // 如果是在导出的正式游戏中运行
+        Application.Quit(); 
+        #endif
     }
 }

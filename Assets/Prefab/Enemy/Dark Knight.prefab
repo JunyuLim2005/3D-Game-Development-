@@ -1149,7 +1149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageCollider
   dmgCollider: {fileID: 0}
-  currentDamage: 25
+  currentDamage: 50
 --- !u!1 &2199140361554052795
 GameObject:
   m_ObjectHideFlags: 0
@@ -3443,6 +3443,7 @@ MonoBehaviour:
   maxHealth: 0
   currentHealth: 0
   isDead: 0
+  deadMoney: 50
 --- !u!114 &8641948304366976272
 MonoBehaviour:
   m_ObjectHideFlags: 0

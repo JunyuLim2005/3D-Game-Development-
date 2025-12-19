@@ -30,33 +30,32 @@ public class InventoryController : MonoBehaviour
     private AudioSource audioSource;
 
     PlayerInventory playerInventory;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
         CrownLogo.SetActive(true);
         RingLogo.SetActive(true);
         NecklaceLogo.SetActive(true);
 
-
         playerInventory = FindAnyObjectByType<PlayerInventory>();
         audioSource = gameObject.AddComponent<AudioSource>();
 
-        if(inventoryPanel != null)
+        if (inventoryPanel != null)
         {
             inventoryPanel.SetActive(false);
             isInventoryOpen = false;
         }
 
+        // 初始状态锁定鼠标
+        UpdateCursorState(false);
     }
 
-    // Update is called once per frame
     void Update()
     {
-        if(Input.GetKeyUp(toggleKey)) 
+        if (Input.GetKeyUp(toggleKey))
         {
             ToggleInventory();
         }
-        
     }
 
     public void ToggleInventory()
@@ -64,6 +63,10 @@ public class InventoryController : MonoBehaviour
         isInventoryOpen = !isInventoryOpen;
         inventoryPanel.SetActive(isInventoryOpen);
 
+        // --- 核心修复：根据背包状态切换鼠标 ---
+        UpdateCursorState(isInventoryOpen);
+
+        // 物品检查逻辑保持不变
         weaponSlot.SetCollected(true);
 
         if (playerInventory.CheckItemName("Crown"))
@@ -71,7 +74,7 @@ public class InventoryController : MonoBehaviour
             if (GameObject.FindGameObjectWithTag("Crown") != null)
             {
                 crownSlot.SetCollected(true);
-                CrownLogo.SetActive(false) ;
+                CrownLogo.SetActive(false);
                 Crown = GameObject.FindGameObjectWithTag("Crown");
                 Crown.GetComponent<RawImage>().enabled = true;
             }
@@ -99,10 +102,21 @@ public class InventoryController : MonoBehaviour
             }
         }
 
-
-       
         audioSource.PlayOneShot(isInventoryOpen ? openInventorySound : closeInventorySound);
+    }
 
-
+    // 封装鼠标状态控制，确保逻辑清晰
+    private void UpdateCursorState(bool open)
+    {
+        if (open)
+        {
+            Cursor.lockState = CursorLockMode.None; // 自由移动
+            Cursor.visible = true;                // 显示鼠标
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.Locked; // 锁定到中心
+            Cursor.visible = false;                 // 隐藏鼠标
+        }
     }
 }
