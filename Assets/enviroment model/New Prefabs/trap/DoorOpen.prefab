@@ -44,6 +44,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: "Portcullis 3\u5F00\u95E8\u4EA4\u4E92 (1)"
       objectReference: {fileID: 0}
+    - target: {fileID: 5353802114547695737, guid: 13a278133f5d80945a68017a340df6ca, type: 3}
+      propertyPath: openSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 0e7fdfc9f2f70bc4d8c0a1ea5f5b6f60, type: 3}
+    - target: {fileID: 5353802114547695737, guid: 13a278133f5d80945a68017a340df6ca, type: 3}
+      propertyPath: doorAudioSource
+      value: 
+      objectReference: {fileID: 7680612984359888404}
     - target: {fileID: 5862998115255403901, guid: 13a278133f5d80945a68017a340df6ca, type: 3}
       propertyPath: openSound
       value: 
@@ -99,7 +107,112 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6375449340866788097, guid: 13a278133f5d80945a68017a340df6ca, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4939718816395400047}
+    - targetCorrespondingSourceObject: {fileID: 5290956780915637918, guid: 13a278133f5d80945a68017a340df6ca, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7680612984359888404}
   m_SourcePrefab: {fileID: 100100000, guid: 13a278133f5d80945a68017a340df6ca, type: 3}
+--- !u!1 &2451626889041171776 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5290956780915637918, guid: 13a278133f5d80945a68017a340df6ca, type: 3}
+  m_PrefabInstance: {fileID: 7739625635247811550}
+  m_PrefabAsset: {fileID: 0}
+--- !u!82 &7680612984359888404
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2451626889041171776}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 0e7fdfc9f2f70bc4d8c0a1ea5f5b6f60, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 20
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &3680155474347364575 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6375449340866788097, guid: 13a278133f5d80945a68017a340df6ca, type: 3}
@@ -127,7 +240,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 500
+  MaxDistance: 20
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0

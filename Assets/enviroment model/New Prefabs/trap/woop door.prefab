@@ -1,5 +1,78 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &648988822079565808
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5724353211045250865}
+  - component: {fileID: 2729971304805767891}
+  - component: {fileID: 4983831307303429680}
+  m_Layer: 0
+  m_Name: woop trigger (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5724353211045250865
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 648988822079565808}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.004, y: -0.515, z: -0.302}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1984865950977546669}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &2729971304805767891
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 648988822079565808}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.54, y: 1, z: 0.47}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4983831307303429680
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 648988822079565808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec70bc81f8073824093283d476b2cc36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TriggerAreaOpenDoor
+  doorAnim: {fileID: 8108637882946996336}
+  openTriggerName: EldenOpen
+  playerTag: Player
+  doorAudioSource: {fileID: 5579050772800602248}
+  openSound: {fileID: 8300000, guid: 69fe2cf370242254d9f42ab1d4118b16, type: 3}
+  isPlayerInTrigger: 0
+  isDoorOpened: 0
 --- !u!1 &6786365993634094318
 GameObject:
   m_ObjectHideFlags: 0
@@ -163,6 +236,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8534967025577684468, guid: 0b45735d66f31d748a622c25a63b6bcb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1389969851858708326}
+    - targetCorrespondingSourceObject: {fileID: 8534967025577684468, guid: 0b45735d66f31d748a622c25a63b6bcb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5724353211045250865}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 9023414743704713038, guid: 0b45735d66f31d748a622c25a63b6bcb, type: 3}
       insertIndex: -1
