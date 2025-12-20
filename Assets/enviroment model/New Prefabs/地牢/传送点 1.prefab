@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2777037078854556432}
   - component: {fileID: 2444218343451598083}
   - component: {fileID: 6067936154083662853}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Particle System
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5022,7 +5022,7 @@ GameObject:
   - component: {fileID: 472130668317276577}
   - component: {fileID: 218847219417438547}
   - component: {fileID: 1825902103715043760}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Teleporter_A
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5065,7 +5065,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1, y: 0.42011416, z: 1}
+  m_Size: {x: 2, y: 2, z: 2}
   m_Center: {x: 0, y: 0.28994292, z: 0}
 --- !u!114 &1825902103715043760
 MonoBehaviour:
@@ -5081,8 +5081,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Teleporter
   teleportTarget: {fileID: 3007961126019356083}
   playerTag: Player
+  interactKey: 102
   teleportEffect: {fileID: 2444218343451598083}
   transitionTime: 1
+  blackScreenHoldTime: 1
 --- !u!1 &1883540185827557011
 GameObject:
   m_ObjectHideFlags: 0
@@ -5092,7 +5094,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3007961126019356083}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Teleporter_B
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5159,7 +5161,7 @@ GameObject:
   - component: {fileID: 6012885698745726861}
   - component: {fileID: 2903229541527026740}
   - component: {fileID: 1724630616428510343}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Quad
   m_TagString: Untagged
   m_Icon: {fileID: 0}

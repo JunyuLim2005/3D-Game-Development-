@@ -1,34 +1,55 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System.Collections;
 
 public class Teleporter : MonoBehaviour
 {
-    [Header("´«ËÍÅäÖÃ")]
+    [Header("ä¼ é€é…ç½®")]
     public Transform teleportTarget;
     public string playerTag = "Player";
+    public KeyCode interactKey = KeyCode.F; // âœ¨ æ–°å¢ï¼šäº¤äº’æŒ‰é”®
 
-    [Header("ÌØĞ§Óë¹ı¶ÉÅäÖÃ")]
+    [Header("ç‰¹æ•ˆä¸è¿‡æ¸¡é…ç½®")]
     public ParticleSystem teleportEffect;
-
-    // ¿ØÖÆµ­Èë/µ­³öµÄËÙ¶È¡£ÀıÈç 1.0s ±äºÚ£¬1.0s ±äÁÁ¡£
     public float transitionTime = 1.0f;
-
-    // ĞÂÔö£º¿ØÖÆÆÁÄ»ÍêÈ«±äºÚºó£¬±£³ÖºÚÆÁ×´Ì¬µÄÊ±¼ä¡£
-    public float blackScreenHoldTime = 1.0f; // Ä¬ÈÏ±£³Ö 1.0 Ãë
+    public float blackScreenHoldTime = 1.0f;
 
     private bool isTeleporting = false;
+    private bool isPlayerInZone = false; // âœ¨ æ–°å¢ï¼šç©å®¶æ˜¯å¦åœ¨åŒºåŸŸå†…
+    private Transform detectedPlayerRoot; // âœ¨ æ–°å¢ï¼šç¼“å­˜ç©å®¶å¼•ç”¨
 
-    private void OnTriggerEnter(Collider other)
+    private void Update()
     {
-        if (other.CompareTag(playerTag) && !isTeleporting)
+        // âœ¨ æ–°å¢ï¼šåªæœ‰å½“ç©å®¶åœ¨åŒºåŸŸå†…ã€æ²¡åœ¨ä¼ é€ä¸­ã€ä¸”æŒ‰ä¸‹ F é”®æ—¶è§¦å‘
+        if (isPlayerInZone && !isTeleporting && Input.GetKeyDown(interactKey))
         {
             if (teleportTarget == null)
             {
-                Debug.LogError("´«ËÍÄ¿±êµãÎ´ÉèÖÃ£¡ÎŞ·¨´«ËÍ¡£", this);
+                Debug.LogError("ä¼ é€ç›®æ ‡ç‚¹æœªè®¾ç½®ï¼æ— æ³•ä¼ é€ã€‚", this);
                 return;
             }
 
-            StartCoroutine(TeleportSequence(other.transform.root));
+            StartCoroutine(TeleportSequence(detectedPlayerRoot));
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        // âœ¨ ä¿®æ”¹ï¼šåªè®°å½•çŠ¶æ€ï¼Œä¸ç›´æ¥å¼€å§‹ä¼ é€
+        if (other.CompareTag(playerTag))
+        {
+            isPlayerInZone = true;
+            detectedPlayerRoot = other.transform.root;
+            Debug.Log("æŒ‰ F é”®è¿›è¡Œä¼ é€"); // å¯ä»¥åœ¨è¿™é‡Œæ·»åŠ  UI æç¤ºçš„é€»è¾‘
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        // âœ¨ æ–°å¢ï¼šç¦»å¼€åŒºåŸŸæ¸…é™¤çŠ¶æ€
+        if (other.CompareTag(playerTag))
+        {
+            isPlayerInZone = false;
+            detectedPlayerRoot = null;
         }
     }
 
@@ -36,11 +57,7 @@ public class Teleporter : MonoBehaviour
     {
         isTeleporting = true;
 
-        // ---------------------------------------------------
-        // ½×¶Î 1: ÆÁÄ»µ­³ö (±äºÚ)
-        // ---------------------------------------------------
-
-        // ²¥·ÅÌØĞ§
+        // é˜¶æ®µ 1: å±å¹•æ·¡å‡º (å˜é»‘)
         if (teleportEffect != null)
         {
             ParticleSystem newEffect = Instantiate(teleportEffect, playerRoot.position, Quaternion.identity);
@@ -48,33 +65,21 @@ public class Teleporter : MonoBehaviour
             Destroy(newEffect.gameObject, 5f);
         }
 
-        // µ÷ÓÃµ­³ö£¬²¢µÈ´ıµ­³öÍê³É
         if (ScreenFader.Instance != null)
         {
-            // µ­³öÊ±³¤Îª transitionTime
             ScreenFader.Instance.FadeOut(transitionTime);
         }
-        yield return new WaitForSeconds(transitionTime); // µÈ´ıÆÁÄ»ÍêÈ«±äºÚ
+        yield return new WaitForSeconds(transitionTime);
 
-        // ---------------------------------------------------
-        // ½×¶Î 2: Ö´ĞĞ´«ËÍºÍºÚÆÁÍ£Áô (ÆÁÄ»ÒÑÈ«ºÚ)
-        // ---------------------------------------------------
-
-        // **ÏÖÔÚÖ´ĞĞ´«ËÍ£ºÈ·±£ÔÚÆÁÄ»ÍêÈ«±äºÚµÄ×´Ì¬ÏÂÍê³É**
+        // é˜¶æ®µ 2: æ‰§è¡Œä¼ é€å’Œé»‘å±åœç•™
         playerRoot.position = teleportTarget.position;
-        Debug.Log($"Íæ¼ÒÒÑ´«ËÍµ½ {teleportTarget.name}", this);
+        Debug.Log($"ç©å®¶å·²ä¼ é€åˆ° {teleportTarget.name}", this);
 
-        // **ĞÂÔö£º±£³ÖºÚÆÁÒ»¶ÎÊ±¼ä**
         yield return new WaitForSeconds(blackScreenHoldTime);
 
-        // ---------------------------------------------------
-        // ½×¶Î 3: ÆÁÄ»µ­Èë (±äÁÁ)
-        // ---------------------------------------------------
-
-        // µ÷ÓÃµ­Èë£¬²¢µÈ´ıµ­ÈëÍê³É
+        // é˜¶æ®µ 3: å±å¹•æ·¡å…¥ (å˜äº®)
         if (ScreenFader.Instance != null)
         {
-            // µ­ÈëÊ±³¤Îª transitionTime
             ScreenFader.Instance.FadeIn(transitionTime);
         }
         yield return new WaitForSeconds(transitionTime);
