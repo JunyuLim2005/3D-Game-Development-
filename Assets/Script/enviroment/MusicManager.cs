@@ -52,7 +52,6 @@ public class MusicManager : MonoBehaviour
                 targetMusic.volume = 0f; // 先把音量设为0，准备淡入
                 targetMusic.Play();
                 startFadeIn = true;
-                Debug.Log("玩家进入地牢，音乐开始淡入");
             }
         }
     }
